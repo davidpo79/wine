@@ -23,7 +23,8 @@ export const isBfLocale = (x: unknown): x is BfLocale => typeof x === "string" &
 // "galhofa" (18/11/2026) is the Galhofa mix for the Netherlands and Belgium, with a reference price.
 // "sekt" (19/11/2026) is the D. Graça sparkling box for Germany, from the Belgian warehouse (UPS).
 // "chedade" (23/11/2026) is the same Cheda box for Germany at 55 € on its own page: a price test (David), Spain keeps 68,50 €.
-export type BfOfferId = "douro6" | "burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade";
+// "chedabe" (30/11/2026) is the Cheda box for Belgium (French and Dutch), 45 € / 75 € / 99 €, reference 68,50 € a box (David's ads).
+export type BfOfferId = "douro6" | "burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade" | "chedabe";
 export type BfOffer = {
   id: BfOfferId;
   slug: string;
@@ -44,11 +45,12 @@ export const BF_OFFERS: Record<BfOfferId, BfOffer> = {
   galhofa: { id: "galhofa", slug: "black-friday-galhofa-mix-6", prefix: "bfg", bottlesPerBox: 6, path: "galhofa", locales: ["nl", "fr"], countries: ["NL", "BE"], contentName: "Black Friday Galhofa mix 6 NL BE", productName: { nl: "Black Friday · 6 Galhofa-wijnen uit de Douro", fr: "Black Friday · 6 vins Galhofa du Douro" } },
   sekt: { id: "sekt", slug: "black-friday-sekt-3-de", prefix: "bfk", bottlesPerBox: 3, path: "sekt", locales: ["de"], countries: ["DE"], contentName: "Black Friday Sekt D. Graca 3 DE", productName: { de: "Black Friday · 3 D. Graça Sekt" } },
   chedade: { id: "chedade", slug: "black-friday-cheda-6-de-55", prefix: "bfc", bottlesPerBox: 6, path: "cheda-55", locales: ["de"], countries: ["DE"], contentName: "Black Friday Cheda 6 DE 55", productName: { de: "Black Friday · 6 Cheda Douro-Weine" } },
+  chedabe: { id: "chedabe", slug: "black-friday-cheda-6-be", prefix: "bfb", bottlesPerBox: 6, path: "cheda", locales: ["fr", "nl"], countries: ["BE"], contentName: "Cheda 6 BE", productName: { fr: "Cheda · 6 vins du Douro", nl: "Cheda · 6 Douro-wijnen" } },
   pocoeu: { id: "pocoeu", slug: "black-friday-poco-do-canto-6-eu", prefix: "bfq", bottlesPerBox: 6, path: "poco-do-canto", locales: ["de", "nl", "fr"], countries: ["DE", "NL", "BE"], contentName: "Black Friday Poco do Canto 6 DE NL BE", productName: { de: "Black Friday · 6 Poço do Canto Palhete 2019", nl: "Black Friday · 6 Poço do Canto Palhete 2019", fr: "Black Friday · 6 Poço do Canto Palhete 2019" } },
 };
 export const BF_OFFER_IDS = Object.keys(BF_OFFERS) as BfOfferId[];
 /** Short names in the admin (Orders, Funnel filters). */
-export const BF_OFFER_ADMIN_LABEL: Record<BfOfferId, string> = { douro6: "6 Douro wines (DE Cheda · ES Galhofa)", burbujas: "Sparkling ×3", poco: "Poço do Canto ×6 (ES)", pocoeu: "Poço do Canto ×6 (DE/NL/BE)", galhofa: "Galhofa mix ×6 (NL/BE)", sekt: "Sparkling ×3 (DE)", chedade: "Cheda ×6 at 55 € (DE test)" };
+export const BF_OFFER_ADMIN_LABEL: Record<BfOfferId, string> = { douro6: "6 Douro wines (DE Cheda · ES Galhofa)", burbujas: "Sparkling ×3", poco: "Poço do Canto ×6 (ES)", pocoeu: "Poço do Canto ×6 (DE/NL/BE)", galhofa: "Galhofa mix ×6 (NL/BE)", sekt: "Sparkling ×3 (DE)", chedade: "Cheda ×6 at 55 € (DE test)", chedabe: "Cheda ×6 (BE) 45/75/99 €" };
 /** Admin funnel filter "bf:<offer>" → the offer (null for "bf", every Black Friday offer). */
 export const bfOfferOfFilter = (f: string | null | undefined): BfOfferId | null => {
   const id = f?.startsWith("bf:") ? f.slice(3) : null;
@@ -129,6 +131,12 @@ export const BF_OFFER_BUNDLES: Record<Exclude<BfOfferId, "douro6">, BfBundleSeed
     { key: "bfc2", label: "Black Friday · Cheda DE 55 · 2 caixas · 12 garrafas", qty: 2, priceCents: 10400, compareAtCents: null, shippingCents: 0, badge: "Mais escolhido", sort: 72 },
     { key: "bfc3", label: "Black Friday · Cheda DE 55 · 3 caixas · 18 garrafas", qty: 3, priceCents: 14900, compareAtCents: null, shippingCents: 0, badge: "Melhor preço", sort: 73 },
   ],
+  // Belgium (David, 30/11/2026): his three ads, 45 € / 75 € / 99 €, "prix précédent" 68,50 € a box.
+  chedabe: [
+    { key: "bfb1", label: "Cheda BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 4500, compareAtCents: 6850, shippingCents: 0, badge: null, sort: 81 },
+    { key: "bfb2", label: "Cheda BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 7500, compareAtCents: 13700, shippingCents: 0, badge: "Mais escolhido", sort: 82 },
+    { key: "bfb3", label: "Cheda BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 9900, compareAtCents: 20550, shippingCents: 0, badge: "Melhor preço", sort: 83 },
+  ],
   pocoeu: [
     { key: "bfq1", label: "Black Friday · Poço do Canto DE/NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 6000, compareAtCents: 12000, shippingCents: 0, badge: null, sort: 41 },
     { key: "bfq2", label: "Black Friday · Poço do Canto DE/NL/BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 9900, compareAtCents: 24000, shippingCents: 0, badge: "Mais escolhido", sort: 42 },
@@ -199,4 +207,5 @@ export const BF_DEFAULT_OFFER_COSTS: Record<Exclude<BfOfferId, "douro6">, BlackF
   sekt: { wine_cents: 2100, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 }, // 3 × 7 € (Vinilourenço FCT 2026/786) + the Belgian warehouse costs
   pocoeu: { wine_cents: 1200, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 },
   chedade: { wine_cents: 1500, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 }, // the Cheda box to Germany (as douro6, 18/11/2026)
+  chedabe: { wine_cents: 1500, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 }, // the same Cheda box, to Belgium
 };

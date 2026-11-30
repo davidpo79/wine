@@ -248,3 +248,11 @@
 @media(min-width:900px){.bf-herogrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bf-heroimg{min-width:0}}
 .bf-bigprice,.bf-price,.bf-topbuy-price b{white-space:nowrap}
 .bf-price{font-size:clamp(18px,5vw,28px)}
+
+/* The three promises under the price (30/11/2026): burgundy band, large white line icons, as in David's design. */
+.bf-strip{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:640px;margin:16px auto 6px;padding:16px 6px;border-radius:12px;background:#6d1426;color:#fff;text-align:center}
+.bf-strip li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 6px;font-size:14px;font-weight:800;line-height:1.2}
+.bf-strip li+li{border-left:1px solid #ffffff33}
+.bf-strip-ico{display:block;width:46px;height:46px;color:#fff}
+.bf-strip-ico svg{width:100%;height:100%}
+@media(min-width:900px){.bf-strip li{font-size:17px}.bf-strip-ico{width:58px;height:58px}}

@@ -45,7 +45,9 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
   // The Russian Cheda page is for the community in Germany: it delivers to Germany only.
   const bfCountries = offer && locale === "ru" ? bfAll.filter((c) => c === "DE") : bfAll;
   const open = bf ? bfCountries : await enabledCountries(settings);
-  const wanted = isCountry(resumed?.country) ? resumed.country : isCountry(sp.c) ? sp.c : bf && isBfLocale(locale) ? bfCountryFor(locale) : defaultCountry(locale);
+  const wanted0 = isCountry(resumed?.country) ? resumed.country : isCountry(sp.c) ? sp.c : bf && isBfLocale(locale) ? bfCountryFor(locale) : defaultCountry(locale);
+  // An offer for one country only (the Belgian Cheda page, also in Dutch): never another delivery country.
+  const wanted = offer && !offer.countries.includes(wanted0) ? offer.countries[0] : wanted0;
   const countries: Country[] = bf
     ? [...new Set([wanted, ...open])].filter((c) => open.includes(c) || c === wanted)
     : [...new Set([wanted, ...COUNTRIES_FOR_LOCALE[locale], ...open])].filter((c) => open.includes(c) || c === wanted);

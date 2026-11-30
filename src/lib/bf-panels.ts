@@ -45,6 +45,11 @@ export const BF_PANEL_ADS: Record<BfOfferId, { locale: string; src: string; labe
     { locale: "fr", src: "/ads/bfg_galhofa_box_fr_4x5.jpg", label: "Box · BE (FR) · paused" },
   ],
   sekt: [{ locale: "de", src: "/ads/bf13_sekt_winner_de_4x5.jpg", label: "Winner style · paused" }],
+  chedabe: [
+    { locale: "fr", src: "/ads/bfb_cheda_be_fr_1box.jpg", label: "Cheda · 1 carton · 45 €" },
+    { locale: "fr", src: "/ads/bfb_cheda_be_fr_2box.jpg", label: "Cheda · 2 cartons · 75 €" },
+    { locale: "fr", src: "/ads/bfb_cheda_be_fr_3box.jpg", label: "Cheda · 3 cartons · 99 €" },
+  ],
   chedade: [
     { locale: "de", src: "/ads/bfc_cheda_de_55_gold.jpg", label: "Cheda · 55 € · gold (price test)" },
     { locale: "de", src: "/ads/bfc_cheda_de_55_dark.jpg", label: "Cheda · 55 € · dark (price test)" },
@@ -69,7 +74,8 @@ export const BF_PANEL_CAMPAIGNS: Record<BfOfferId, { country: string; active: bo
     { country: "BE", active: false, budget: 100, note: "paused 21/11, budget moved to Poço BE" },
   ],
   sekt: [{ country: "DE", active: false, budget: 40, note: "paused 21/11" }],
-  chedade: [{ country: "DE", active: true, budget: 25, note: "price test from 23/11: Cheda at 55 € instead of 68,50 €" }],
+  chedade: [{ country: "DE", active: false, budget: 25, note: "price test from 23/11, paused 30/11" }],
+  chedabe: [{ country: "BE", active: true, budget: 300, note: "from 30/11: the only campaign, French ads 45 / 75 / 99 €" }],
 };
 
 /** What each offer is, in the admin's words (the Douro box is two different wines by country). */
@@ -81,6 +87,7 @@ export const BF_PANEL_TITLE: Record<BfOfferId, string> = {
   galhofa: "6 Galhofa (3 red, 2 white, 1 rosé) · Netherlands, Belgium",
   sekt: "3 sparkling D. Graça Bruto · Germany (Belgian warehouse)",
   chedade: "6 Cheda (3 red, 2 white, 1 rosé) at 55 € · Germany price test (Belgian warehouse)",
+  chedabe: "6 Cheda (3 red, 2 white, 1 rosé) · Belgium, 45 / 75 / 99 € (Belgian warehouse)",
 };
 
 /** Page addresses of an offer: its own suffix in every language (and the main page for the Douro box). */

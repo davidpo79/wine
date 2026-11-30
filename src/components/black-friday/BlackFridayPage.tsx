@@ -69,26 +69,6 @@ const PROMO_ON: Record<string, string> = {
   ru: "✓ Код {code} применён: скидка {amount} на заказ",
 };
 
-const PRODUCER: Record<string, string> = {
-  es: "Directo del productor, Douro",
-  pt: "Direto do produtor, Douro",
-  de: "Direkt vom Erzeuger, Douro",
-  nl: "Rechtstreeks van de producent, Douro",
-  fr: "En direct du producteur, Douro",
-  ru: "Напрямую от производителя, Дору",
-};
-
-// "All taxes included" in the trust icons (David, 23/11/2026).
-const TAXES: Record<string, string> = {
-  es: "Todos los impuestos incluidos",
-  pt: "Todos os impostos incluídos",
-  de: "Alle Steuern inklusive",
-  nl: "Alle belastingen inbegrepen",
-  fr: "Toutes taxes comprises",
-  ru: "Все налоги включены",
-  en: "All taxes included",
-};
-
 const ico = { width: 34, height: 34, viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 const TRUST_ICONS = {
   receipt: (
@@ -137,18 +117,38 @@ const TRUST_ICONS = {
   ),
 };
 
+// The three promises right under the price, as a band of large icons (David, 30/11/2026: "very important, on top of
+// the page under the price").
+const STRIP: Record<string, [string, string, string]> = {
+  es: ["Envío gratis", "Todos los impuestos incluidos", "Del productor a tu puerta"],
+  pt: ["Envio grátis", "Todos os impostos incluídos", "Do produtor à sua porta"],
+  de: ["Gratisversand", "Alle Steuern inklusive", "Vom Erzeuger bis zu Ihnen"],
+  nl: ["Gratis verzending", "Alle taksen inbegrepen", "Van de producent tot bij jou"],
+  fr: ["Livraison gratuite", "Toutes taxes incluses", "Du producteur à votre porte"],
+  ru: ["Бесплатная доставка", "Все налоги включены", "От производителя к вашей двери"],
+};
+function ValueStrip({ locale }: { locale: string }) {
+  const [ship, taxes, producer] = STRIP[locale] ?? STRIP.es;
+  return (
+    <ul className="bf-strip">
+      <li><span className="bf-strip-ico">{TRUST_ICONS.truck}</span>{ship}</li>
+      <li><span className="bf-strip-ico">{TRUST_ICONS.receipt}</span>{taxes}</li>
+      <li><span className="bf-strip-ico">{TRUST_ICONS.grapes}</span>{producer}</li>
+    </ul>
+  );
+}
+
 /** Four reasons to trust the shop as icons, under the price (like the checkout tiles): from the offer's own lines. */
 function TrustIcons({ trust, locale, vars }: { trust: string[]; locale: string; vars: Record<string, string> }) {
   const part = (emoji: string, n = 1) => {
     const l = trust.find((x) => x.startsWith(emoji));
     return l ? fmt(l.replace(/^\S+\s*/u, ""), vars).split(" · ").slice(0, n).join(" · ") : null;
   };
+  // Taxes and "from the producer" are in the band above (ValueStrip), not repeated here.
   const items = [
     { icon: TRUST_ICONS.truck, text: part("🚚", 2) },
     { icon: TRUST_ICONS.shield, text: part("🔒") },
-    { icon: TRUST_ICONS.grapes, text: PRODUCER[locale] ?? PRODUCER.es },
     { icon: TRUST_ICONS.bottle, text: part("↩️") },
-    { icon: TRUST_ICONS.receipt, text: TAXES[locale] ?? TAXES.es },
   ].filter((x): x is { icon: React.JSX.Element; text: string } => !!x.text);
   if (items.length < 2) return null;
   return (
@@ -374,6 +374,7 @@ export function BlackFridayPage({
             </div>
             </div>
           )}
+          <ValueStrip locale={locale} />
           <TrustIcons trust={copy.trust} locale={locale} vars={v} />
           <p className="bf-mix">
             {copy.mix.map((m, i) => (
@@ -399,7 +400,7 @@ export function BlackFridayPage({
             </ul>
           </div>
           <div className="bf-buybox">
-          {open ? (
+          {open && copy.noCountdown ? null : open ? (
             <div className="bf-countwrap">
               <p className="bf-counttitle">{copy.countdownTitle}</p>
               <Countdown cutoffIso={cutoffIso} units={copy.countdownUnits} onEnd={() => {}} />

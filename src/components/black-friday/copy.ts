@@ -15,6 +15,8 @@ export type BfCopy = {
   /** Product and price as the main headline ({price} = 1 box), with a line under it; "BLACK FRIDAY" moves to the kicker. */
   headline?: string;
   headlineNote?: string;
+  /** No countdown on the page (the Belgian Cheda page, 30/11/2026: not a dated offer). */
+  noCountdown?: boolean;
   sub: string;
   mix: [string, string, string];
   countdownTitle: string;
@@ -552,6 +554,7 @@ export const BF_OFFER_COPY: Record<Exclude<BfOfferId, "douro6">, Partial<Record<
   galhofa: {}, // filled below from the Dutch and French Poço do Canto pages
   sekt: {}, // filled below from the Spanish sparkling page, in German
   chedade: {}, // filled below from the German Cheda page
+  chedabe: {}, // filled below from the Belgian Galhofa pages
   // Germany, the Netherlands and Belgium (18/11/2026): the same box from the Belgian warehouse, 60 €, reference 120 €.
   pocoeu: {
     de: {
@@ -954,6 +957,137 @@ BF_OFFER_COPY.chedade = {
     },
     // One box only on this page (23/11/2026); 2 and 3 boxes are switched off in Admin → Products.
     how: ["Sie bestellen Ihre Box mit 6 Flaschen und bezahlen sicher.", ...DE.how.slice(1)],
+  },
+};
+
+/** Belgium (David, 30/11/2026): the Cheda box from the Belgian warehouse, 45 € / 75 € / 99 € (his three French ads),
+ *  "prix précédent" 68,50 € a box. Not a Black Friday page: no countdown, no deadline in the texts. */
+const CHEDA_IMG = { hero: "/lp/bf/cheda-hero.webp", heroW: 1200, heroH: 712, cut: "/lp/bf/cheda-cut.webp", who: "/lp/bf/who-warehouse.webp" };
+const GF = BF_OFFER_COPY.galhofa.fr!;
+const GN = BF_OFFER_COPY.galhofa.nl!;
+BF_OFFER_COPY.chedabe = {
+  fr: {
+    ...GF,
+    images: CHEDA_IMG,
+    noCountdown: true,
+    metaTitle: "Cheda · 6 vins du Portugal pour 45 € · livraison gratuite en Belgique",
+    metaDescription: "Cheda, Douro DOC : 3 rouges, 2 blancs et 1 rosé, directement du producteur. 45 € le carton de 6, 75 € les 2, 99 € les 3. Toutes taxes incluses, livraison gratuite en Belgique.",
+    topBar: "🍷 CHEDA · VINS DU PORTUGAL · LIVRAISON GRATUITE EN BELGIQUE · TOUTES TAXES INCLUSES 🍷",
+    h1a: "CHEDA",
+    h1b: "· VINS DU PORTUGAL",
+    headline: "1 carton · 6 bouteilles – {price}",
+    headlineNote: "Toutes taxes incluses · livraison gratuite en Belgique",
+    sub: "6 vins Cheda du Douro, du producteur à votre porte",
+    mix: ["3 rouges", "2 blancs", "1 rosé"],
+    closedTitle: "Cette offre n'est plus disponible",
+    closedText: "Écrivez-nous sur WhatsApp si vous voulez savoir quand elle revient.",
+    usual: "Prix précédent",
+    bundles: {
+      bfb1: { title: "1 carton", bottles: "6 bouteilles" },
+      bfb2: { title: "2 cartons", bottles: "12 bouteilles", badge: "Le plus choisi" },
+      bfb3: { title: "3 cartons", bottles: "18 bouteilles", badge: "Meilleur prix" },
+    },
+    cta: "Commander · {price}",
+    ctaSticky: "Commander · {price}",
+    checks: ["Toutes taxes incluses", "Livraison gratuite en Belgique", "Livraison en {days} jours ouvrables", "Paiement sécurisé : carte, Bancontact, PayPal, virement"],
+    freeShip: { big: "Livraison gratuite", small: "En Belgique, en {days} jours ouvrables" },
+    wines: [
+      { type: "Rouge", count: "× 3", name: "Cheda Tinto · Douro DOC", text: "Touriga Franca, Tinta Roriz et Touriga Nacional, les cépages classiques du Douro. Fruits rouges, rond et équilibré. Avec les rôtis, les pâtes et les fromages affinés. Servir entre 16 et 18 °C.", img: "/lp/bf/cheda-red.webp" },
+      { type: "Blanc", count: "× 2", name: "Cheda Branco · Douro DOC", text: "Frais et fruité, avec des notes d'agrumes, de melon et d'ananas. À l'apéritif ou avec poisson, fruits de mer et salades. Servir entre 8 et 10 °C.", img: "/lp/bf/cheda-white.webp" },
+      { type: "Rosé", count: "× 1", name: "Cheda Rosé · Douro DOC", text: "Touriga Nacional et Touriga Franca des parcelles les plus hautes et fraîches du Douro. Frais, aux fruits rouges. Avec sushis, pizza et salades. Servir à 10 °C.", img: "/lp/bf/cheda-rose.webp" },
+    ],
+    story: [GF.story[0], GF.story[1], GF.story[2], { img: "/lp/bf/cheda-cut.webp", h: "Chez vous", p: "Votre carton est préparé dans notre entrepôt en Belgique et arrive en {days} jours ouvrables, avec suivi." }],
+    evening: [
+      { when: "À l'apéritif", wine: "Rosé", img: "/lp/bf/cheda-rose.webp", p: "Le Cheda Rosé, bien frais, avec olives, fromage et amuse-bouches." },
+      { when: "En entrée", wine: "Blanc", img: "/lp/bf/cheda-white.webp", p: "Le Cheda Branco avec fruits de mer, poisson ou salade." },
+      { when: "En plat", wine: "Rouge", img: "/lp/bf/cheda-red.webp", p: "Le Cheda Tinto avec rôtis, plats mijotés et fromages affinés." },
+    ],
+    why: [
+      { h: "Du producteur à votre porte", p: "Ni grossiste ni magasin entre les deux. Cheda vient de Lavradores de Feitoria, des vignerons du Douro, et arrive directement chez vous." },
+      { h: "Douro DOC", p: "Des vins d'appellation d'origine de la vallée du Douro, la plus ancienne région viticole délimitée au monde." },
+      { h: "Depuis notre entrepôt en Belgique", p: "Les cartons sont déjà en Belgique : livraison rapide et gratuite, sans frais de douane ni taxes en plus." },
+    ],
+    how: ["Vous choisissez 1, 2 ou 3 cartons et payez en toute sécurité.", "Nous préparons votre commande dans notre entrepôt en Belgique.", "Vous la recevez en {days} jours ouvrables, avec numéro de suivi."],
+    faq: [
+      { q: "La livraison est-elle vraiment gratuite ?", a: "Oui. Le prix comprend la livraison en Belgique et toutes les taxes. Aucun frais ne s'ajoute." },
+      { q: "Quand arrive ma commande ?", a: "En {days} jours ouvrables après l'envoi depuis notre entrepôt en Belgique. Vous recevez le numéro de suivi par e-mail." },
+      { q: "Où livrez-vous ?", a: "Cette offre est livrée partout en Belgique." },
+      { q: "Comment payer ?", a: "Par carte, Bancontact, PayPal, Apple Pay, Google Pay ou virement bancaire, sur la page sécurisée de Stripe. Nous ne conservons pas les données de votre carte." },
+      ...GF.faq.slice(4),
+    ],
+    productName: "Cheda · 6 vins du Douro",
+    trust: ["🍷 Cheda : 3 rouges, 2 blancs, 1 rosé · Douro DOC", "🚚 Livraison gratuite en Belgique avec suivi · {days} jours ouvrables", "🔒 Paiement sécurisé avec Stripe · nous ne conservons pas les données de carte", "↩️ Bouteille cassée ? Remplacée gratuitement · 14 jours de rétractation", "💬 Des questions ? WhatsApp +351 910 348 577"],
+    recovery: {
+      titleFirst: "Vos 6 vins Cheda vous attendent",
+      subjectFirst: "Votre carton de vins Cheda vous attend",
+      subjectFinal: "Dernier rappel : votre commande Cheda n'est pas terminée",
+      textFirst: "Nous avons remarqué que votre commande n'est pas terminée. Nous avons gardé votre choix :",
+      textFinal: "Un dernier rappel : votre commande n'est pas encore terminée.",
+      help: "Livraison gratuite en Belgique, toutes taxes incluses. Des questions ? Répondez à cet e-mail ou écrivez-nous sur WhatsApp : {whatsapp}.",
+      smsNamed: "Wine Portugal : Bonjour {name}, votre commande Cheda ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
+      smsAnon: "Wine Portugal : votre commande Cheda ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
+    },
+  },
+  nl: {
+    ...GN,
+    images: CHEDA_IMG,
+    noCountdown: true,
+    metaTitle: "Cheda · 6 wijnen uit Portugal voor € 45 · gratis levering in België",
+    metaDescription: "Cheda, Douro DOC: 3 rode, 2 witte en 1 rosé, rechtstreeks van de producent. € 45 per doos van 6, € 75 voor 2, € 99 voor 3. Alle taksen inbegrepen, gratis levering in België.",
+    topBar: "🍷 CHEDA · WIJNEN UIT PORTUGAL · GRATIS LEVERING IN BELGIË · ALLE TAKSEN INBEGREPEN 🍷",
+    h1a: "CHEDA",
+    h1b: "· WIJNEN UIT PORTUGAL",
+    headline: "1 doos · 6 flessen – {price}",
+    headlineNote: "Alle taksen inbegrepen · gratis levering in België",
+    sub: "6 Cheda-wijnen uit de Douro, van de producent naar je deur",
+    mix: ["3 rode", "2 witte", "1 rosé"],
+    closedTitle: "Deze aanbieding is niet meer beschikbaar",
+    closedText: "Stuur ons een WhatsApp als je wilt weten wanneer ze terugkomt.",
+    bundles: {
+      bfb1: { title: "1 doos", bottles: "6 flessen" },
+      bfb2: { title: "2 dozen", bottles: "12 flessen", badge: "Meest gekozen" },
+      bfb3: { title: "3 dozen", bottles: "18 flessen", badge: "Laagste prijs per fles" },
+    },
+    cta: "Bestellen · {price}",
+    ctaSticky: "Bestellen · {price}",
+    checks: ["Alle taksen inbegrepen", "Gratis levering in België", "Levering binnen {days} werkdagen", "Veilig betalen: kaart, Bancontact, PayPal, overschrijving"],
+    freeShip: { big: "Gratis levering", small: "In België, binnen {days} werkdagen" },
+    wines: [
+      { type: "Rood", count: "× 3", name: "Cheda Tinto · Douro DOC", text: "Touriga Franca, Tinta Roriz en Touriga Nacional, de klassieke druiven van de Douro. Rood fruit, rond en evenwichtig. Bij gebraad, pasta en belegen kaas. Schenken op 16 tot 18 °C.", img: "/lp/bf/cheda-red.webp" },
+      { type: "Wit", count: "× 2", name: "Cheda Branco · Douro DOC", text: "Fris en fruitig, met tonen van citrus, meloen en ananas. Als aperitief of bij vis, zeevruchten en salades. Schenken op 8 tot 10 °C.", img: "/lp/bf/cheda-white.webp" },
+      { type: "Rosé", count: "× 1", name: "Cheda Rosé · Douro DOC", text: "Touriga Nacional en Touriga Franca van de hogere, koelere wijngaarden van de Douro. Fris, met rood fruit. Bij sushi, pizza en salades. Schenken op 10 °C.", img: "/lp/bf/cheda-rose.webp" },
+    ],
+    story: [GN.story[0], GN.story[1], GN.story[2], { img: "/lp/bf/cheda-cut.webp", h: "Naar jou", p: "Je doos wordt ingepakt in ons magazijn in België en komt binnen {days} werkdagen aan, met track & trace." }],
+    evening: [
+      { when: "Als aperitief", wine: "Rosé", img: "/lp/bf/cheda-rose.webp", p: "De Cheda Rosé, goed gekoeld, bij olijven, kaas en hapjes." },
+      { when: "Als voorgerecht", wine: "Wit", img: "/lp/bf/cheda-white.webp", p: "De Cheda Branco bij zeevruchten, vis of salade." },
+      { when: "Als hoofdgerecht", wine: "Rood", img: "/lp/bf/cheda-red.webp", p: "De Cheda Tinto bij gebraad, stoofschotels en belegen kaas." },
+    ],
+    why: [
+      { h: "Rechtstreeks van de producent", p: "Geen groothandel, geen winkel ertussen. Cheda komt van Lavradores de Feitoria, wijnboeren uit de Douro, rechtstreeks bij jou thuis." },
+      { h: "Douro DOC", p: "Wijnen met beschermde oorsprong uit de Douro-vallei, het oudste afgebakende wijngebied ter wereld." },
+      { h: "Uit ons magazijn in België", p: "De dozen staan al in België: snelle, gratis levering, zonder extra douanekosten of taksen." },
+    ],
+    how: ["Je kiest 1, 2 of 3 dozen en betaalt veilig.", "Wij pakken je bestelling in ons magazijn in België.", "Je ontvangt ze binnen {days} werkdagen, met track & trace."],
+    faq: [
+      { q: "Is de verzending echt gratis?", a: "Ja. De prijs is inclusief levering in België en alle taksen. Er komen geen extra kosten bij." },
+      { q: "Wanneer komt mijn bestelling aan?", a: "Binnen {days} werkdagen na verzending uit ons magazijn in België. Je ontvangt de track & trace-code per e-mail." },
+      { q: "Waar leveren jullie?", a: "Deze aanbieding leveren we overal in België." },
+      { q: "Hoe kan ik betalen?", a: "Met kaart, Bancontact, PayPal, Apple Pay, Google Pay of overschrijving, op de beveiligde pagina van Stripe. Wij bewaren je kaartgegevens niet." },
+      ...GN.faq.slice(4),
+    ],
+    productName: "Cheda · 6 Douro-wijnen",
+    trust: ["🍷 Cheda: 3 rode, 2 witte, 1 rosé · Douro DOC", "🚚 Gratis levering in België met track & trace · {days} werkdagen", "🔒 Veilig betalen via Stripe · wij bewaren geen kaartgegevens", "↩️ Fles gebroken? Gratis vervangen · 14 dagen herroepingsrecht", "💬 Vragen? WhatsApp +351 910 348 577"],
+    recovery: {
+      titleFirst: "Je 6 Cheda-wijnen wachten op je",
+      subjectFirst: "Je doos Cheda-wijnen wacht op je",
+      subjectFinal: "Laatste herinnering: je Cheda-bestelling is nog niet afgerond",
+      textFirst: "We zagen dat je bestelling nog niet is afgerond. We hebben je keuze bewaard:",
+      textFinal: "Een laatste herinnering: je bestelling is nog niet afgerond.",
+      help: "Gratis levering in België, alle taksen inbegrepen. Vragen? Beantwoord deze e-mail of stuur ons een WhatsApp: {whatsapp}.",
+      smsNamed: "Wine Portugal: Hallo {name}, je Cheda-bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+      smsAnon: "Wine Portugal: je Cheda-bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+    },
   },
 };
 

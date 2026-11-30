@@ -65,7 +65,8 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
   const copy = bfCopyFor(offer.id, locale)!;
   const [catalog, settings, admin] = await Promise.all([getCatalog(offer.slug), getSettings(), getAdmin().catch(() => null)]);
   const bf = settings.black_friday;
-  const country = bfCountryFor(locale);
+  // The Belgian Cheda page in Dutch delivers to Belgium, not the Netherlands.
+  const country = offer.countries.includes(bfCountryFor(locale)) ? bfCountryFor(locale) : offer.countries[0];
   // These offers show the reference price set on their bundles (Admin → Products), unlike the Douro box.
   // Not on the Dutch pages: the Dutch Alcohol Act caps alcohol discounts at 25 % and a struck-through price must be the
   // lowest of the last 30 days (review of 25/11/2026). The bundle saving against single boxes (8-12 %) stays.
