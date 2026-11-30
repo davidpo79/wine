@@ -355,7 +355,8 @@ test("Stripe form: PayPal offered in every market, card-only fallback, bank redi
 test("bank transfer: IBAN details from the PaymentIntent, Spanish buyers get a German IBAN", async () => {
   const { bankTransferDetails, bankTransferCountry, formatIban } = await import("../src/lib/bank-transfer");
   assert.equal(bankTransferCountry("ES"), "DE");
-  assert.equal(bankTransferCountry("BE"), "BE");
+  assert.equal(bankTransferCountry("BE"), "FR"); // Stripe refuses BE
+  assert.equal(bankTransferCountry("NL"), "NL");
   assert.equal(formatIban("DE89370400440532013000"), "DE89 3704 0044 0532 0130 00");
   const pi = {
     next_action: {

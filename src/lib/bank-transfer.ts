@@ -3,9 +3,13 @@
 import type Stripe from "stripe";
 import type { Country, Locale } from "./markets";
 
-/** The IBAN's country. Stripe cannot issue new Spanish IBANs, so Spanish buyers get a German one (SEPA: same as a domestic transfer). */
-export function bankTransferCountry(country: Country): "DE" | "NL" | "BE" | "FR" | "IE" {
-  return country === "NL" || country === "BE" || country === "DE" ? country : "DE";
+/**
+ * The IBAN's country. Stripe issues EU bank-transfer IBANs only in DE, FR, IE and NL (30/11/2026: "BE" was refused,
+ * which dropped every Belgian payment to card only). Belgium gets a French IBAN, Spain a German one: within SEPA a
+ * transfer to any of them is a normal domestic transfer.
+ */
+export function bankTransferCountry(country: Country): "DE" | "NL" | "FR" | "IE" {
+  return country === "NL" || country === "DE" ? country : country === "BE" ? "FR" : "DE";
 }
 
 export type BankTransferDetails = { iban: string; bic: string | null; holder: string | null; reference: string; amountCents: number; hostedUrl: string | null };
