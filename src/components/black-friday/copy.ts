@@ -1091,6 +1091,98 @@ BF_OFFER_COPY.chedabe = {
   },
 };
 
+/** Galhofa mix, Netherlands and Belgium (Amir and David, 02/12/2026): the Belgian warehouse stock at the Cheda prices,
+ *  45 € / 75 € / 102 € (3 boxes at 102 €, not 99 €: the Dutch Alcohol Act caps discounts, multi-box deals included, at
+ *  25 %). Same page as the Belgian Cheda one, not a Black Friday page: no countdown, no deadline, no price comparison
+ *  on the Dutch page. Delivered to the Netherlands (and Belgium in French). */
+const GALHOFA_IMG = { hero: "/lp/bf/bottles.webp", heroW: 1200, heroH: 712, cut: "/lp/bf/bottles-cut.webp", who: "/lp/bf/who-warehouse.webp" };
+const CN = BF_OFFER_COPY.chedabe.nl!;
+const CF = BF_OFFER_COPY.chedabe.fr!;
+const GALHOFA_WINES_NL = BF_OFFER_COPY.galhofa.nl!.wines;
+const GALHOFA_WINES_FR = BF_OFFER_COPY.galhofa.fr!.wines;
+BF_OFFER_COPY.galhofa = {
+  nl: {
+    ...CN,
+    images: GALHOFA_IMG,
+    metaTitle: "Galhofa · 6 wijnen uit de Douro voor € 45 · gratis verzending",
+    metaDescription: "Galhofa, Douro DOC: 3 rode, 2 witte en 1 rosé, rechtstreeks van de producent. € 45 per doos van 6, € 75 voor 2, € 102 voor 3. Inclusief btw en gratis verzending in Nederland.",
+    topBar: "🍷 GALHOFA · WIJNEN UIT DE DOURO · GRATIS VERZENDING · INCLUSIEF BTW 🍷",
+    h1a: "GALHOFA",
+    h1b: "· WIJNEN UIT DE DOURO",
+    headline: "1 doos · 6 flessen – {price}",
+    headlineNote: "Inclusief btw en gratis verzending",
+    sub: "6 Galhofa-wijnen uit de Douro, van de producent naar je deur",
+    bundles: {
+      bfg1: { title: "1 doos", bottles: "6 flessen" },
+      bfg2: { title: "2 dozen", bottles: "12 flessen", badge: "Meest gekozen" },
+      bfg3: { title: "3 dozen", bottles: "18 flessen", badge: "Laagste prijs per fles" },
+    },
+    checks: ["Inclusief btw", "Gratis verzending in Nederland", "Verwachte levering binnen {days} werkdagen na verzending", "Veilig betalen: kaart, PayPal, Klarna, overschrijving"],
+    freeShip: { big: "Gratis verzending", small: "Verwacht binnen {days} werkdagen na verzending" },
+    wines: GALHOFA_WINES_NL,
+    story: [CN.story[0], CN.story[1], CN.story[2], { img: "/lp/bf/bottles-cut.webp", h: "Naar jou", p: "Je doos wordt ingepakt in ons magazijn in België en komt naar verwachting binnen {days} werkdagen na verzending aan, met track & trace." }],
+    evening: [
+      { when: "Als aperitief", wine: "Rosé", img: "/lp/bf/rose.webp", p: "De Galhofa Rosé, goed gekoeld, bij olijven, kaas en hapjes." },
+      { when: "Als voorgerecht", wine: "Wit", img: "/lp/bf/white.webp", p: "De Galhofa Branco bij zeevruchten, vis of salade." },
+      { when: "Als hoofdgerecht", wine: "Rood", img: "/lp/bf/red.webp", p: "De Galhofa Tinto bij gebraad, stoofschotels en belegen kaas." },
+    ],
+    why: [
+      { h: "Rechtstreeks van de producent", p: "Geen groothandel, geen winkel ertussen. Galhofa komt van Vinilourenço, een wijnhuis in de Douro Superior, rechtstreeks bij jou thuis." },
+      { h: "Douro DOC", p: "Wijnen met beschermde oorsprong uit de Douro-vallei, het oudste afgebakende wijngebied ter wereld." },
+      { h: "Uit ons magazijn in België", p: "De dozen staan al in België: snelle, gratis verzending naar Nederland, zonder extra kosten." },
+    ],
+    how: ["Je kiest 1, 2 of 3 dozen en betaalt veilig.", "Wij pakken je bestelling in ons magazijn in België.", "Je ontvangt ze naar verwachting binnen {days} werkdagen na verzending, met track & trace."],
+    faq: [
+      { q: "Is de verzending echt gratis?", a: "Ja. De prijs is inclusief verzending in Nederland en btw. Er komen geen extra kosten bij." },
+      { q: "Wanneer komt mijn bestelling aan?", a: "Naar verwachting binnen {days} werkdagen na verzending uit ons magazijn in België. Je ontvangt de track & trace-code per e-mail." },
+      { q: "Waar leveren jullie?", a: "Deze doos leveren we in Nederland (en in België)." },
+      { q: "Hoe kan ik betalen?", a: "Met kaart, PayPal, Klarna, Apple Pay, Google Pay of overschrijving, op de beveiligde pagina van Stripe. Wij bewaren je kaartgegevens niet." },
+      ...CN.faq.slice(4),
+    ],
+    productName: "Galhofa · 6 Douro-wijnen",
+    trust: ["🍷 Galhofa: 3 rode, 2 witte, 1 rosé · Douro DOC", "🚚 Gratis verzending met track & trace · verwacht binnen {days} werkdagen na verzending", "🔒 Veilig betalen via Stripe · wij bewaren geen kaartgegevens", "↩️ Fles gebroken? Gratis vervangen · 14 dagen bedenktijd", "💬 Vragen? WhatsApp +351 910 348 577"],
+    recovery: {
+      ...CN.recovery,
+      titleFirst: "Je 6 Galhofa-wijnen wachten op je",
+      subjectFirst: "Je doos Galhofa-wijnen wacht op je",
+      subjectFinal: "Laatste herinnering: je Galhofa-bestelling is nog niet afgerond",
+      help: "Gratis verzending, inclusief btw. Vragen? Beantwoord deze e-mail of stuur ons een WhatsApp: {whatsapp}.",
+      smsNamed: "Wine Portugal: Hallo {name}, je Galhofa-bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+      smsAnon: "Wine Portugal: je Galhofa-bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+    },
+  },
+  fr: {
+    ...CF,
+    images: GALHOFA_IMG,
+    metaTitle: "Galhofa · 6 vins du Douro pour 45 € · livraison gratuite",
+    metaDescription: "Galhofa, Douro DOC : 3 rouges, 2 blancs et 1 rosé, directement du producteur. 45 € le carton de 6, 75 € les 2, 102 € les 3. Toutes taxes incluses, livraison gratuite.",
+    topBar: "🍷 GALHOFA · VINS DU DOURO · LIVRAISON GRATUITE · TOUTES TAXES INCLUSES 🍷",
+    h1a: "GALHOFA",
+    h1b: "· VINS DU DOURO",
+    sub: "6 vins Galhofa du Douro, du producteur à votre porte",
+    bundles: {
+      bfg1: { title: "1 carton", bottles: "6 bouteilles" },
+      bfg2: { title: "2 cartons", bottles: "12 bouteilles", badge: "Le plus choisi" },
+      bfg3: { title: "3 cartons", bottles: "18 bouteilles", badge: "Meilleur prix" },
+    },
+    wines: GALHOFA_WINES_FR,
+    story: [CF.story[0], CF.story[1], CF.story[2], { img: "/lp/bf/bottles-cut.webp", h: "Chez vous", p: "Votre carton est préparé dans notre entrepôt en Belgique et arrive en {days} jours ouvrables, avec suivi." }],
+    evening: [
+      { when: "À l'apéritif", wine: "Rosé", img: "/lp/bf/rose.webp", p: "Le Galhofa Rosé, bien frais, avec olives, fromage et amuse-bouches." },
+      { when: "En entrée", wine: "Blanc", img: "/lp/bf/white.webp", p: "Le Galhofa Branco avec fruits de mer, poisson ou salade." },
+      { when: "En plat", wine: "Rouge", img: "/lp/bf/red.webp", p: "Le Galhofa Tinto avec rôtis, plats mijotés et fromages affinés." },
+    ],
+    why: [
+      { h: "Du producteur à votre porte", p: "Ni grossiste ni magasin entre les deux. Galhofa vient de Vinilourenço, un domaine du Douro Superior, et arrive directement chez vous." },
+      CF.why[1],
+      CF.why[2],
+    ],
+    productName: "Galhofa · 6 vins du Douro",
+    trust: ["🍷 Galhofa : 3 rouges, 2 blancs, 1 rosé · Douro DOC", ...CF.trust.slice(1)],
+    recovery: { ...CF.recovery, titleFirst: "Vos 6 vins Galhofa vous attendent", subjectFirst: "Votre carton de vins Galhofa vous attend", subjectFinal: "Dernier rappel : votre commande Galhofa n'est pas terminée", smsNamed: "Wine Portugal : Bonjour {name}, votre commande Galhofa ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}", smsAnon: "Wine Portugal : votre commande Galhofa ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}" },
+  },
+};
+
 /** The copy of an offer in a language (null: the offer is not sold in that language). */
 export function bfCopyFor(offer: BfOfferId, locale: BfLocale): BfCopy | null {
   return offer === "douro6" ? ((BF_COPY as Partial<Record<BfLocale, BfCopy>>)[locale] ?? null) : (BF_OFFER_COPY[offer][locale] ?? null);

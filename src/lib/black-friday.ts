@@ -20,7 +20,7 @@ export const isBfLocale = (x: unknown): x is BfLocale => typeof x === "string" &
  * ES); the sparkling wine and Poço do Canto boxes (16/11/2026) sell in Spain; "pocoeu" (18/11/2026) is the Poço do Canto
  * box for Germany, the Netherlands and Belgium, from the Belgian warehouse, with its own prices (same page path).
  */
-// "galhofa" (18/11/2026) is the Galhofa mix for the Netherlands and Belgium, with a reference price.
+// "galhofa" (18/11/2026) is the Galhofa mix for the Netherlands and Belgium; from 02/12/2026 at 45 / 75 / 102 €, no longer Black Friday.
 // "sekt" (19/11/2026) is the D. Graça sparkling box for Germany, from the Belgian warehouse (UPS).
 // "chedade" (23/11/2026) is the same Cheda box for Germany at 55 € on its own page: a price test (David), Spain keeps 68,50 €.
 // "chedabe" (30/11/2026) is the Cheda box for Belgium (French and Dutch), 45 € / 75 € / 99 €, reference 68,50 € a box (David's ads).
@@ -42,7 +42,7 @@ export const BF_OFFERS: Record<BfOfferId, BfOffer> = {
   douro6: { id: "douro6", slug: BF_PRODUCT_SLUG, prefix: "bf", bottlesPerBox: 6, path: "", locales: ["de", "es", "ru"], countries: ["DE", "ES", "PT"], contentName: "Black Friday 6 Douro", productName: { es: "Black Friday · 6 vinos del Douro", de: "Black Friday · 6 Cheda Douro-Weine", ru: "Black Friday · 6 вин Cheda из Дору" } },
   burbujas: { id: "burbujas", slug: "black-friday-espumoso-3", prefix: "bfs", bottlesPerBox: 3, path: "espumoso", locales: ["es"], countries: ["ES", "PT"], contentName: "Black Friday Espumoso D. Graca 3", productName: { es: "Black Friday · 3 espumosos D. Graça Bruto", de: "Black Friday · 3 D. Graça Sekt" } },
   poco: { id: "poco", slug: "black-friday-poco-do-canto-6", prefix: "bfp", bottlesPerBox: 6, path: "poco-do-canto", locales: ["es", "pt"], countries: ["ES", "PT"], contentName: "Black Friday Poco do Canto 6", productName: { es: "Black Friday · 6 Poço do Canto Palhete 2019", de: "Black Friday · 6 Poço do Canto Palhete 2019", pt: "Black Friday · 6 Poço do Canto Palhete 2019" } },
-  galhofa: { id: "galhofa", slug: "black-friday-galhofa-mix-6", prefix: "bfg", bottlesPerBox: 6, path: "galhofa", locales: ["nl", "fr"], countries: ["NL", "BE"], contentName: "Black Friday Galhofa mix 6 NL BE", productName: { nl: "Black Friday · 6 Galhofa-wijnen uit de Douro", fr: "Black Friday · 6 vins Galhofa du Douro" } },
+  galhofa: { id: "galhofa", slug: "black-friday-galhofa-mix-6", prefix: "bfg", bottlesPerBox: 6, path: "galhofa", locales: ["nl", "fr"], countries: ["NL", "BE"], contentName: "Black Friday Galhofa mix 6 NL BE", productName: { nl: "Galhofa · 6 Douro-wijnen", fr: "Galhofa · 6 vins du Douro" } },
   sekt: { id: "sekt", slug: "black-friday-sekt-3-de", prefix: "bfk", bottlesPerBox: 3, path: "sekt", locales: ["de"], countries: ["DE"], contentName: "Black Friday Sekt D. Graca 3 DE", productName: { de: "Black Friday · 3 D. Graça Sekt" } },
   chedade: { id: "chedade", slug: "black-friday-cheda-6-de-55", prefix: "bfc", bottlesPerBox: 6, path: "cheda-55", locales: ["de"], countries: ["DE"], contentName: "Black Friday Cheda 6 DE 55", productName: { de: "Black Friday · 6 Cheda Douro-Weine" } },
   chedabe: { id: "chedabe", slug: "black-friday-cheda-6-be", prefix: "bfb", bottlesPerBox: 6, path: "cheda", locales: ["fr", "nl"], countries: ["BE"], contentName: "Cheda 6 BE", productName: { fr: "Cheda · 6 vins du Douro", nl: "Cheda · 6 Douro-wijnen" } },
@@ -112,10 +112,12 @@ export const BF_OFFER_BUNDLES: Record<Exclude<BfOfferId, "douro6">, BfBundleSeed
   // 120 € a box as in his ad (his choice, flagged: PAngV §11 / Omnibus wants the lowest price of the last 30 days).
   // Galhofa mix for the Netherlands and Belgium (David, 18/11/2026): the Douro box prices with his reference price of
   // 137 € a box (-50%), as in his ad (his choice; Omnibus flagged).
+  // 02/12/2026 (Amir and David): the Belgian warehouse stock at the Cheda prices, 45 / 75 / 102 € (3 boxes at 102 €: the
+  // Dutch Alcohol Act caps discounts, multi-box deals included, at 25 %); "prix précédent" 68,50 € a box (French page only).
   galhofa: [
-    { key: "bfg1", label: "Black Friday · Galhofa NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 6850, compareAtCents: 13700, shippingCents: 0, badge: null, sort: 51 },
-    { key: "bfg2", label: "Black Friday · Galhofa NL/BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 12900, compareAtCents: 27400, shippingCents: 0, badge: "Mais escolhido", sort: 52 },
-    { key: "bfg3", label: "Black Friday · Galhofa NL/BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 18500, compareAtCents: 41100, shippingCents: 0, badge: "Melhor preço", sort: 53 },
+    { key: "bfg1", label: "Galhofa NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 4500, compareAtCents: 6850, shippingCents: 0, badge: null, sort: 51 },
+    { key: "bfg2", label: "Galhofa NL/BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 7500, compareAtCents: 13700, shippingCents: 0, badge: "Mais escolhido", sort: 52 },
+    { key: "bfg3", label: "Galhofa NL/BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 10200, compareAtCents: 20550, shippingCents: 0, badge: "Melhor preço", sort: 53 },
   ],
   // Germany (David, 19/11/2026): 3 bottles of D. Graça Bruto from the Belgian warehouse, 90 € with the reference price of
   // his ad (180 €, his choice; Omnibus flagged); 2 and 3 boxes as in Spain.

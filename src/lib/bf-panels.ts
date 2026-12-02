@@ -41,8 +41,11 @@ export const BF_PANEL_ADS: Record<BfOfferId, { locale: string; src: string; labe
     { locale: "de", src: "/ads/bf12_poco_winner_de_4x5.jpg", label: "Germany · paused" },
   ],
   galhofa: [
-    { locale: "nl", src: "/ads/bfg_galhofa_box_nl_4x5.jpg", label: "Box · NL · paused" },
-    { locale: "fr", src: "/ads/bfg_galhofa_box_fr_4x5.jpg", label: "Box · BE (FR) · paused" },
+    { locale: "nl", src: "/ads/bfg_galhofa_nl_1box_4x5.jpg", label: "Zonder tussenhandel · 1 doos · € 45 (02/12)" },
+    { locale: "nl", src: "/ads/bfg_galhofa_nl_2box_4x5.jpg", label: "Zonder tussenhandel · 2 dozen · € 75 (02/12)" },
+    { locale: "nl", src: "/ads/bfg_galhofa_nl_3box_4x5.jpg", label: "Zonder tussenhandel · 3 dozen · € 102 (02/12)" },
+    { locale: "nl", src: "/ads/bfg_galhofa_box_nl_4x5.jpg", label: "Box · NL · Black Friday · paused" },
+    { locale: "fr", src: "/ads/bfg_galhofa_box_fr_4x5.jpg", label: "Box · BE (FR) · Black Friday · paused" },
   ],
   sekt: [{ locale: "de", src: "/ads/bf13_sekt_winner_de_4x5.jpg", label: "Winner style · paused" }],
   chedabe: [
@@ -70,7 +73,7 @@ export const BF_PANEL_CAMPAIGNS: Record<BfOfferId, { country: string; active: bo
     { country: "DE", active: false, budget: 60, note: "paused 21/11" },
   ],
   galhofa: [
-    { country: "NL", active: false, budget: 100, note: "its only ad paused 20/11 (197 € for 1 sale), spends nothing" },
+    { country: "NL", active: false, budget: 100, note: "from 02/12: 45 / 75 / 102 € (Belgian warehouse stock), new Dutch ads; to start once iDEAL is approved" },
     { country: "BE", active: false, budget: 100, note: "paused 21/11, budget moved to Poço BE" },
   ],
   sekt: [{ country: "DE", active: false, budget: 40, note: "paused 21/11" }],
@@ -84,7 +87,7 @@ export const BF_PANEL_TITLE: Record<BfOfferId, string> = {
   burbujas: "3 sparkling D. Graça Bruto · Spain",
   poco: "6 Poço do Canto Palhete 2019 · Spain",
   pocoeu: "6 Poço do Canto Palhete 2019 · Germany, Netherlands, Belgium",
-  galhofa: "6 Galhofa (3 red, 2 white, 1 rosé) · Netherlands, Belgium",
+  galhofa: "6 Galhofa (3 red, 2 white, 1 rosé) · Netherlands, Belgium, 45 / 75 / 102 € (Belgian warehouse)",
   sekt: "3 sparkling D. Graça Bruto · Germany (Belgian warehouse)",
   chedade: "6 Cheda (3 red, 2 white, 1 rosé) at 55 € · Germany price test (Belgian warehouse)",
   chedabe: "6 Cheda (3 red, 2 white, 1 rosé) · Belgium, 45 / 75 / 99 € (Belgian warehouse)",
