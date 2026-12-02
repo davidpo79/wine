@@ -11,11 +11,11 @@ const ROOT = resolve(import.meta.dirname, "../..");
 const out = resolve(process.argv[2] ?? "public/ads");
 const file = (p: string) => `file://${ROOT}/${p}`;
 
-type Ad = { id: string; boxes: string; price: string; per: string };
+type Ad = { id: string; n: number; boxes: string; price: string; per: string };
 const ADS: Ad[] = [
-  { id: "1box", boxes: "6 Douro-wijnen", price: "€ 45", per: "€ 7,50 per fles" },
-  { id: "2box", boxes: "2 dozen · 12 Douro-wijnen", price: "€ 75", per: "€ 6,25 per fles" },
-  { id: "3box", boxes: "3 dozen · 18 Douro-wijnen", price: "€ 102", per: "€ 5,67 per fles" },
+  { id: "1box", n: 1, boxes: "1 doos · 6 flessen", price: "€ 45", per: "€ 7,50 per fles" },
+  { id: "2box", n: 2, boxes: "2 dozen · 12 flessen", price: "€ 75", per: "€ 6,25 per fles" },
+  { id: "3box", n: 3, boxes: "3 dozen · 18 flessen", price: "€ 102", per: "€ 5,67 per fles" },
 ];
 
 const FONT = `@font-face{font-family:Inter;src:url(${file("src/fonts/inter-latin-wght-normal.woff2")}) format("woff2");font-weight:100 900}
@@ -31,20 +31,27 @@ body{width:1080px;height:${h}px;overflow:hidden;background:#5a0d14}
 .head{position:absolute;left:0;right:0;top:${h > 1400 ? 120 : 44}px;text-align:center}
 .h1{font:700 74px/0.98 Corm,serif;letter-spacing:.01em;text-transform:uppercase;color:#f6ead2;text-shadow:0 3px 0 #3a060b,0 8px 24px #0008}
 .h1 b{display:block;font-size:92px}
-.band{display:inline-block;margin-top:14px;padding:8px 46px;background:linear-gradient(90deg,#c9a14d00,#e6c675 12%,#f3dd9a 50%,#e6c675 88%,#c9a14d00);color:#5a0d14;font:700 50px/1 Corm,serif;text-transform:uppercase;letter-spacing:.01em}
+.band{display:inline-block;margin-top:16px;padding:12px 40px 10px;background:linear-gradient(#ffe46b,#f5c518);border-radius:12px;color:#4a0a11;font:900 60px/1 Inter;text-transform:uppercase;letter-spacing:-.01em;font-variant-numeric:lining-nums;box-shadow:0 6px 0 #a8850f,0 14px 30px #0007}
 .price .e{margin-right:14px}
 .price{margin-top:10px;font:900 118px/1.05 Inter;letter-spacing:-.02em;color:#6b0f1a;-webkit-text-stroke:0;text-shadow:0 2px 0 #f3dd9a,0 0 2px #f3dd9a}
 .pricebox{display:inline-block;margin-top:10px;padding:0 44px 4px;background:radial-gradient(#fff6dcf2,#f3dd9ad9 70%,#f3dd9a00 100%);border-radius:30px}
 .note{margin-top:4px;font:800 30px/1.2 Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000c}
 .per{margin-top:6px;font:700 30px/1.2 Inter;color:#f3dd9a;text-shadow:0 2px 8px #000c}
 .bottles{position:absolute;left:50%;transform:translateX(-50%);bottom:${h > 1400 ? 400 : 236}px;width:${h > 1400 ? 980 : 860}px;filter:drop-shadow(0 26px 30px #000a)}
+.cartons{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:14px;bottom:${h > 1400 ? 400 : 250}px}
+.cartons.pyr{flex-direction:column;align-items:center;gap:0}.cartons.pyr .row{display:flex;gap:14px}.cartons.pyr .row:first-child{margin-bottom:-26px}
+.carton{position:relative;filter:drop-shadow(0 22px 26px #000b)}
+.carton img{display:block;width:100%}
+.carton .front{position:absolute;left:-1.5%;right:-1.5%;bottom:-4%;height:34%;background:linear-gradient(#d9b27c,#b88a52 60%,#a57843);border-radius:6px 6px 10px 10px;box-shadow:inset 0 4px 0 #ecd1a4,inset 0 -6px 12px #7a5428aa;display:flex;align-items:center;justify-content:center}
+.carton .front::before{content:"";position:absolute;left:4%;right:4%;top:-9%;height:12%;background:linear-gradient(#c79c66,#e2c08f);clip-path:polygon(0 100%,6% 0,94% 0,100% 100%);}
+.carton .front span{font:700 var(--fs) Corm,serif;letter-spacing:.12em;color:#3a2412}
 .ground{position:absolute;left:0;right:0;bottom:${h > 1400 ? 360 : 200}px;height:120px;background:radial-gradient(ellipse at 50% 30%,#00000066,#0000 70%)}
 .bar{position:absolute;left:22px;right:22px;bottom:22px;height:${h > 1400 ? 340 : 210}px;background:linear-gradient(#6b0f1a,#4a0a11);border-top:5px solid #d8b25a;display:flex;align-items:center;justify-content:space-between;padding:0 46px;gap:26px}
 .bar .l{font:800 34px/1.15 Inter;text-transform:uppercase;color:#f6ead2;letter-spacing:.02em}
 .cta{flex:none;padding:22px 40px;border-radius:999px;background:linear-gradient(#f6e2a1,#d4ad55);color:#4a0a11;font:700 52px/1 Corm,serif;text-transform:uppercase;box-shadow:0 6px 0 #8a6a25,0 12px 26px #0008}
 .url{position:absolute;left:0;right:0;bottom:${h > 1400 ? 70 : 0}px;text-align:center;font:700 40px/1 Corm,serif;color:#f6ead2;display:none}
 .foot{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:600 20px/1 Inter;color:#f6ead2cc;letter-spacing:.04em}
-${h > 1400 ? ".bar{flex-direction:column;justify-content:center;padding-bottom:40px}.bar .l{text-align:center}" : ".foot{bottom:236px;text-shadow:0 1px 6px #000}"}
+${h > 1400 ? ".bar{flex-direction:column;justify-content:center;padding-bottom:40px}.bar .l{text-align:center}" : ".bar{padding-bottom:26px}.foot{bottom:34px}"}
 `;
 
 const html = (a: Ad, h: number) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS(h)}</style></head><body><div class="ad">
@@ -57,7 +64,15 @@ const html = (a: Ad, h: number) => `<!doctype html><html><head><meta charset="ut
     <div class="per">${a.per}</div>
   </div>
   <div class="ground"></div>
-  <img class="bottles" src="${file("public/lp/bf/bottles-cut.webp")}">
+  ${(() => {
+    const box = (w: number, fs: number) => `<div class="carton" style="width:${w}px;--fs:${fs}px/1"><img src="${file("public/lp/bf/bottles-cut.webp")}"><div class="front"><span>GALHOFA</span></div></div>`;
+    if (a.n === 3) {
+      const [bw, tw] = h > 1400 ? [490, 440] : [470, 410];
+      return `<div class="cartons pyr"><div class="row">${box(tw, 40)}</div><div class="row low">${box(bw, 44)}${box(bw, 44)}</div></div>`;
+    }
+    const w = a.n === 1 ? (h > 1400 ? 900 : 760) : 500;
+    return `<div class="cartons">${box(w, a.n === 1 ? 64 : 44).repeat(a.n)}</div>`;
+  })()}
   <div class="bar"><div class="l">Rechtstreeks van<br>de wijnboer naar<br>je deur</div><div class="cta">Nu bestellen ›</div></div>
   <div class="foot">WINE-PORTUGAL.COM · Galhofa · Douro DOC · 3 rood, 2 wit, 1 rosé · 18+</div>
   <div class="frame"></div>
