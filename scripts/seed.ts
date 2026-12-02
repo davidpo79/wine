@@ -332,5 +332,18 @@ if (resetEmail && resetPw) {
   }
 }
 
+// One-time update, 02/12/2026 (Amir and David): the Galhofa mix for the Netherlands and Belgium at the Cheda prices, to
+// clear the Belgian warehouse: 45 / 75 / 102 €, "prix précédent" 68,50 € a box (not shown on the Dutch page).
+{
+  const MARK = "patch_galhofa_nlbe_45_20261202";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    for (const b of BF_OFFER_BUNDLES.galhofa)
+      await db.update(schema.bundles).set({ priceCents: b.priceCents, compareAtCents: b.compareAtCents, label: b.label }).where(eq(schema.bundles.key, b.key));
+    await db.insert(schema.settings).values({ key: MARK, value: true }).onConflictDoNothing();
+    console.log("patch applied: Galhofa NL/BE 45 / 75 / 102 €");
+  }
+}
+
 console.log("seed done");
 await pg.end();

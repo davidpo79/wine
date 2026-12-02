@@ -127,8 +127,10 @@ const STRIP: Record<string, [string, string, string]> = {
   fr: ["Livraison gratuite", "Toutes taxes incluses", "Du producteur à votre porte"],
   ru: ["Бесплатная доставка", "Все налоги включены", "От производителя к вашей двери"],
 };
-function ValueStrip({ locale }: { locale: string }) {
-  const [ship, taxes, producer] = STRIP[locale] ?? STRIP.es;
+// Dutch in the Netherlands (the Galhofa page, 02/12/2026): "btw" and "naar je deur", not the Belgian "taksen" / "tot bij jou".
+const STRIP_NL_NL: [string, string, string] = ["Gratis verzending", "Inclusief btw", "Van de producent naar je deur"];
+function ValueStrip({ locale, country }: { locale: string; country: string }) {
+  const [ship, taxes, producer] = locale === "nl" && country === "NL" ? STRIP_NL_NL : (STRIP[locale] ?? STRIP.es);
   return (
     <ul className="bf-strip">
       <li><span className="bf-strip-ico">{TRUST_ICONS.truck}</span>{ship}</li>
@@ -374,7 +376,7 @@ export function BlackFridayPage({
             </div>
             </div>
           )}
-          <ValueStrip locale={locale} />
+          <ValueStrip locale={locale} country={country} />
           <TrustIcons trust={copy.trust} locale={locale} vars={v} />
           <p className="bf-mix">
             {copy.mix.map((m, i) => (
