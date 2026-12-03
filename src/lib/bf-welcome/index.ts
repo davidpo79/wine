@@ -75,9 +75,14 @@ const boughtThisBlackFriday = async (email: string) =>
       .limit(1)
   ).length > 0;
 
+/** The welcome sequence speaks of Black Friday in every email: stopped for good on 03/12/2026 (David). */
+export const BF_WELCOME_OVER = true;
+
 /** Puts one person on the sequence (no-op when already on it, after the cutoff or when switched off). */
 export async function enrollWelcome(email0: string, name: string | null, locale: WelcomeLocale, now = new Date()) {
   const email = email0.trim().toLowerCase();
+  // Black Friday is over (David, 03/12/2026): nobody new joins the sequence.
+  if (BF_WELCOME_OVER) return 0;
   const settings = await getSettings();
   if (!settings.bf_welcome_enabled) return 0;
   const [already] = await db.select({ id: T.id }).from(T).where(eq(T.email, email)).limit(1);
@@ -275,6 +280,11 @@ export async function varsFor(locale: WelcomeLocale, email: string, name: string
 
 /** Enrolls new signups, then sends what is due. Called every minute by the worker (instrumentation-node.ts). */
 export async function processBfWelcome(limit = 40) {
+  // Black Friday is over (David, 03/12/2026): the emails still waiting are cancelled, none is sent.
+  if (BF_WELCOME_OVER) {
+    await db.update(T).set({ status: "skipped", result: { reason: "black_friday_over" } }).where(eq(T.status, "pending"));
+    return 0;
+  }
   const settings = await getSettings();
   if (!settings.bf_welcome_enabled) return 0;
   await enrollFromLeads(settings.bf_welcome_backfill);
