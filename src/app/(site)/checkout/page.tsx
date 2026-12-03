@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { guideFor } from "@/lib/ebook";
 import { cookies } from "next/headers";
 import { getCatalog } from "@/lib/catalog";
-import { BF_ALL_COUNTRIES, bfCountryFor, bfHref, bfOfferCountries, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
+import { BF_ALL_COUNTRIES, customerName, bfCountryFor, bfHref, bfOfferCountries, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { getAdmin } from "@/lib/auth";
 import { fmt } from "@/lib/i18n/rich";
@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const resumed = sp.o && sp.t ? await loadDraft(sp.o, sp.t) : null;
   const offer = bfOfferFor(resumed ? resumed.bundleKey : sp.b);
   const locale = resumed?.locale ?? sp.l;
-  const name = offer ? (isBfLocale(locale) && offer.locales.includes(locale) ? offer.productName[locale] : offer.productName[offer.locales[0]]) : "Trilogia 2160";
+  const name = offer ? customerName((isBfLocale(locale) && offer.locales.includes(locale) ? offer.productName[locale] : offer.productName[offer.locales[0]]) ?? offer.contentName) : "Trilogia 2160";
   return { title: `Checkout · ${name} | Wine Portugal`, robots: { index: false, follow: false } };
 }
 

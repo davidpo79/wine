@@ -121,13 +121,13 @@ export const BF_CROSS_OFFERS: Record<BfOfferId, { to: BfOfferId; priceCents: num
 const BF_CROSS_COPY: Record<BfOfferId, { title: string; label: string; description: string; image: string }> = {
   burbujas: {
     title: "3 espumosos D. Graça Bruto para las fiestas",
-    label: "Black Friday · 3 espumosos D. Graça Bruto (oferta tras la compra)",
+    label: "3 espumosos D. Graça Bruto (oferta tras la compra)",
     description: "3 botellas de espumoso brut del Douro, para Navidad y Nochevieja. Llegan en la misma caja, sin gastos de envío.",
     image: "/lp/bf/espumoso-hero.webp",
   },
   douro6: {
     title: "La caja de 6 vinos del Douro",
-    label: "Black Friday · 6 vinos del Douro (oferta tras la compra)",
+    label: "6 vinos del Douro (oferta tras la compra)",
     description: "3 tintos, 2 blancos y 1 rosado del Douro DOC. Llegan en el mismo envío, sin gastos de envío.",
     image: "/lp/bf/bottles-cut.webp",
   },

@@ -17,7 +17,7 @@ const MIN_CUSTOMERS = 10; // checkout: "N customers have already bought" from 10
 type T = { customers: (n: number) => string; now: (n: number) => string; today: (n: number) => string; sold: (n: number) => string; bought: (city: string, n: number) => string; verified: string; rtf: string };
 const TEXT: Record<string, T> = {
   es: {
-    customers: (n) => `${n} clientes ya han comprado en este Black Friday`,
+    customers: (n) => `${n} clientes ya han comprado`,
     now: (n) => `${n} personas están viendo esta oferta ahora`,
     today: (n) => `${n} personas han visto esta oferta hoy`,
     sold: (n) => `${n} cajas vendidas en las últimas 24 h`,
@@ -26,7 +26,7 @@ const TEXT: Record<string, T> = {
     rtf: "es",
   },
   de: {
-    customers: (n) => `${n} Kunden haben an diesem Black Friday schon bestellt`,
+    customers: (n) => `${n} Kunden haben schon bestellt`,
     now: (n) => `${n} Personen sehen sich dieses Angebot gerade an`,
     today: (n) => `${n} Personen haben dieses Angebot heute angesehen`,
     sold: (n) => `${n} Boxen in den letzten 24 Std. verkauft`,
@@ -35,7 +35,7 @@ const TEXT: Record<string, T> = {
     rtf: "de",
   },
   nl: {
-    customers: (n) => `${n} klanten bestelden al deze Black Friday`,
+    customers: (n) => `${n} klanten bestelden al`,
     now: (n) => `${n} mensen bekijken deze aanbieding nu`,
     today: (n) => `${n} mensen bekeken deze aanbieding vandaag`,
     sold: (n) => `${n} dozen verkocht in de laatste 24 uur`,
@@ -44,7 +44,7 @@ const TEXT: Record<string, T> = {
     rtf: "nl",
   },
   fr: {
-    customers: (n) => `${n} clients ont déjà commandé ce Black Friday`,
+    customers: (n) => `${n} clients ont déjà commandé`,
     now: (n) => `${n} personnes regardent cette offre en ce moment`,
     today: (n) => `${n} personnes ont vu cette offre aujourd'hui`,
     sold: (n) => `${n} caisses vendues ces dernières 24 h`,
@@ -53,7 +53,7 @@ const TEXT: Record<string, T> = {
     rtf: "fr",
   },
   pt: {
-    customers: (n) => `${n} clientes já compraram neste Black Friday`,
+    customers: (n) => `${n} clientes já compraram`,
     now: (n) => `${n} pessoas estão a ver esta oferta agora`,
     today: (n) => `${n} pessoas viram esta oferta hoje`,
     sold: (n) => `${n} caixas vendidas nas últimas 24 h`,
@@ -62,7 +62,7 @@ const TEXT: Record<string, T> = {
     rtf: "pt-PT",
   },
   ru: {
-    customers: (n) => `Уже ${n} покупателей в эту Чёрную пятницу`,
+    customers: (n) => `Уже ${n} покупателей`,
     now: (n) => `${n} чел. сейчас смотрят это предложение`,
     today: (n) => `${n} чел. посмотрели это предложение сегодня`,
     sold: (n) => `Продано коробок за 24 ч: ${n}`,

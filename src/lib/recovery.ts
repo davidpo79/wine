@@ -6,7 +6,8 @@ import { logOrderEvent } from "./orders";
 import { SITE } from "./site";
 import { zonedDate, zonedToUtc } from "./time";
 import { orderCutoffIso, recoveryCopy, sendRecoveryEmail } from "./email";
-import { isBfBundle } from "./black-friday";
+import { isBfBundle, isBfLocale } from "./black-friday";
+import { bfCopyForBundle } from "@/components/black-friday/copy";
 import { assistantFor, dialCall, sendSms, telnyxConfigured } from "./telnyx";
 import { recoveryTemplateLanguage, sendBfRecoveryTemplate, sendRecoveryTemplate, whatsappConfigured } from "./whatsapp";
 import { loadOutboundSettings } from "./outbound-settings";
@@ -127,6 +128,12 @@ export function bundleLabel(o: Pick<Order, "qtyBoxes" | "locale">) {
 }
 
 /** The reminder SMS in the order's language. cutoff: "30/11" style (dayMonthFor). */
+/** An offer whose page is no longer a Black Friday one (no countdown): its texts must not say Black Friday. */
+function plainOffer(order: Order) {
+  const l = orderLocale(order);
+  return !!(isBfLocale(l) && bfCopyForBundle(order.bundleKey, l)?.noCountdown);
+}
+
 export function recoverySmsText(order: Order, link: string, stop: string, cutoff: string) {
   const t = recoveryCopy(order);
   const first = (order.customerName ?? "").trim().split(/\s+/)[0] ?? "";
@@ -174,7 +181,10 @@ export async function runStep(step: Pick<typeof schema.recoverySteps.$inferSelec
     }
     if (step.step === "reminder_20m" && order.phone && order.consentMessages) {
       let whatsappSent = false;
-      if (whatsappConfigured() && isBfBundle(order.bundleKey)) {
+      if (whatsappConfigured() && isBfBundle(order.bundleKey) && plainOffer(order)) {
+        // Black Friday is over (David, 03/12/2026): the Meta-approved template says "Black Friday", the SMS below does not.
+        result.whatsapp = "skipped: the Black Friday template names Black Friday";
+      } else if (whatsappConfigured() && isBfBundle(order.bundleKey)) {
         // Black Friday has its own template (es, de, nl, fr, pt). While Meta has not approved a language the send
         // fails and the SMS below goes out instead.
         channels.push("whatsapp");
@@ -350,37 +360,37 @@ const BF_PERSONA: Record<Locale, { name: string; language: string; greeting: (fi
   es: {
     name: "Lucía",
     language: "Spanish from Spain (informal tú, warm)",
-    greeting: (f, p) => `¡Hola${f ? `, ${f}` : ""}! Soy Lucía, la asistente virtual de Wine Portugal. Esta llamada puede ser grabada. He visto que tu pedido de Black Friday, ${p}, se quedó a medias en nuestra web y quería saber si te quedó alguna duda. ¿Tienes un minuto?`,
+    greeting: (f, p) => `¡Hola${f ? `, ${f}` : ""}! Soy Lucía, la asistente virtual de Wine Portugal. Esta llamada puede ser grabada. He visto que tu pedido, ${p}, se quedó a medias en nuestra web y quería saber si te quedó alguna duda. ¿Tienes un minuto?`,
   },
   de: {
     name: "Miriam",
     language: "German (formal Sie)",
-    greeting: (f, p) => `Hallo${f ? ` ${f}` : ""}! Hier ist Miriam, die virtuelle Assistentin von Wine Portugal. Dieses Gespräch kann aufgezeichnet werden. Ich habe gesehen, dass Ihre Black-Friday-Bestellung, ${p}, auf unserer Website nicht abgeschlossen wurde, und wollte fragen, ob noch etwas offen ist. Haben Sie kurz eine Minute?`,
+    greeting: (f, p) => `Hallo${f ? ` ${f}` : ""}! Hier ist Miriam, die virtuelle Assistentin von Wine Portugal. Dieses Gespräch kann aufgezeichnet werden. Ich habe gesehen, dass Ihre Bestellung, ${p}, auf unserer Website nicht abgeschlossen wurde, und wollte fragen, ob noch etwas offen ist. Haben Sie kurz eine Minute?`,
   },
   nl: {
     name: "Katrien",
     language: "Dutch (formal u)",
-    greeting: (f, p) => `Hallo${f ? ` ${f}` : ""}! U spreekt met Katrien, de virtuele assistent van Wine Portugal. Dit gesprek kan worden opgenomen. Ik zag dat uw Black Friday-bestelling, ${p}, op onze website niet is afgerond en wilde even vragen of u nog vragen heeft. Heeft u een minuutje?`,
+    greeting: (f, p) => `Hallo${f ? ` ${f}` : ""}! U spreekt met Katrien, de virtuele assistent van Wine Portugal. Dit gesprek kan worden opgenomen. Ik zag dat uw bestelling, ${p}, op onze website niet is afgerond en wilde even vragen of u nog vragen heeft. Heeft u een minuutje?`,
   },
   fr: {
     name: "Hélène",
     language: "French (formal vous)",
-    greeting: (f, p) => `Bonjour${f ? ` ${f}` : ""} ! Ici Hélène, l'assistante virtuelle de Wine Portugal. Cet appel peut être enregistré. J'ai vu que votre commande Black Friday, ${p}, n'a pas été finalisée sur notre site, et je voulais savoir s'il vous restait une question. Vous avez une petite minute ?`,
+    greeting: (f, p) => `Bonjour${f ? ` ${f}` : ""} ! Ici Hélène, l'assistante virtuelle de Wine Portugal. Cet appel peut être enregistré. J'ai vu que votre commande, ${p}, n'a pas été finalisée sur notre site, et je voulais savoir s'il vous restait une question. Vous avez une petite minute ?`,
   },
   ru: {
     name: "Olga",
     language: "Russian (polite Вы, speaking of yourself in the feminine)",
-    greeting: (f, p) => `Здравствуйте${f ? `, ${f}` : ""}! Это Ольга, виртуальный ассистент Wine Portugal. Этот звонок может записываться. Я вижу, что Ваш заказ Black Friday, ${p}, на нашем сайте остался незавершённым, и хотела узнать, не осталось ли вопросов. У Вас есть минутка?`,
+    greeting: (f, p) => `Здравствуйте${f ? `, ${f}` : ""}! Это Ольга, виртуальный ассистент Wine Portugal. Этот звонок может записываться. Я вижу, что Ваш заказ, ${p}, на нашем сайте остался незавершённым, и хотела узнать, не осталось ли вопросов. У Вас есть минутка?`,
   },
   pt: {
     name: "Madalena",
     language: "European Portuguese (not Brazilian)",
-    greeting: (f, p) => `Olá${f ? `, ${f}` : ""}! Fala a Madalena, assistente virtual da Wine Portugal. Esta chamada pode ser gravada. Reparei que a sua encomenda de Black Friday, ${p}, ficou a meio no nosso site e quis saber se ficou alguma dúvida. Tem um minutinho?`,
+    greeting: (f, p) => `Olá${f ? `, ${f}` : ""}! Fala a Madalena, assistente virtual da Wine Portugal. Esta chamada pode ser gravada. Reparei que a sua encomenda, ${p}, ficou a meio no nosso site e quis saber se ficou alguma dúvida. Tem um minutinho?`,
   },
   en: {
     name: "Emma",
     language: "English",
-    greeting: (f, p) => `Hello${f ? ` ${f}` : ""}! This is Emma, the virtual assistant of Wine Portugal. This call may be recorded. I saw that your Black Friday order, ${p}, was not finished on our site, and I wanted to ask if you had any question. Do you have a minute?`,
+    greeting: (f, p) => `Hello${f ? ` ${f}` : ""}! This is Emma, the virtual assistant of Wine Portugal. This call may be recorded. I saw that your order, ${p}, was not finished on our site, and I wanted to ask if you had any question. Do you have a minute?`,
   },
 };
 
@@ -397,8 +407,8 @@ function bfCallScript(order: Order, locale: Locale, first: string, total: string
   return {
     greeting: l.greeting(first, bf.product),
     instructions: `You are ${l.name}, the virtual assistant of Wine Portugal (a woman). Speak ${l.language}, warmly, in short sentences. You already introduced yourself as a virtual assistant; if asked whether you are a person, say honestly that you are an automated virtual assistant.
-Context: ${order.customerName ?? "The customer"} started a Black Friday order on the shop's site (in ${LANGUAGE_NAMES[locale]}): ${bf.product}, ${order.qtyBoxes} ${order.qtyBoxes === 1 ? "box" : "boxes"} (${order.qtyBoxes * bf.bottlesPerBox} bottles), total ${total} euros including VAT and free delivery. The order was not paid.
-Black Friday prices, delivery and taxes included: ${prices}. Free delivery with tracking${bf.deliveryDays ? `, in ${bf.deliveryDays} working days` : ""}. The Black Friday price is only for orders paid by ${cutoffLabel}. Wines from the Douro, Portugal, straight from the producer. Payment on the site: ${payment}.
+Context: ${order.customerName ?? "The customer"} started an order on the shop's site (in ${LANGUAGE_NAMES[locale]}): ${bf.product}, ${order.qtyBoxes} ${order.qtyBoxes === 1 ? "box" : "boxes"} (${order.qtyBoxes * bf.bottlesPerBox} bottles), total ${total} euros including VAT and free delivery. The order was not paid.
+Prices, delivery and taxes included: ${prices}. Free delivery with tracking${bf.deliveryDays ? `, in ${bf.deliveryDays} working days` : ""}. Never say "Black Friday" (it is over): this is the shop's regular price. Wines from the Douro, Portugal, straight from the producer. Payment on the site: ${payment}.
 Goal: find out whether there was a question or a problem, and help them finish. If they want to finish, ${linkBy === "email" ? "say we will email them the payment link right after the call, to the address they left on the site" : "say we will text them the link now and it takes a minute"}.
 Rules: never ask for card details or take a payment by phone. Never invent information that is not here (no other wines, prices or discounts); if you do not know, say the team answers on WhatsApp at +351 910 348 577. If they are not interested or ask not to be called, apologise, confirm we will not call again and say goodbye. Never pressure. At most 3 minutes. Sales only to adults over 18.`,
   };
