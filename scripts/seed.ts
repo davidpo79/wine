@@ -226,6 +226,22 @@ await db
   }
 }
 
+// One-time update, 03/12/2026 (David): the Christmas Trilogia 2160 is back on Meta in Germany, the Netherlands and
+// Belgium, orders until 22/12 23:59 (Brussels). Only these markets: Portugal keeps its own date.
+{
+  const MARK = "patch_xmas_de_nl_be_until_2212_20261203";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "markets"));
+    const cur = { ...DEFAULT_SETTINGS.markets, ...((row?.value ?? {}) as Partial<typeof DEFAULT_SETTINGS.markets>) };
+    const value = { ...cur };
+    for (const c of ["DE", "NL", "BE"] as const) value[c] = { ...cur[c], enabled: true, delivery_days: cur[c]?.delivery_days || "2", cutoff_at: "2026-12-22T22:59:00Z" };
+    await db.insert(schema.settings).values({ key: "markets", value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
+    await db.insert(schema.settings).values({ key: MARK, value: new Date().toISOString() });
+    console.log("patch applied: Christmas orders in DE, NL and BE until 22/12");
+  }
+}
+
 // One-time, 19/11/2026 (David): paid orders to Germany, the Netherlands and Belgium that never reached ShipHero (paid
 // before the integration went live on 18/11, or refused with "SKUs not found" before the products existed in ShipHero)
 // are sent now, as the admin's "Send to ShipHero" button does. An order already in ShipHero is found and not created

@@ -80,11 +80,10 @@ async function send(o: Order | null, to: string, subject0: string, html0: string
   // Black Friday orders: the header names the offer instead of the Christmas Trilogia.
   let subject = subject0;
   const bfOrder = !!o && isBfBundle(o.bundleKey);
-  // The customer reads the product's name, never "Black Friday" (David, 03/12/2026); the team's alerts keep it.
-  const team = kind === "admin_alert";
+  // Every email names the product, never "Black Friday" (David, 03/12/2026: customers and the team's alerts alike).
   const product = bfOrder ? bfProductName(localeOf(o!), o!.bundleKey) : "";
-  const html = bfOrder ? html0.replace("Trilogia 2160</td>", `${team ? "Black Friday" : product}</td>`).replaceAll("Trilogia 2160", product) : html0;
-  if (bfOrder) subject = subject.replaceAll("Trilogia 2160", team ? "Black Friday" : product);
+  const html = bfOrder ? html0.replace("Trilogia 2160</td>", `${product}</td>`).replaceAll("Trilogia 2160", product) : html0;
+  if (bfOrder) subject = subject.replaceAll("Trilogia 2160", product);
   const from = process.env.EMAIL_FROM;
   const telnyx = process.env.EMAIL_PROVIDER === "telnyx";
   const key = telnyx ? process.env.TELNYX_API_KEY : process.env.RESEND_API_KEY;
