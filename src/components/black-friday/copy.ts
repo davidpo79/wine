@@ -1183,6 +1183,53 @@ BF_OFFER_COPY.galhofa = {
   },
 };
 
+/** Poço do Canto in Spain (David, 03/12/2026): the same box and prices (55 / 95 / 125 €, "precio habitual" 90 € a box),
+ *  no longer a Black Friday page: no countdown, no deadline, the product and price as the headline, as the Belgian Cheda
+ *  and Dutch Galhofa pages. */
+const POCO_ES = BF_OFFER_COPY.poco.es!;
+BF_OFFER_COPY.poco.es = {
+  ...POCO_ES,
+  noCountdown: true,
+  metaTitle: "Poço do Canto Palhete 2019 · 6 botellas por 55 € con envío gratis",
+  metaDescription: "Caja de 6 botellas de Poço do Canto Palhete 2019, vino tinto del Douro, directo del productor. 55 € la caja, 95 € las 2, 125 € las 3. IVA incluido y envío gratis.",
+  topBar: "🍷 POÇO DO CANTO · VINO DEL DOURO · ENVÍO GRATIS · IVA INCLUIDO 🍷",
+  h1a: "POÇO DO CANTO",
+  h1b: "· VINO DEL DOURO",
+  headline: "1 caja · 6 botellas – {price}",
+  headlineNote: "IVA incluido y envío gratis",
+  sub: "6 botellas de Poço do Canto Palhete 2019, del productor a tu puerta",
+  mix: ["6 botellas", "Cosecha 2019", "Tinto del Douro"],
+  closedTitle: "Esta oferta ya no está disponible",
+  closedText: "Escríbenos por WhatsApp si quieres saber cuándo vuelve.",
+  cta: "Pedir ahora · {price}",
+  ctaSticky: "Pedir · {price}",
+  checks: ["IVA incluido", "Envío gratis", "Entrega en {days} días laborables", "Pago seguro: tarjeta, PayPal, Apple Pay, Google Pay, Klarna"],
+  why: [
+    POCO_ES.why[0],
+    POCO_ES.why[1],
+    { h: "Directo de nuestro almacén", p: "Sin intermediarios: preparamos tu pedido nosotros mismos y lo enviamos gratis, con seguimiento." },
+  ],
+  faq: POCO_ES.faq.map((f) =>
+    f.q === "¿Cuándo llega?"
+      ? { ...f, a: "En {days} días laborables desde la confirmación del pago. Recibirás el número de seguimiento por e-mail." }
+      : f.q === "¿Cómo puedo pagar?"
+        ? { ...f, a: "Con tarjeta (Visa, Mastercard), PayPal, Apple Pay, Google Pay o Klarna, en la página segura de Stripe. No guardamos los datos de tu tarjeta." }
+        : f,
+  ),
+  productName: "Poço do Canto Palhete 2019 · 6 botellas",
+  trust: ["🍷 6 botellas de Poço do Canto Palhete 2019 · Douro", "🚚 Envío gratis con seguimiento · {days} días laborables", ...POCO_ES.trust.slice(2)],
+  recovery: {
+    ...POCO_ES.recovery,
+    subjectFirst: "Tu caja de Poço do Canto te espera",
+    subjectFinal: "Último aviso: tu pedido de Poço do Canto no está terminado",
+    textFirst: "Hemos visto que tu pedido no se ha completado. Hemos guardado tu selección:",
+    textFinal: "Un último aviso: tu pedido todavía no se ha completado.",
+    help: "Envío gratis e IVA incluido. ¿Alguna duda? Responde a este correo o escríbenos por WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Hola, {name}, tu pedido de Poço do Canto ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
+    smsAnon: "Wine Portugal: tu pedido de Poço do Canto ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
+  },
+};
+
 /** The copy of an offer in a language (null: the offer is not sold in that language). */
 export function bfCopyFor(offer: BfOfferId, locale: BfLocale): BfCopy | null {
   return offer === "douro6" ? ((BF_COPY as Partial<Record<BfLocale, BfCopy>>)[locale] ?? null) : (BF_OFFER_COPY[offer][locale] ?? null);
