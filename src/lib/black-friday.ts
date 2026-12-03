@@ -41,7 +41,7 @@ export type BfOffer = {
 export const BF_OFFERS: Record<BfOfferId, BfOffer> = {
   douro6: { id: "douro6", slug: BF_PRODUCT_SLUG, prefix: "bf", bottlesPerBox: 6, path: "", locales: ["de", "es", "ru"], countries: ["DE", "ES", "PT"], contentName: "Black Friday 6 Douro", productName: { es: "Black Friday · 6 vinos del Douro", de: "Black Friday · 6 Cheda Douro-Weine", ru: "Black Friday · 6 вин Cheda из Дору" } },
   burbujas: { id: "burbujas", slug: "black-friday-espumoso-3", prefix: "bfs", bottlesPerBox: 3, path: "espumoso", locales: ["es"], countries: ["ES", "PT"], contentName: "Black Friday Espumoso D. Graca 3", productName: { es: "Black Friday · 3 espumosos D. Graça Bruto", de: "Black Friday · 3 D. Graça Sekt" } },
-  poco: { id: "poco", slug: "black-friday-poco-do-canto-6", prefix: "bfp", bottlesPerBox: 6, path: "poco-do-canto", locales: ["es", "pt"], countries: ["ES", "PT"], contentName: "Black Friday Poco do Canto 6", productName: { es: "Black Friday · 6 Poço do Canto Palhete 2019", de: "Black Friday · 6 Poço do Canto Palhete 2019", pt: "Black Friday · 6 Poço do Canto Palhete 2019" } },
+  poco: { id: "poco", slug: "black-friday-poco-do-canto-6", prefix: "bfp", bottlesPerBox: 6, path: "poco-do-canto", locales: ["es", "pt"], countries: ["ES", "PT"], contentName: "Black Friday Poco do Canto 6", productName: { es: "Poço do Canto Palhete 2019 · 6 botellas", de: "Black Friday · 6 Poço do Canto Palhete 2019", pt: "Black Friday · 6 Poço do Canto Palhete 2019" } },
   galhofa: { id: "galhofa", slug: "black-friday-galhofa-mix-6", prefix: "bfg", bottlesPerBox: 6, path: "galhofa", locales: ["nl", "fr"], countries: ["NL", "BE"], contentName: "Black Friday Galhofa mix 6 NL BE", productName: { nl: "Galhofa · 6 Douro-wijnen", fr: "Galhofa · 6 vins du Douro" } },
   sekt: { id: "sekt", slug: "black-friday-sekt-3-de", prefix: "bfk", bottlesPerBox: 3, path: "sekt", locales: ["de"], countries: ["DE"], contentName: "Black Friday Sekt D. Graca 3 DE", productName: { de: "Black Friday · 3 D. Graça Sekt" } },
   chedade: { id: "chedade", slug: "black-friday-cheda-6-de-55", prefix: "bfc", bottlesPerBox: 6, path: "cheda-55", locales: ["de"], countries: ["DE"], contentName: "Black Friday Cheda 6 DE 55", productName: { de: "Black Friday · 6 Cheda Douro-Weine" } },
@@ -153,8 +153,11 @@ export const contentNameFor = (bundleKey: string | null | undefined) => bfOfferF
 /** Product name in customer-facing texts (emails, thank-you page). */
 export const bfProductName = (locale: Locale, bundleKey?: string | null) => {
   const o = bfOfferFor(bundleKey) ?? BF_OFFERS.douro6;
-  return (isBfLocale(locale) ? o.productName[locale] : undefined) ?? o.contentName;
+  return customerName((isBfLocale(locale) ? o.productName[locale] : undefined) ?? o.contentName);
 };
+
+/** What a customer reads: Black Friday is over (David, 03/12/2026), no product name, e-mail, SMS or call says it. */
+export const customerName = (s: string) => s.replace(/^Black[ -]Friday\s*[·:-]?\s*/i, "").trim();
 
 export const bfHref = (locale: BfLocale, offer: BfOffer = BF_OFFERS.douro6) => `/${locale}/black-friday${offer.path ? `/${offer.path}` : ""}`;
 

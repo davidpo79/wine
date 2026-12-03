@@ -620,7 +620,7 @@ export function BlackFridayPage({
       </footer>
 
       {open && <LiveToasts offer={offerId} locale={locale} />}
-      {open && <BfSignup locale={locale} amountCents={leadAmountCents} />}
+      {open && !copy.noCountdown && <BfSignup locale={locale} amountCents={leadAmountCents} />}
 
       {open && selected && (
         <div className="bf-sticky">
