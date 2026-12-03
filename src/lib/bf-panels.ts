@@ -27,6 +27,9 @@ export const BF_PANEL_ADS: Record<BfOfferId, { locale: string; src: string; labe
     { locale: "es", src: "/ads/bfs_es_cream_4x5.jpg", label: "Cream · 90 € instead of 180 €" },
   ],
   poco: [
+    { locale: "es", src: "/ads/bfp_poco_es_1box_4x5.jpg", label: "Sin intermediarios · 1 caja · 55 € (03/12)" },
+    { locale: "es", src: "/ads/bfp_poco_es_2box_4x5.jpg", label: "Sin intermediarios · 2 cajas · 95 € (03/12)" },
+    { locale: "es", src: "/ads/bfp_poco_es_3box_4x5.jpg", label: "Sin intermediarios · 3 cajas · 125 € (03/12)" },
     { locale: "es", src: "/ads/bf12_poco_es_new3_55_4x5.jpg", label: "3 boxes · 55 €" },
     { locale: "es", src: "/ads/bf12_poco_es_new2_55_4x5.jpg", label: "Fireplace · 55 €" },
     { locale: "es", src: "/ads/bf12_poco_es_fixed_55.jpg", label: "Wood · 55 €" },
@@ -66,7 +69,7 @@ export const BF_PANEL_CAMPAIGNS: Record<BfOfferId, { country: string; active: bo
     { country: "DE", active: false, budget: 60, note: "paused 21/11 (cost per sale too high)" },
   ],
   burbujas: [{ country: "ES", active: true, budget: 0, note: "inside the main Spain campaign (250 €/day shared)" }],
-  poco: [{ country: "ES", active: true, budget: 250, note: "main Spain campaign, shared with the sparkling" }],
+  poco: [{ country: "ES", active: true, budget: 100, note: "from 03/12: 55 / 95 / 125 €, no longer Black Friday, ads 'Sin intermediarios'" }],
   pocoeu: [
     { country: "BE", active: true, budget: 250 },
     { country: "NL", active: true, budget: 100 },
