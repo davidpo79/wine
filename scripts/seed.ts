@@ -242,6 +242,21 @@ await db
   }
 }
 
+// One-time update, 04/12/2026 (David): the Christmas Trilogia 2160 on Meta in Spain too (Spanish video), orders until
+// 22/12 23:59 (Madrid). Spanish orders leave from the Douro with CTT Expresso, as on Black Friday.
+{
+  const MARK = "patch_xmas_es_until_2212_20261204";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "markets"));
+    const cur = { ...DEFAULT_SETTINGS.markets, ...((row?.value ?? {}) as Partial<typeof DEFAULT_SETTINGS.markets>) };
+    const value = { ...cur, ES: { ...cur.ES, enabled: true, delivery_days: cur.ES?.delivery_days || "2", cutoff_at: "2026-12-22T22:59:00Z" } };
+    await db.insert(schema.settings).values({ key: "markets", value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
+    await db.insert(schema.settings).values({ key: MARK, value: new Date().toISOString() });
+    console.log("patch applied: Christmas orders in Spain until 22/12");
+  }
+}
+
 // One-time, 19/11/2026 (David): paid orders to Germany, the Netherlands and Belgium that never reached ShipHero (paid
 // before the integration went live on 18/11, or refused with "SKUs not found" before the products existed in ShipHero)
 // are sent now, as the admin's "Send to ShipHero" button does. An order already in ShipHero is found and not created
