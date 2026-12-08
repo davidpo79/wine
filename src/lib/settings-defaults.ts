@@ -95,7 +95,7 @@ export const DEFAULT_SETTINGS: Settings = {
     "Entrega antes do Natal",
     "Encomendas até 30/11",
     "Envio incluído em todas as opções",
-    "Pague 3, leve 4",
+    "2, 4 ou 6 caixas",
     "Livro de receitas oferecido",
   ],
   stock_cap_boxes: null,
@@ -192,5 +192,6 @@ export const DEFAULT_SETTINGS: Settings = {
   },
 };
 
-// Lowest average price per box (protects the B2B channel). 4 boxes for 149,70 € = 37,43 €/box (pricing of 17/10/2026).
-export const PER_BOX_FLOOR_CENTS = 3700;
+// Lowest average price per box (protects the B2B channel). Was 37 € (pricing of 17/10/2026); lowered on 08/12/2026
+// (David) to clear the gift boxes before Christmas: 6 boxes for 189 € = 31,50 €/box.
+export const PER_BOX_FLOOR_CENTS = 3150;

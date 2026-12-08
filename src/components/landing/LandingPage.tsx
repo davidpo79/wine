@@ -77,8 +77,9 @@ export function LandingPage({
     return { b, qty: b.qty, price: b.priceCents, compare, saving: compare ? compare - b.priceCents : 0, shipping: b.shippingCents, freeShipping: b.shippingCents === 0, deal, text: dealText(deal, d.deal, moneyShort) };
   };
 
-  const single = [...buy.bundles].sort((a, b) => a.qty - b.qty)[0];
-  const offers = buy.bundles.map((b) => toOffer(b, single.priceCents)).sort((a, b) => a.qty - b.qty);
+  // Without a 1-box bundle (gift boxes sold in pairs since 08/12/2026) each pack reads by its price per box.
+  const singleCents = buy.bundles.find((b) => b.qty === 1)?.priceCents ?? 0;
+  const offers = buy.bundles.map((b) => toOffer(b, singleCents)).sort((a, b) => a.qty - b.qty);
   const sel = offers.find((o) => o.b.key === buy.selected.key) ?? offers[0];
   const q = sel.qty;
   const canBuy = buy.mode === "open" || buy.mode === "after_christmas";
@@ -200,9 +201,9 @@ export function LandingPage({
               </span>
               <span className="bundleicons">{guide ? t.guideFree : t.readyToGive}</span>
               <span className="bundlename">{boxes(o.qty)}</span>
-              <span className="bundlecaption">{o.qty === 1 ? t.captionOne : o.qty === 2 ? t.captionTwo : o.deal.paid ? fmt(t.captionPayGet, { qty: o.qty, paid: o.deal.paid }) : t.captionBest}</span>
+              <span className="bundlecaption">{o.qty === 1 ? t.captionOne : o.qty === 2 ? t.captionTwo : o.deal.paid ? fmt(t.captionPayGet, { qty: o.qty, paid: o.deal.paid }) : o.deal.perBoxCents == null ? t.captionBest : o === best ? t.captionLowest : fmt(t.captionMany, { qty: o.qty })}</span>
               <span className="price">{money(o.price)}</span>
-              <span className="was">{o.compare ? money(o.compare) : t.pricePerBox}</span>
+              <span className={o.compare ? "was" : "was plain"}>{o.compare ? money(o.compare) : t.pricePerBox}</span>
               <span className="saving">{o.saving ? fmt(t.save, { amount: money(o.saving) }) : d.common.vatIncluded}</span>
               <span className="perbox">
                 {o.qty === 1
@@ -536,7 +537,7 @@ export function LandingPage({
               <a className="cta" href="#escolher">
                 {t.story.finishCta}
               </a>
-              <small>{fmt(guide ? t.story.finishSmall : t.story.finishSmallNoGuide, { price: x1 ? money(x1.price) : "" })}</small>
+              <small>{fmt(guide ? t.story.finishSmall : t.story.finishSmallNoGuide, { price: money((x1 ?? offers[0]).price) })}</small>
             </div>
           </div>
         </section>

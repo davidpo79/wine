@@ -31,11 +31,12 @@ if (!productId) {
   console.log("product created");
 }
 
-// Buy-and-get offers with delivery included (pricing of 17/10/2026; also applied to existing DBs by drizzle/0010).
+// Gift boxes sold in pairs, delivery included (pricing of 08/12/2026: 79 / 139 / 189 €; the 1-box option is off).
 const bundles = [
-  { key: "x1", label: "1 caixa · 3 garrafas", qty: 1, priceCents: 4990, compareAtCents: null, shippingCents: 0, badge: null, sort: 1 },
-  { key: "x2", label: "2 caixas · 6 garrafas · a 2.ª caixa por 40 €", qty: 2, priceCents: 8990, compareAtCents: 9980, shippingCents: 0, badge: "Mais escolhido", sort: 2 },
-  { key: "x4", label: "4 caixas · 12 garrafas · pague 3, leve 4", qty: 4, priceCents: 14970, compareAtCents: 19960, shippingCents: 0, badge: "Pague 3, leve 4", sort: 3 },
+  { key: "x1", label: "1 caixa · 3 garrafas", qty: 1, priceCents: 4990, compareAtCents: null, shippingCents: 0, badge: null, sort: 1, active: false },
+  { key: "x2", label: "2 caixas · 6 garrafas", qty: 2, priceCents: 7900, compareAtCents: null, shippingCents: 0, badge: null, sort: 2 },
+  { key: "x4", label: "4 caixas · 12 garrafas", qty: 4, priceCents: 13900, compareAtCents: null, shippingCents: 0, badge: "Mais escolhido", sort: 3 },
+  { key: "x6", label: "6 caixas · 18 garrafas", qty: 6, priceCents: 18900, compareAtCents: null, shippingCents: 0, badge: "Melhor preço por caixa", sort: 4 },
 ];
 await db
   .insert(schema.bundles)
@@ -254,6 +255,30 @@ await db
     await db.insert(schema.settings).values({ key: "markets", value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
     await db.insert(schema.settings).values({ key: MARK, value: new Date().toISOString() });
     console.log("patch applied: Christmas orders in Spain until 22/12");
+  }
+}
+
+// One-time update, 08/12/2026 (David and partner): the Holiday Gift Boxes go in pairs (2 per shipping carton) for the
+// last two weeks before Christmas: 2 boxes 79 €, 4 boxes 139 €, 6 boxes 189 € (new x6), delivery included, no reference
+// price; the 1-box option is switched off. Later edits in Admin → Products are kept.
+{
+  const MARK = "patch_xmas_pairs_79_139_189_20261208";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    await db.update(schema.bundles).set({ active: false }).where(eq(schema.bundles.key, "x1"));
+    for (const b of bundles.filter((x) => x.key !== "x1"))
+      await db
+        .update(schema.bundles)
+        .set({ label: b.label, priceCents: b.priceCents, compareAtCents: null, shippingCents: 0, badge: b.badge, sort: b.sort, active: true })
+        .where(eq(schema.bundles.key, b.key));
+    // The top bar of the Portuguese page: "Pague 3, leve 4" is no longer an offer.
+    const [ann] = await db.select().from(schema.settings).where(eq(schema.settings.key, "announcement"));
+    if (Array.isArray(ann?.value)) {
+      const value = (ann.value as string[]).map((x) => (/pague 3/i.test(x) ? "2, 4 ou 6 caixas" : x));
+      await db.update(schema.settings).set({ value }).where(eq(schema.settings.key, "announcement"));
+    }
+    await db.insert(schema.settings).values({ key: MARK, value: new Date().toISOString() });
+    console.log("patch applied: gift boxes in pairs, 79 / 139 / 189 €");
   }
 }
 

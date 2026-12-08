@@ -40,6 +40,9 @@ export const es: Dict = {
     singleBanner: "CON GUÍA DE REGALO",
     singleBannerNoGuide: "UN REGALO DE NAVIDAD",
     deliverySmall: "ENVÍO INCLUIDO",
+    perBoxBanner: "{price} POR CAJA",
+    perBoxShort: "{price} por caja",
+    perBoxSentence: "Sale a {price} por caja",
   },
   countdown: {
     title: "Los pedidos con entrega antes de Navidad cierran en",
@@ -49,7 +52,7 @@ export const es: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | El regalo de vino con el que siempre acierta",
-    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. La 2.ª caja por 40 € o 4 al precio de 3, envío incluido.",
+    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. 2 cajas por 79 €, 4 por 139 € o 6 por 189 €, envío incluido.",
     topBar: "✦ OFERTA DE NAVIDAD · {deal}{delivery} + GUÍA DE RECETAS GRATIS ✦",
     topBarNoGuide: "✦ OFERTA DE NAVIDAD · {deal}{delivery} ✦",
     topBarDelivery: " · ENVÍO INCLUIDO",
@@ -93,6 +96,8 @@ export const es: Dict = {
     captionTwo: "Dos regalos resueltos",
     captionPayGet: "{qty} {qty|regalo|regalos|regalos}, paga {paid}",
     captionBest: "El mayor ahorro",
+    captionMany: "{qty} regalos resueltos",
+    captionLowest: "El mejor precio por caja",
     pricePerBox: "Precio por caja",
     save: "Ahorra {amount}",
     shippingPlus: "+ {amount} de envío",

@@ -38,13 +38,17 @@ export function boxesOffer(order: Order, bundles: Bundle[]): Offer | null {
   const next = byQty.find((b) => b.qty > current.qty);
   const single = byQty.find((b) => b.qty === 1);
   const top = byQty[byQty.length - 1];
-  const boxes = next ? next.qty - current.qty : 1;
-  const price = next ? next.priceCents - current.priceCents : Math.round(top.priceCents / top.qty);
-  const compare = (single?.priceCents ?? price) * boxes;
+  // Without a 1-box bundle the boxes go in pairs (gift boxes, 08/12/2026): at the top, two more at its per-box price.
+  const pairs = !single && byQty.every((b) => b.qty % 2 === 0);
+  const boxes = next ? next.qty - current.qty : pairs ? 2 : 1;
+  const price = next ? next.priceCents - current.priceCents : Math.round(top.priceCents / top.qty) * boxes;
+  const locale = isLocale(order.locale) ? order.locale : "pt";
+  // Compared with the smallest pack's price per box; never on Dutch pages (no reference prices there).
+  const unitCents = single?.priceCents ?? Math.round(byQty[0].priceCents / byQty[0].qty);
+  const compare = single || locale !== "nl" ? Math.max(price, unitCents * boxes) : price;
   if (price <= 0) return null;
   const pct = Math.round(((compare - price) / compare) * 100);
   const deal = next && single ? dealOf(next, single.priceCents) : null;
-  const locale = isLocale(order.locale) ? order.locale : "pt";
   const t = getDict(locale).upsell;
   const p = moneyShortFor(locale)(price);
   const what = boxes === 1 ? t.whatOne : fmt(t.whatMany, { n: boxes });
