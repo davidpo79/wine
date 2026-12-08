@@ -40,6 +40,9 @@ export const ru: Dict = {
     singleBanner: "ГИД В ПОДАРОК",
     singleBannerNoGuide: "ПОДАРОК К РОЖДЕСТВУ",
     deliverySmall: "ДОСТАВКА ВКЛЮЧЕНА",
+    perBoxBanner: "{price} ЗА КОРОБКУ",
+    perBoxShort: "{price} за коробку",
+    perBoxSentence: "Всего {price} за коробку",
   },
   countdown: {
     title: "До конца приёма заказов к Рождеству осталось",
@@ -49,7 +52,7 @@ export const ru: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Рождественский подарок, который точно понравится",
-    metaDescription: "Три вина из долины Дору в рождественской коробке и цифровой гид в подарок. 2-я коробка за 40 € или 4 по цене 3, доставка по Португалии включена.",
+    metaDescription: "Три вина из долины Дору в рождественской коробке и цифровой гид в подарок. 2 коробки за 79 €, 4 за 139 € или 6 за 189 €, доставка включена.",
     topBar: "✦ К РОЖДЕСТВУ · {deal}{delivery} + ГИД С РЕЦЕПТАМИ В ПОДАРОК ✦",
     topBarNoGuide: "✦ К РОЖДЕСТВУ · {deal}{delivery} ✦",
     topBarDelivery: " · ДОСТАВКА ВКЛЮЧЕНА",
@@ -93,6 +96,8 @@ export const ru: Dict = {
     captionTwo: "Два подарка готовы",
     captionPayGet: "{qty} {qty|подарок|подарка|подарков}, оплата за {paid}",
     captionBest: "Максимальная выгода",
+    captionMany: "{qty} подарка готовы",
+    captionLowest: "Лучшая цена за коробку",
     pricePerBox: "Цена за коробку",
     save: "Выгода {amount}",
     shippingPlus: "+ {amount} доставка",

@@ -39,6 +39,9 @@ export const de: Dict = {
     singleBanner: "MIT GESCHENK-GUIDE",
     singleBannerNoGuide: "WEIHNACHTSGESCHENK",
     deliverySmall: "LIEFERUNG INKLUSIVE",
+    perBoxBanner: "{price} PRO BOX",
+    perBoxShort: "{price} pro Box",
+    perBoxSentence: "Nur {price} pro Box",
   },
   countdown: {
     title: "Bestellschluss für die Lieferung vor Weihnachten in",
@@ -48,7 +51,7 @@ export const de: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Das Weingeschenk, mit dem Sie richtig liegen",
-    metaDescription: "Drei Douro-Weine in einer Weihnachtsbox, dazu ein digitaler Rezept-Guide als Geschenk. Die 2. Box für 40 € oder 4 zum Preis von 3, Lieferung inklusive.",
+    metaDescription: "Drei Douro-Weine in einer Weihnachtsbox, dazu ein digitaler Rezept-Guide als Geschenk. 2 Boxen für 79 €, 4 für 139 € oder 6 für 189 €, Lieferung inklusive.",
     topBar: "✦ WEIHNACHTSANGEBOT · {deal}{delivery} + GRATIS REZEPT-GUIDE ✦",
     topBarNoGuide: "✦ WEIHNACHTSANGEBOT · {deal}{delivery} ✦",
     topBarDelivery: " · LIEFERUNG INKLUSIVE",
@@ -92,6 +95,8 @@ export const de: Dict = {
     captionTwo: "Zwei Geschenke erledigt",
     captionPayGet: "{qty} Geschenke, Sie zahlen {paid}",
     captionBest: "Die größte Ersparnis",
+    captionMany: "{qty} Geschenke erledigt",
+    captionLowest: "Der beste Preis pro Box",
     pricePerBox: "Preis pro Box",
     save: "Sie sparen {amount}",
     shippingPlus: "+ {amount} Versand",

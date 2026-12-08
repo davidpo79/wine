@@ -151,12 +151,13 @@ export function ExitIntent({ percent, maxQty }: { percent: number; maxQty: numbe
     close();
     document.querySelector("#escolher")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
-  const scope = maxQty === 1 ? "em 1 caixa" : `em 1 ou ${maxQty} caixas`;
+  const pairsOnly = buy.bundles.every((b) => b.qty > 1); // gift boxes in pairs (08/12/2026): no 1-box option
+  const scope = pairsOnly ? `em ${maxQty} caixas` : maxQty === 1 ? "em 1 caixa" : `em 1 ou ${maxQty} caixas`;
   // When every option already includes delivery, step 2 cannot promise free shipping: it offers help instead.
   const shippingIncluded = buy.bundles.every((b) => b.shippingCents === 0);
   const byQty = [...buy.bundles].sort((a, b) => a.qty - b.qty);
   const top = byQty[byQty.length - 1];
-  const topText = top && byQty[0] ? dealText(dealOf(top, byQty[0].priceCents)) : null;
+  const topText = top ? dealText(dealOf(top, byQty.find((b) => b.qty === 1)?.priceCents ?? 0)) : null;
 
   return (
     <dialog

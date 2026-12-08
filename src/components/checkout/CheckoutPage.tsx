@@ -1084,7 +1084,7 @@ export function CheckoutPage({
           >
             <span className="block font-bold">{boxesText(b.qty)}</span>
             <span className="block">{money(b.priceCents)}</span>
-            {b.qty > 1 && singleCents ? (
+            {b.qty > 1 && (singleCents || bundles.every((x) => x.qty > 1)) ? (
               <span className="block font-semibold text-xmas">
                 {(() => {
                   const deal = dealOf(b, singleCents);

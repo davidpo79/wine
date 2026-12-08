@@ -39,6 +39,9 @@ export const fr: Dict = {
     singleBanner: "GUIDE OFFERT",
     singleBannerNoGuide: "CADEAU DE NOËL",
     deliverySmall: "LIVRAISON INCLUSE",
+    perBoxBanner: "{price} LE COFFRET",
+    perBoxShort: "{price} le coffret",
+    perBoxSentence: "Soit {price} le coffret",
   },
   countdown: {
     title: "Commandes livrées à temps pour Noël encore pendant",
@@ -48,7 +51,7 @@ export const fr: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Le cadeau de Noël qui fait mouche",
-    metaDescription: "Trois vins du Douro, un coffret de Noël et un guide numérique offert. Le 2ᵉ coffret à 40 € ou 4 pour le prix de 3, livraison incluse.",
+    metaDescription: "Trois vins du Douro, un coffret de Noël et un guide numérique offert. 2 coffrets pour 79 €, 4 pour 139 € ou 6 pour 189 €, livraison incluse.",
     topBar: "✦ OFFRE DE NOËL · {deal}{delivery} + GUIDE DE RECETTES OFFERT ✦",
     topBarNoGuide: "✦ OFFRE DE NOËL · {deal}{delivery} ✦",
     topBarDelivery: " · LIVRAISON INCLUSE",
@@ -92,6 +95,8 @@ export const fr: Dict = {
     captionTwo: "Deux cadeaux réglés",
     captionPayGet: "{qty} cadeaux, {paid} payés",
     captionBest: "La plus grosse économie",
+    captionMany: "{qty} cadeaux réglés",
+    captionLowest: "Le meilleur prix par coffret",
     pricePerBox: "Prix par coffret",
     save: "Vous économisez {amount}",
     shippingPlus: "+ {amount} de frais de port",

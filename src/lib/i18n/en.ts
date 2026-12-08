@@ -40,6 +40,9 @@ export const en: Dict = {
     singleBanner: "FREE RECIPE GUIDE",
     singleBannerNoGuide: "A CHRISTMAS GIFT",
     deliverySmall: "DELIVERY INCLUDED",
+    perBoxBanner: "{price} PER BOX",
+    perBoxShort: "{price} per box",
+    perBoxSentence: "Just {price} per box",
   },
   countdown: {
     title: "Christmas orders close in",
@@ -49,7 +52,7 @@ export const en: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | The Christmas gift that always lands well",
-    metaDescription: "Three Douro wines in a Christmas gift box, with a free digital recipe guide. 2nd box for €40 or 4 for the price of 3, delivery in Portugal included.",
+    metaDescription: "Three Douro wines in a Christmas gift box, with a free digital recipe guide. 2 boxes for €79, 4 for €139 or 6 for €189, delivery included.",
     topBar: "✦ FOR CHRISTMAS · {deal}{delivery} + FREE RECIPE GUIDE ✦",
     topBarNoGuide: "✦ FOR CHRISTMAS · {deal}{delivery} ✦",
     topBarDelivery: " · DELIVERY INCLUDED",
@@ -93,6 +96,8 @@ export const en: Dict = {
     captionTwo: "Two gifts sorted",
     captionPayGet: "{qty} {qty|gift|gifts|gifts}, pay for {paid}",
     captionBest: "The best value",
+    captionMany: "{qty} gifts sorted",
+    captionLowest: "The best price per box",
     pricePerBox: "Price per box",
     save: "Save {amount}",
     shippingPlus: "+ {amount} delivery",

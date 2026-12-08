@@ -39,6 +39,9 @@ export const pt = {
     singleBanner: "GUIA DE OFERTA",
     singleBannerNoGuide: "PRENDA DE NATAL",
     deliverySmall: "ENVIO INCLUÍDO",
+    perBoxBanner: "{price} POR CAIXA",
+    perBoxShort: "{price} por caixa",
+    perBoxSentence: "Fica a {price} por caixa",
   },
   countdown: {
     title: "Encomendas a tempo do Natal fecham em",
@@ -48,7 +51,7 @@ export const pt = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Acerte na prenda de Natal",
-    metaDescription: "Três vinhos do Douro, caixa de Natal e guia digital de oferta. A 2.ª caixa por 40 € ou pague 3 e leve 4, com envio incluído.",
+    metaDescription: "Três vinhos do Douro, caixa de Natal e guia digital de oferta. 2 caixas por 79 €, 4 por 139 € ou 6 por 189 €, com envio incluído.",
     topBar: "✦ OFERTA DE NATAL · {deal}{delivery} + GUIA DE RECEITAS GRÁTIS ✦",
     topBarNoGuide: "✦ OFERTA DE NATAL · {deal}{delivery} ✦",
     topBarDelivery: " · ENVIO INCLUÍDO",
@@ -92,6 +95,8 @@ export const pt = {
     captionTwo: "Duas prendas resolvidas",
     captionPayGet: "{qty} prendas, paga {paid}",
     captionBest: "A maior poupança",
+    captionMany: "{qty} prendas resolvidas",
+    captionLowest: "O melhor preço por caixa",
     pricePerBox: "Preço por caixa",
     save: "Poupa {amount}",
     shippingPlus: "+ {amount} portes",

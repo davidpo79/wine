@@ -39,6 +39,9 @@ export const nl: Dict = {
     singleBanner: "GRATIS GIDS",
     singleBannerNoGuide: "KERSTCADEAU",
     deliverySmall: "LEVERING INBEGREPEN",
+    perBoxBanner: "{price} PER DOOS",
+    perBoxShort: "{price} per doos",
+    perBoxSentence: "Dat is {price} per doos",
   },
   countdown: {
     title: "Op tijd voor Kerstmis bestellen kan nog",
@@ -48,7 +51,7 @@ export const nl: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Het kerstcadeau dat altijd goed valt",
-    metaDescription: "Drie wijnen uit de Douro, een kerstdoos en een gratis digitale gids. De 2e doos voor € 40 of 4 halen, 3 betalen, levering inbegrepen.",
+    metaDescription: "Drie wijnen uit de Douro, een kerstdoos en een gratis digitale gids. 2 dozen voor € 79, 4 voor € 139 of 6 voor € 189, levering inbegrepen.",
     topBar: "✦ KERSTAANBIEDING · {deal}{delivery} + GRATIS RECEPTENGIDS ✦",
     topBarNoGuide: "✦ KERSTAANBIEDING · {deal}{delivery} ✦",
     topBarDelivery: " · LEVERING INBEGREPEN",
@@ -92,6 +95,8 @@ export const nl: Dict = {
     captionTwo: "Twee cadeaus geregeld",
     captionPayGet: "{qty} cadeaus, u betaalt er {paid}",
     captionBest: "De grootste besparing",
+    captionMany: "{qty} cadeaus geregeld",
+    captionLowest: "De laagste prijs per doos",
     pricePerBox: "Prijs per doos",
     save: "U bespaart {amount}",
     shippingPlus: "+ {amount} verzendkosten",

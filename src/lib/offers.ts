@@ -11,9 +11,12 @@ export type Deal = {
   paid: number | null; // pay N, get qty
   free: number; // boxes offered
   nextBoxCents: number | null; // price of the 2nd box
+  perBoxCents: number | null; // no single-box bundle (gift boxes sold in pairs, 08/12/2026): the price per box is the offer
 };
 
 export function dealOf(b: { qty: number; priceCents: number }, singleCents: number): Deal {
+  // No 1-box bundle to compare with: read each pack by its price per box, never as a discount.
+  if (singleCents <= 0) return { qty: b.qty, saving: 0, percent: 0, paid: null, free: 0, nextBoxCents: null, perBoxCents: Math.round(b.priceCents / b.qty) };
   const compare = singleCents * b.qty;
   const saving = Math.max(0, compare - b.priceCents);
   const percent = compare ? Math.round((saving / compare) * 100) : 0;
@@ -21,7 +24,7 @@ export function dealOf(b: { qty: number; priceCents: number }, singleCents: numb
   let nextBoxCents: number | null = null;
   if (b.qty > 1 && singleCents > 0 && b.priceCents % singleCents === 0 && b.priceCents / singleCents < b.qty) paid = b.priceCents / singleCents;
   else if (b.qty === 2 && saving > 0) nextBoxCents = b.priceCents - singleCents;
-  return { qty: b.qty, saving, percent, paid, free: paid ? b.qty - paid : 0, nextBoxCents };
+  return { qty: b.qty, saving, percent, paid, free: paid ? b.qty - paid : 0, nextBoxCents, perBoxCents: null };
 }
 
 /** 4000 -> "40 €", 3990 -> "39,90 €" (pt-PT). */
@@ -42,6 +45,10 @@ export function dealText(d: Deal, t: DealCopy = pt.deal, moneyShort: (c: number)
       short: fmt(t.payGetShort, v),
       sentence: fmt(d.free === 1 ? t.payGetSentenceOne : t.payGetSentenceMany, v),
     };
+  }
+  if (d.perBoxCents != null) {
+    const price = moneyShort(d.perBoxCents);
+    return { banner: fmt(t.perBoxBanner, { price: price.toUpperCase() }), small: t.deliverySmall, short: fmt(t.perBoxShort, { price }), sentence: fmt(t.perBoxSentence, { price }) };
   }
   if (d.nextBoxCents != null) {
     const price = moneyShort(d.nextBoxCents);
