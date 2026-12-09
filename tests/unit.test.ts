@@ -76,7 +76,7 @@ test("promo discount respects max qty and per-box floor", async () => {
   assert.equal(promoDiscountCents({ priceCents: 4990, qty: 1 }, cfg, " natal5 "), 250);
   assert.equal(promoDiscountCents({ priceCents: 8990, qty: 2 }, cfg, "NATAL5"), 450);
   assert.equal(promoDiscountCents({ priceCents: 14970, qty: 4 }, cfg, "NATAL5"), 0);
-  assert.equal(promoDiscountCents({ priceCents: 7600, qty: 2 }, cfg, "NATAL5"), 200); // clamped to 2 x 37,00
+  assert.equal(promoDiscountCents({ priceCents: 6400, qty: 2 }, cfg, "NATAL5"), 100); // clamped to 2 x 31,50 (floor since 08/12/2026)
   assert.equal(promoDiscountCents({ priceCents: 4590, qty: 1 }, cfg, "WRONG"), 0);
   assert.equal(promoDiscountCents({ priceCents: 4590, qty: 1 }, null, "NATAL5"), 0);
 });

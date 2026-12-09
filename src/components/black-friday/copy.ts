@@ -1230,6 +1230,130 @@ BF_OFFER_COPY.poco.es = {
   },
 };
 
+/** Poço do Canto for Germany, the Netherlands and Belgium (David and Amir, 09/12/2026): the Belgian warehouse stock,
+ *  same prices (60 / 99 / 135 €), no longer a Black Friday page: no countdown, no deadline, no reference price (see the
+ *  offer page), the product and price as the headline, as the Belgian Cheda and Spanish Poço do Canto pages. */
+const POCO_DE = BF_OFFER_COPY.pocoeu.de!;
+const POCO_NL = BF_OFFER_COPY.pocoeu.nl!;
+const POCO_FR = BF_OFFER_COPY.pocoeu.fr!;
+BF_OFFER_COPY.pocoeu = {
+  de: {
+    ...POCO_DE,
+    noCountdown: true,
+    metaTitle: "Poço do Canto Palhete 2019 · 6 Flaschen für 60 € mit Gratisversand",
+    metaDescription: "Box mit 6 Flaschen Poço do Canto Palhete 2019, Rotwein aus dem Douro, direkt vom Erzeuger. 60 € pro Box, 99 € für 2, 135 € für 3. Inkl. MwSt. und Versand.",
+    topBar: "🍷 POÇO DO CANTO · ROTWEIN AUS DEM DOURO · GRATISVERSAND · INKL. MWST. 🍷",
+    h1a: "POÇO DO CANTO",
+    h1b: "· ROTWEIN AUS DEM DOURO",
+    headline: "1 Box · 6 Flaschen – {price}",
+    headlineNote: "Inkl. MwSt. und Gratisversand",
+    mix: ["6 Flaschen", "Jahrgang 2019", "Rotwein aus dem Douro"],
+    closedTitle: "Dieses Angebot ist nicht mehr verfügbar",
+    closedText: "Schreiben Sie uns per WhatsApp, wenn Sie wissen möchten, wann es wiederkommt.",
+    why: [
+      POCO_DE.why[0],
+      POCO_DE.why[1],
+      { h: "Aus unserem Lager in Belgien", p: "Die Boxen sind schon in Europa: schneller Gratisversand mit Sendungsverfolgung, ohne Zoll und ohne weitere Kosten." },
+    ],
+    faq: [
+      { q: "Ist der Versand wirklich gratis?", a: "Ja. Der Preis enthält den Versand und die Mehrwertsteuer. Es kommen keine weiteren Kosten hinzu." },
+      { q: "Wann kommt meine Bestellung an?", a: "Voraussichtlich in {days} Werktagen nach dem Versand aus unserem Lager in Belgien. Die Sendungsnummer erhalten Sie per E-Mail." },
+      { q: "Wohin liefern Sie?", a: "Diese Box liefern wir nach Deutschland, in die Niederlande und nach Belgien." },
+      ...POCO_DE.faq.slice(3),
+    ],
+    productName: "Poço do Canto Palhete 2019 · 6 Flaschen",
+    trust: ["🍷 6 Flaschen Poço do Canto Palhete 2019 · Douro", "🚚 Gratisversand mit Sendungsverfolgung · ca. {days} Werktage nach Versand", ...POCO_DE.trust.slice(2)],
+    recovery: {
+      ...POCO_DE.recovery,
+      subjectFirst: "Ihre Box Poço do Canto wartet auf Sie",
+      subjectFinal: "Letzte Erinnerung: Ihre Bestellung ist noch nicht abgeschlossen",
+      textFirst: "Wir haben gesehen, dass Ihre Bestellung noch nicht abgeschlossen ist. Wir haben Ihre Auswahl gespeichert:",
+      textFinal: "Eine letzte Erinnerung: Ihre Bestellung ist noch nicht abgeschlossen.",
+      help: "Gratisversand, inkl. MwSt. Fragen? Antworten Sie auf diese E-Mail oder schreiben Sie uns per WhatsApp: {whatsapp}.",
+      smsNamed: "Wine Portugal: Hallo {name}, Ihre Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+      smsAnon: "Wine Portugal: Ihre Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+    },
+  },
+  nl: {
+    ...POCO_NL,
+    noCountdown: true,
+    metaTitle: "Poço do Canto Palhete 2019 · 6 flessen voor € 60 met gratis verzending",
+    metaDescription: "Doos met 6 flessen Poço do Canto Palhete 2019, rode wijn uit de Douro, rechtstreeks van de producent. € 60 per doos, € 99 voor 2, € 135 voor 3. Inclusief btw en verzending.",
+    topBar: "🍷 POÇO DO CANTO · RODE WIJN UIT DE DOURO · GRATIS VERZENDING · INCLUSIEF BTW 🍷",
+    h1a: "POÇO DO CANTO",
+    h1b: "· RODE WIJN UIT DE DOURO",
+    headline: "1 doos · 6 flessen – {price}",
+    headlineNote: "Inclusief btw en gratis verzending",
+    mix: ["6 flessen", "Oogst 2019", "Rode wijn uit de Douro"],
+    closedTitle: "Deze aanbieding is niet meer beschikbaar",
+    closedText: "Stuur ons een WhatsApp als je wilt weten wanneer ze terugkomt.",
+    cta: "Bestellen · {price}",
+    ctaSticky: "Bestellen · {price}",
+    why: [
+      POCO_NL.why[0],
+      POCO_NL.why[1],
+      { h: "Uit ons magazijn in België", p: "De dozen staan al in België: snelle, gratis verzending met track & trace, zonder extra kosten." },
+    ],
+    faq: [
+      POCO_NL.faq[0],
+      { q: "Wanneer komt mijn bestelling aan?", a: "Naar verwachting binnen {days} werkdagen na verzending uit ons magazijn in België. Je ontvangt het track & trace-nummer per e-mail." },
+      { q: "Waar leveren jullie?", a: "Deze doos leveren we in Nederland, België en Duitsland." },
+      ...POCO_NL.faq.slice(3),
+    ],
+    productName: "Poço do Canto Palhete 2019 · 6 flessen",
+    trust: [POCO_NL.trust[0], "🚚 Gratis verzending met track & trace · verwacht binnen {days} werkdagen na verzending", ...POCO_NL.trust.slice(2)],
+    recovery: {
+      ...POCO_NL.recovery,
+      subjectFirst: "Je doos Poço do Canto wacht op je",
+      subjectFinal: "Laatste herinnering: je bestelling is nog niet afgerond",
+      textFirst: "We zagen dat je bestelling nog niet is afgerond. We hebben je keuze bewaard:",
+      textFinal: "Een laatste herinnering: je bestelling is nog niet afgerond.",
+      help: "Gratis verzending, inclusief btw. Vragen? Beantwoord deze e-mail of stuur ons een WhatsApp: {whatsapp}.",
+      smsNamed: "Wine Portugal: Hallo {name}, je bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+      smsAnon: "Wine Portugal: je bestelling ({boxes}) is nog niet afgerond. Ga hier verder: {link} Geen berichten meer: {stop}",
+    },
+  },
+  fr: {
+    ...POCO_FR,
+    noCountdown: true,
+    metaTitle: "Poço do Canto Palhete 2019 · 6 bouteilles pour 60 € livraison offerte",
+    metaDescription: "Caisse de 6 bouteilles de Poço do Canto Palhete 2019, vin rouge du Douro, directement du producteur. 60 € la caisse, 99 € les 2, 135 € les 3. TVA et livraison comprises.",
+    topBar: "🍷 POÇO DO CANTO · VIN ROUGE DU DOURO · LIVRAISON OFFERTE · TVA COMPRISE 🍷",
+    h1a: "POÇO DO CANTO",
+    h1b: "· VIN ROUGE DU DOURO",
+    headline: "1 caisse · 6 bouteilles – {price}",
+    headlineNote: "TVA et livraison comprises",
+    mix: ["6 bouteilles", "Millésime 2019", "Vin rouge du Douro"],
+    closedTitle: "Cette offre n'est plus disponible",
+    closedText: "Écrivez-nous sur WhatsApp si vous voulez savoir quand elle revient.",
+    cta: "Commander · {price}",
+    ctaSticky: "Commander · {price}",
+    why: [
+      POCO_FR.why[0],
+      POCO_FR.why[1],
+      { h: "Depuis notre entrepôt en Belgique", p: "Les caisses sont déjà en Belgique : livraison rapide et offerte, avec suivi, sans frais en plus." },
+    ],
+    faq: [
+      POCO_FR.faq[0],
+      { q: "Quand arrive ma commande ?", a: "En {days} jours ouvrables après l'envoi depuis notre entrepôt en Belgique. Vous recevez le numéro de suivi par e-mail." },
+      { q: "Où livrez-vous ?", a: "Nous livrons cette caisse en Belgique, aux Pays-Bas et en Allemagne." },
+      ...POCO_FR.faq.slice(3),
+    ],
+    productName: "Poço do Canto Palhete 2019 · 6 bouteilles",
+    trust: [POCO_FR.trust[0], "🚚 Livraison offerte avec suivi · {days} jours ouvrables", ...POCO_FR.trust.slice(2)],
+    recovery: {
+      ...POCO_FR.recovery,
+      subjectFirst: "Votre caisse de Poço do Canto vous attend",
+      subjectFinal: "Dernier rappel : votre commande n'est pas terminée",
+      textFirst: "Nous avons remarqué que votre commande n'est pas terminée. Nous avons gardé votre choix :",
+      textFinal: "Un dernier rappel : votre commande n'est pas encore terminée.",
+      help: "Livraison offerte et TVA comprise. Des questions ? Répondez à cet e-mail ou écrivez-nous sur WhatsApp : {whatsapp}.",
+      smsNamed: "Wine Portugal : Bonjour {name}, votre commande ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
+      smsAnon: "Wine Portugal : votre commande ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
+    },
+  },
+};
+
 /** The copy of an offer in a language (null: the offer is not sold in that language). */
 export function bfCopyFor(offer: BfOfferId, locale: BfLocale): BfCopy | null {
   return offer === "douro6" ? ((BF_COPY as Partial<Record<BfLocale, BfCopy>>)[locale] ?? null) : (BF_OFFER_COPY[offer][locale] ?? null);

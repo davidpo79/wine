@@ -70,7 +70,9 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
   // These offers show the reference price set on their bundles (Admin → Products), unlike the Douro box.
   // Not on the Dutch pages: the Dutch Alcohol Act caps alcohol discounts at 25 % and a struck-through price must be the
   // lowest of the last 30 days (review of 25/11/2026). The bundle saving against single boxes (8-12 %) stays.
-  const reference = locale !== "nl";
+  // Nor on the Poço do Canto page for Germany, the Netherlands and Belgium after Black Friday (09/12/2026): its 120 €
+  // reference was the Black Friday comparison, not a price of the last 30 days.
+  const reference = locale !== "nl" && offer.id !== "pocoeu";
   const bundles = (catalog?.bundles ?? []).map((b) => ({ key: b.key, qty: b.qty, priceCents: b.priceCents, compareAtCents: reference ? b.compareAtCents : null }));
   const cutoffLabel = cutoffText(locale, bf.cutoff_at);
   const sells = bfOpenCountries(bf).includes(country) || !!admin;
