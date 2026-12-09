@@ -3,7 +3,7 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 /*
  * Mock buyer: walks the buying funnel without paying.
  *
- *   landing page -> bundle selector (1 box / 2 boxes) -> /checkout -> valid mainland Portugal address and contact
+ *   landing page -> bundle selector (2 boxes / 4 boxes) -> /checkout -> valid mainland Portugal address and contact
  *   -> payment methods (MB WAY, card, Multibanco) shown and total matching the bundle. The pay button is never pressed.
  *
  * What reaches the server, and why it is safe in production (decision, 24/10/2026):
@@ -33,9 +33,10 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE_URL);
 
+// Boxes are sold in pairs since 08/12/2026 (#101): 2 boxes 79 €, 4 boxes 139 €, 6 boxes 189 €; no single box.
 const BUNDLES = [
-  { qty: 1, key: "x1", total: /49,90\s*€/ },
-  { qty: 2, key: "x2", total: /89,90\s*€/ },
+  { qty: 2, key: "x2", total: /79,00\s*€/ },
+  { qty: 4, key: "x4", total: /139,00\s*€/ },
 ] as const;
 
 // Clearly fake buyer: example.com is a reserved domain and 910 000 000 is not a customer number.

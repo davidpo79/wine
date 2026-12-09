@@ -67,7 +67,8 @@ test("black friday language follows the saved choice, then the phone, then the l
   assert.equal(bfLocaleForVisitor(v(null, null, "NL")), "nl");
   assert.equal(bfLocaleForVisitor(v(null, "fr", "BE")), "fr"); // a French phone in Belgium
   assert.equal(bfLocaleForVisitor(v("de", "es", "ES")), "de"); // picked German in the switcher
-  assert.equal(bfLocaleForVisitor(v("pt", null, "ES")), null);
+  assert.equal(bfLocaleForVisitor(v("pt", null, "ES")), "pt"); // Portuguese has its own page since 20/11/2026 (Poço do Canto)
+  assert.equal(bfLocaleForVisitor(v("en", "es", "ES")), null); // chose another language of the shop: no guessing
   assert.equal(bfLocaleForVisitor(v(null, null, "US")), null); // crawlers: keep the page asked for
 });
 

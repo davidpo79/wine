@@ -488,8 +488,7 @@ export function recoveryEmail(o: Order, kind: "first" | "final", link: string, s
     kind === "first" ? t.titleFirst : t.titleFinal,
     `<p>${fmt(getDict(locale).email.hello, { name: esc(first) })}</p>
 <p>${kind === "first" ? t.textFirst : t.textFinal}</p>
-${offer ? `<p style="margin:16px 0;padding:12px 14px;border:2px dashed #e3161b;border-radius:8px;background:#fff6f6;font-weight:bold;color:#111">${esc(offer.line)}</p>` : ""}
-${orderSummary(o)}
+${offer ? `<p style="margin:16px 0;padding:12px 14px;border:2px dashed #e3161b;border-radius:8px;background:#fff6f6;font-weight:bold;color:#111">${esc(offer.line)}</p>\n` : ""}${orderSummary(o)}
 ${button(link, t.button)}
 <p>${fmt(t.help, { cutoff: esc(cutoff), whatsapp: esc(SITE.whatsapp) })}</p>
 <p style="font-size:12px;color:#55606e"><a href="${esc(stopLink)}" style="color:#55606e">${t.stop}</a>.</p>`,

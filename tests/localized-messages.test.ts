@@ -307,7 +307,7 @@ test("AI call: a script per page language (pt, ru, de, nl, fr); only numbers of 
   assert.match(ru.instructions, /по SMS на русском языке/);
   assert.match(ru.instructions, /CTT только по континентальной Португалии/);
   assert.match(ru.instructions, /2 коробки \(6 бутылок\), итого 89,90 €/);
-  assert.match(ru.instructions, /1 коробка 49,90 €, 2 коробки 89,90 € \(вторая за 40 €\), 4 коробки 149,70 €/);
+  assert.match(ru.instructions, /2 коробки 79 €, 4 коробки 139 €, 6 коробок 189 €\. Одну коробку не продаём\./);
   assert.match(ru.instructions, /до 30\.11\.2026/);
   assert.doesNotMatch(ru.greeting + ru.instructions, /Olá|português|encomenda/);
   assert.doesNotMatch(ru.greeting + ru.instructions, DASHES);
@@ -423,7 +423,8 @@ dbTest("a Russian draft with email and phone schedules the follow-ups; the remin
   const { updateDraft } = await import("../src/lib/draft");
   const { setSetting, getSettings } = await import("../src/lib/settings");
   const before = (await getSettings()).recovery_enabled;
-  const [bundle] = await db.select().from(schema.bundles).limit(1);
+  // A Trilogia 2160 bundle (x2), not whichever row comes first: a Black Friday bundle gets the Black Friday reminder.
+  const [bundle] = await db.select().from(schema.bundles).where(eq(schema.bundles.key, "x2")).limit(1);
   assert.ok(bundle, "seeded bundles (npm run db:seed)");
   const id = `WP-TRU-${Date.now()}`;
   const keep = { ...process.env };
