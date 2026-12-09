@@ -24,7 +24,10 @@ export const isBfLocale = (x: unknown): x is BfLocale => typeof x === "string" &
 // "sekt" (19/11/2026) is the D. Graça sparkling box for Germany, from the Belgian warehouse (UPS).
 // "chedade" (23/11/2026) is the same Cheda box for Germany at 55 € on its own page: a price test (David), Spain keeps 68,50 €.
 // "chedabe" (30/11/2026) is the Cheda box for Belgium (French and Dutch), 45 € / 75 € / 99 €, reference 68,50 € a box (David's ads).
-export type BfOfferId = "douro6" | "burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade" | "chedabe";
+// "galhofagift" (09/12/2026) is the Galhofa Christmas gift box for the Netherlands and Belgium, sold in pairs (2 / 4 / 6
+// gift boxes at 59 / 105 / 145 €), from the Belgian warehouse. Built but switched OFF (hidden) until the owner supplies
+// what is inside a box, real photos, its ShipHero SKU and the wine cost: see `hidden` and bfOfferEnabled.
+export type BfOfferId = "douro6" | "burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade" | "chedabe" | "galhofagift";
 export type BfOffer = {
   id: BfOfferId;
   slug: string;
@@ -37,6 +40,14 @@ export type BfOffer = {
   countries: readonly Country[];
   contentName: string;
   productName: Partial<Record<BfLocale, string>>;
+  /**
+   * Built but switched off: while true the offer has no public page (404), no checkout and takes no orders until it is
+   * switched on in Admin → Settings → Black Friday (Settings.black_friday.offer_enabled[id], off by default). Admins
+   * can still preview the page and the checkout. See bfOfferEnabled.
+   */
+  hidden?: boolean;
+  /** No popup code on this offer (no amount off, no struck-through price): the Dutch Alcohol Act and the owner's rule. */
+  noPromo?: boolean;
 };
 export const BF_OFFERS: Record<BfOfferId, BfOffer> = {
   douro6: { id: "douro6", slug: BF_PRODUCT_SLUG, prefix: "bf", bottlesPerBox: 6, path: "", locales: ["de", "es", "ru"], countries: ["DE", "ES", "PT"], contentName: "Black Friday 6 Douro", productName: { es: "Black Friday · 6 vinos del Douro", de: "Black Friday · 6 Cheda Douro-Weine", ru: "Black Friday · 6 вин Cheda из Дору" } },
@@ -46,11 +57,14 @@ export const BF_OFFERS: Record<BfOfferId, BfOffer> = {
   sekt: { id: "sekt", slug: "black-friday-sekt-3-de", prefix: "bfk", bottlesPerBox: 3, path: "sekt", locales: ["de"], countries: ["DE"], contentName: "Black Friday Sekt D. Graca 3 DE", productName: { de: "Black Friday · 3 D. Graça Sekt" } },
   chedade: { id: "chedade", slug: "black-friday-cheda-6-de-55", prefix: "bfc", bottlesPerBox: 6, path: "cheda-55", locales: ["de"], countries: ["DE"], contentName: "Black Friday Cheda 6 DE 55", productName: { de: "Black Friday · 6 Cheda Douro-Weine" } },
   chedabe: { id: "chedabe", slug: "black-friday-cheda-6-be", prefix: "bfb", bottlesPerBox: 6, path: "cheda", locales: ["fr", "nl"], countries: ["BE"], contentName: "Cheda 6 BE", productName: { fr: "Cheda · 6 vins du Douro", nl: "Cheda · 6 Douro-wijnen" } },
+  // TODO(contents): bottlesPerBox is a placeholder (what is inside one gift box is not known yet). It only feeds the
+  // admin, emails and the per-bottle price, which the gift box page does not show; set the real number before switching on.
+  galhofagift: { id: "galhofagift", slug: "galhofa-gift-box-nl-be", prefix: "bfh", bottlesPerBox: 2, path: "galhofa-kerst", locales: ["nl", "fr"], countries: ["NL", "BE"], contentName: "Galhofa gift box NL BE", productName: { nl: "Galhofa · Kerstgeschenkdoos", fr: "Galhofa · Coffret cadeau de Noël" }, hidden: true, noPromo: true },
   pocoeu: { id: "pocoeu", slug: "black-friday-poco-do-canto-6-eu", prefix: "bfq", bottlesPerBox: 6, path: "poco-do-canto", locales: ["de", "nl", "fr"], countries: ["DE", "NL", "BE"], contentName: "Black Friday Poco do Canto 6 DE NL BE", productName: { de: "Poço do Canto Palhete 2019 · 6 Flaschen", nl: "Poço do Canto Palhete 2019 · 6 flessen", fr: "Poço do Canto Palhete 2019 · 6 bouteilles" } },
 };
 export const BF_OFFER_IDS = Object.keys(BF_OFFERS) as BfOfferId[];
 /** Short names in the admin (Orders, Funnel filters). */
-export const BF_OFFER_ADMIN_LABEL: Record<BfOfferId, string> = { douro6: "6 Douro wines (DE Cheda · ES Galhofa)", burbujas: "Sparkling ×3", poco: "Poço do Canto ×6 (ES)", pocoeu: "Poço do Canto ×6 (DE/NL/BE)", galhofa: "Galhofa mix ×6 (NL/BE)", sekt: "Sparkling ×3 (DE)", chedade: "Cheda ×6 at 55 € (DE test)", chedabe: "Cheda ×6 (BE) 45/75/99 €" };
+export const BF_OFFER_ADMIN_LABEL: Record<BfOfferId, string> = { douro6: "6 Douro wines (DE Cheda · ES Galhofa)", burbujas: "Sparkling ×3", poco: "Poço do Canto ×6 (ES)", pocoeu: "Poço do Canto ×6 (DE/NL/BE)", galhofa: "Galhofa mix ×6 (NL/BE)", sekt: "Sparkling ×3 (DE)", chedade: "Cheda ×6 at 55 € (DE test)", chedabe: "Cheda ×6 (BE) 45/75/99 €", galhofagift: "Galhofa gift box (NL/BE) · OFF until enabled" };
 /** Admin funnel filter "bf:<offer>" → the offer (null for "bf", every Black Friday offer). */
 export const bfOfferOfFilter = (f: string | null | undefined): BfOfferId | null => {
   const id = f?.startsWith("bf:") ? f.slice(3) : null;
@@ -65,6 +79,15 @@ export const BF_DOURO_ALIASES: Partial<Record<BfLocale, string>> = { de: "cheda"
 
 /** The offer of a page path, in a language (Poço do Canto has one page path for Spain and one offer for DE/NL/BE). */
 export const bfOfferByPath = (path: string, locale?: BfLocale) => BF_OFFER_IDS.map((id) => BF_OFFERS[id]).find((o) => o.path && o.path === path && (!locale || o.locales.includes(locale))) ?? null;
+
+/**
+ * Whether an offer may be shown and sold: always, unless it is `hidden`; a hidden offer only once switched on in Admin →
+ * Settings → Black Friday (Settings.black_friday.offer_enabled, off by default).
+ */
+export function bfOfferEnabled(s: Pick<BlackFridaySettings, "offer_enabled">, offer: BfOffer | BfOfferId): boolean {
+  const o = typeof offer === "string" ? BF_OFFERS[offer] : offer;
+  return !o.hidden || s.offer_enabled?.[o.id as keyof NonNullable<BlackFridaySettings["offer_enabled"]>] === true;
+}
 
 /** Bundle keys of the Black Friday offers ("bf1", "bfs2", "bfp3"...); the Trilogia uses x1 / x2 / x4. */
 export const isBfBundle = (key: string | null | undefined) => !!key && /^bf[a-z]?\d+$/.test(key);
@@ -138,6 +161,14 @@ export const BF_OFFER_BUNDLES: Record<Exclude<BfOfferId, "douro6">, BfBundleSeed
     { key: "bfb1", label: "Cheda BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 4500, compareAtCents: 6850, shippingCents: 0, badge: null, sort: 81 },
     { key: "bfb2", label: "Cheda BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 7500, compareAtCents: 13700, shippingCents: 0, badge: "Mais escolhido", sort: 82 },
     { key: "bfb3", label: "Cheda BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 9900, compareAtCents: 20550, shippingCents: 0, badge: "Melhor preço", sort: 83 },
+  ],
+  // Galhofa Christmas gift box, Netherlands and Belgium (owner, 09/12/2026): sold in pairs like the Trilogia 2160, no
+  // single box; 2 boxes 59 €, 4 boxes 105 €, 6 boxes 145 €, VAT and delivery included. No reference price and no
+  // badge (Dutch Alcohol Act; nothing to compare with). qty = gift boxes; a shipping carton holds two.
+  galhofagift: [
+    { key: "bfh2", label: "Galhofa caixa de Natal NL/BE · 2 caixas", qty: 2, priceCents: 5900, compareAtCents: null, shippingCents: 0, badge: null, sort: 91 },
+    { key: "bfh4", label: "Galhofa caixa de Natal NL/BE · 4 caixas", qty: 4, priceCents: 10500, compareAtCents: null, shippingCents: 0, badge: null, sort: 92 },
+    { key: "bfh6", label: "Galhofa caixa de Natal NL/BE · 6 caixas", qty: 6, priceCents: 14500, compareAtCents: null, shippingCents: 0, badge: null, sort: 93 },
   ],
   pocoeu: [
     { key: "bfq1", label: "Black Friday · Poço do Canto DE/NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 6000, compareAtCents: 12000, shippingCents: 0, badge: null, sort: 41 },
@@ -213,4 +244,8 @@ export const BF_DEFAULT_OFFER_COSTS: Record<Exclude<BfOfferId, "douro6">, BlackF
   pocoeu: { wine_cents: 1200, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 },
   chedade: { wine_cents: 1500, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 }, // the Cheda box to Germany (as douro6, 18/11/2026)
   chedabe: { wine_cents: 1500, shipping_box_cents: 250, transport_cents: 250, handling_cents: 200, delivery_cents: 850 }, // the same Cheda box, to Belgium
+  // Galhofa gift box, per gift box. TODO(contents): the wine cost is unknown (0 until the owner gives it; Admin → Settings
+  // flags it). Placeholder: the Galhofa carton costs (box 2,50 €, transport 2,50 €, handling 2 €, delivery 8,50 €) split
+  // over the two gift boxes of one shipping carton. Edit in Admin → Settings once known.
+  galhofagift: { wine_cents: 0, shipping_box_cents: 125, transport_cents: 125, handling_cents: 100, delivery_cents: 425 },
 };

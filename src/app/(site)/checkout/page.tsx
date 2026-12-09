@@ -2,8 +2,9 @@ import { publicReviews } from "@/lib/reviews";
 import type { Metadata } from "next";
 import { guideFor } from "@/lib/ebook";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
-import { BF_ALL_COUNTRIES, customerName, bfCountryFor, bfHref, bfOfferCountries, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
+import { BF_ALL_COUNTRIES, customerName, bfCountryFor, bfHref, bfOfferCountries, bfOfferEnabled, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { getAdmin } from "@/lib/auth";
 import { fmt } from "@/lib/i18n/rich";
@@ -38,6 +39,8 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
   const offer = bfOfferFor(resumed ? resumed.bundleKey : sp.b);
   const bf = !!offer;
   const [catalog, settings, jar] = await Promise.all([offer ? getCatalog(offer.slug) : getCatalog(), getSettings(), cookies()]);
+  // A switched-off offer (BfOffer.hidden): no checkout for visitors (admins may preview it; orders are refused anyway).
+  if (offer && !bfOfferEnabled(settings.black_friday, offer) && !(await getAdmin().catch(() => null))) notFound();
   const saved = jar.get(LOCALE_COOKIE)?.value;
   let locale: Locale = isLocale(resumed?.locale) ? resumed.locale : isLocale(sp.l) ? sp.l : isLocale(saved) ? saved : "pt";
   if (offer && !(isBfLocale(locale) && offer.locales.includes(locale))) locale = offer.locales.includes("de") ? "de" : offer.locales[0];

@@ -5,7 +5,7 @@ import { phoneDigits } from "./phone-digits";
 import { db, schema } from "@/db";
 import type { Bundle, Order, OrderAddon, Utm } from "@/db/schema";
 import { catalogForBundle, paidBoxes, salesState, canBuy } from "./catalog";
-import { bfOpen, bottlesPerBox, isBfBundle } from "./black-friday";
+import { bfOfferEnabled, bfOfferFor, bfOpen, bottlesPerBox, isBfBundle } from "./black-friday";
 import { getSettings } from "./settings";
 import type { Settings } from "./settings-defaults";
 import { checkoutMethods } from "./payments";
@@ -28,7 +28,8 @@ export function computeAmounts(bundle: Bundle, settings: Settings, promo: string
   // Black Friday prices are final: the Christmas codes (exit popup, lead emails) do not apply to them.
   // Only the Black Friday popup code (a fixed amount off the order) applies to them.
   if (isBfBundle(bundle.key)) {
-    const ok = !!settings.bf_lead_code && settings.bf_lead_amount_cents > 0 && normalizeCode(promo) === normalizeCode(settings.bf_lead_code);
+    // Offers without popup code (the Galhofa gift box: Dutch Alcohol Act, owner's rule): no amount off, ever.
+    const ok = !bfOfferFor(bundle.key)?.noPromo && !!settings.bf_lead_code && settings.bf_lead_amount_cents > 0 && normalizeCode(promo) === normalizeCode(settings.bf_lead_code);
     const discount = ok ? Math.max(0, Math.min(settings.bf_lead_amount_cents, bundle.priceCents - 100)) : 0;
     const subtotal = bundle.priceCents - discount;
     return { subtotal, discount, shipping: bundle.shippingCents, total: subtotal + bundle.shippingCents, promoCode: discount ? normalizeCode(promo) : null };
@@ -50,7 +51,9 @@ export async function createDraft(input: { bundleKey: string; promo?: string; is
   const country = input.country ?? "PT";
   const cutoff = settings.markets?.[country]?.cutoff_at ?? settings.cutoff_at;
   // Black Friday has its own switch and cutoff (Settings → Black Friday), not the Christmas ones.
-  const open = bf ? bfOpen(settings.black_friday) : canBuy(salesState({ ...settings, cutoff_at: cutoff }, sold));
+  // A switched-off offer (BfOffer.hidden, e.g. the Galhofa gift box) takes no orders until enabled in Admin → Settings.
+  const offer = bfOfferFor(input.bundleKey);
+  const open = bf ? bfOpen(settings.black_friday) && (!offer || bfOfferEnabled(settings.black_friday, offer)) : canBuy(salesState({ ...settings, cutoff_at: cutoff }, sold));
   if (!catalog || !catalog.bundles.length || !open) return { ok: false as const, status: 409, error: getDict(locale).checkout.errors.salesClosed };
   const bundle = catalog.bundles.find((b) => b.key === input.bundleKey && b.active) ?? catalog.bundles.find((b) => b.qty === 2) ?? catalog.bundles[0];
   const a = computeAmounts(bundle, settings, input.promo);

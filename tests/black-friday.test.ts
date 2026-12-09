@@ -201,3 +201,47 @@ test("Black Friday boxes get one more box after paying (19/11/2026), from their 
   assert.equal(top?.priceCents, Math.round(18500 / 3)); // at 3 boxes: one more at the 3-box price per box
   assert.equal(boxesOffer(o({ country: "ES", locale: "es" }), bundles)?.priceCents, 12900 - 6850); // Spain: shown when its cross-offer is not
 });
+
+test("Galhofa gift box NL/BE (09/12/2026): pairs at 59 / 105 / 145 €, no discount wording, switched off by default", async () => {
+  const { BF_OFFERS, BF_OFFER_BUNDLES, BF_OFFER_IDS, bfOfferByPath, bfOfferEnabled, bfOfferFor, isBfBundle } = await import("../src/lib/black-friday");
+  const { bfCopyFor } = await import("../src/components/black-friday/copy");
+  const { shipheroItemsFor } = await import("../src/lib/shiphero");
+  const { boxesOffer } = await import("../src/lib/upsell");
+  const o = BF_OFFERS.galhofagift;
+  // Its own bundle prefix and page path, not colliding with the Galhofa mix.
+  assert.equal(BF_OFFER_IDS.filter((id) => BF_OFFERS[id].prefix === o.prefix).length, 1);
+  assert.equal(bfOfferByPath("galhofa-kerst", "nl")?.id, "galhofagift");
+  assert.equal(bfOfferByPath("galhofa-kerst", "fr")?.id, "galhofagift");
+  assert.equal(bfOfferByPath("galhofa", "nl")?.id, "galhofa");
+  assert.deepEqual([...o.countries], ["NL", "BE"]);
+  const b = BF_OFFER_BUNDLES.galhofagift;
+  assert.deepEqual(b.map((x) => [x.key, x.qty, x.priceCents, x.compareAtCents, x.shippingCents]), [["bfh2", 2, 5900, null, 0], ["bfh4", 4, 10500, null, 0], ["bfh6", 6, 14500, null, 0]]);
+  assert.ok(b.every((x) => isBfBundle(x.key) && bfOfferFor(x.key)?.id === "galhofagift" && !x.badge));
+  // Off unless switched on in Admin → Settings; the other offers are unaffected.
+  assert.equal(bfOfferEnabled(DEFAULT_SETTINGS.black_friday, "galhofagift"), false);
+  assert.equal(bfOfferEnabled({ offer_enabled: { galhofagift: true } }, "galhofagift"), true);
+  assert.equal(bfOfferEnabled(DEFAULT_SETTINGS.black_friday, "galhofa"), true);
+  assert.equal(DEFAULT_SETTINGS.black_friday.stock?.galhofagift, 800);
+  // No popup code on it: the price is the price.
+  const bundle = { ...b[0], id: 1, productId: 1, active: true } as never;
+  assert.equal(computeAmounts(bundle, DEFAULT_SETTINGS, DEFAULT_SETTINGS.bf_lead_code).total, 5900);
+  // Copy: Christmas, no countdown, no bottle count, no per-bottle price, no saving wording.
+  for (const l of ["nl", "fr"] as const) {
+    const c = bfCopyFor("galhofagift", l)!;
+    assert.ok(c.noCountdown && !c.headline && c.perBottle === "" && c.youSave === "" && c.vsOne === "");
+    const text = JSON.stringify({ ...c, recovery: undefined });
+    assert.ok(!/\d+\s*(flessen|fles|bouteilles?)\b/i.test(text), `${l}: names a bottle count`);
+    assert.ok(!/(korting|goedkoper|bespaar|réduction|économis|remise|promo)/i.test(text), `${l}: discount wording`);
+    assert.ok(text.includes("59") && text.includes("105") && text.includes("145"));
+    assert.deepEqual(Object.keys(c.bundles), ["bfh2", "bfh4", "bfh6"]);
+  }
+  // ShipHero: its own item, with no SKU yet (nothing is sent without one).
+  assert.deepEqual(shipheroItemsFor({ bundleKey: "bfh4", qtyBoxes: 4, country: "NL" }), [{ key: "galhofa_giftbox", qty: 4 }]);
+  assert.equal(DEFAULT_SETTINGS.shiphero.skus.galhofa_giftbox, undefined);
+  // The "more boxes" offer after an order: two more, never shown as a discount.
+  const bundles = b.map((x, i) => ({ ...x, id: i + 1, productId: 1, active: true })) as never;
+  const up = boxesOffer({ id: "WP1", bundleKey: "bfh2", qtyBoxes: 2, country: "BE", locale: "fr" } as never, bundles)!;
+  assert.equal(up.boxes, 2);
+  assert.equal(up.priceCents, 10500 - 5900);
+  assert.equal(up.percentOff, 0);
+});

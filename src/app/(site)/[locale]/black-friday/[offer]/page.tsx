@@ -8,7 +8,7 @@ import { dateFor, deliveryDaysFor, getDict } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n/rich";
 import { LOCALE_INFO } from "@/lib/markets";
 import { getAdmin } from "@/lib/auth";
-import { BF_DOURO_ALIASES, bfCountryFor, bfHref, bfOfferByPath, bfOpen, bfOpenCountries, isBfLocale, type BfLocale, type BfOffer } from "@/lib/black-friday";
+import { BF_DOURO_ALIASES, bfCountryFor, bfHref, bfOfferByPath, bfOfferEnabled, bfOpen, bfOpenCountries, isBfLocale, type BfLocale, type BfOffer } from "@/lib/black-friday";
 import DouroBox, { generateMetadata as douroMetadata } from "../page";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { BlackFridayPage } from "@/components/black-friday/BlackFridayPage";
@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!r) return {};
   const c = bfCopyFor(r.offer.id, r.locale)!;
   const settings = await getSettings();
+  // A switched-off offer (BfOffer.hidden): the page is a 404 for visitors; an admin's preview is never indexed.
+  if (!bfOfferEnabled(settings.black_friday, r.offer)) return { title: c.metaTitle, robots: { index: false, follow: false } };
   const description = fmt(c.metaDescription, { date: cutoffText(r.locale, settings.black_friday.cutoff_at) });
   return {
     title: c.metaTitle,
@@ -65,6 +67,8 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
   const copy = bfCopyFor(offer.id, locale)!;
   const [catalog, settings, admin] = await Promise.all([getCatalog(offer.slug), getSettings(), getAdmin().catch(() => null)]);
   const bf = settings.black_friday;
+  // Built but switched off (the Galhofa gift box): not found for visitors until enabled in Admin → Settings; admins preview it.
+  if (!bfOfferEnabled(bf, offer) && !admin) notFound();
   // The Belgian Cheda page in Dutch delivers to Belgium, not the Netherlands.
   const country = offer.countries.includes(bfCountryFor(locale)) ? bfCountryFor(locale) : offer.countries[0];
   // These offers show the reference price set on their bundles (Admin → Products), unlike the Douro box.
@@ -72,7 +76,7 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
   // lowest of the last 30 days (review of 25/11/2026). The bundle saving against single boxes (8-12 %) stays.
   // Nor on the Poço do Canto page for Germany, the Netherlands and Belgium after Black Friday (09/12/2026): its 120 €
   // reference was the Black Friday comparison, not a price of the last 30 days.
-  const reference = locale !== "nl" && offer.id !== "pocoeu";
+  const reference = locale !== "nl" && offer.id !== "pocoeu" && !offer.noPromo;
   const bundles = (catalog?.bundles ?? []).map((b) => ({ key: b.key, qty: b.qty, priceCents: b.priceCents, compareAtCents: reference ? b.compareAtCents : null }));
   const cutoffLabel = cutoffText(locale, bf.cutoff_at);
   const sells = bfOpenCountries(bf).includes(country) || !!admin;
@@ -90,7 +94,7 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
     <I18nProvider locale={locale} country={country} languages={[...offer.locales]} dict={getDict(locale)} guide={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div lang={LOCALE_INFO[locale].htmlLang} data-locale={locale}>
-        <BlackFridayPage offer={offer.id} copy={copy} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code ? settings.bf_lead_amount_cents : 0} leadCode={settings.bf_lead_code} />
+        <BlackFridayPage offer={offer.id} copy={copy} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code && !offer.noPromo ? settings.bf_lead_amount_cents : 0} leadCode={offer.noPromo ? "" : settings.bf_lead_code} />
       </div>
     </I18nProvider>
   );

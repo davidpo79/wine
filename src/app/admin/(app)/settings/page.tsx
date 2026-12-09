@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { lisbonDate, zonedDate } from "@/lib/time";
-import { BF_OFFERS, bfBoxCost, bfCostsFor } from "@/lib/black-friday";
+import { BF_OFFER_BUNDLES, BF_OFFER_IDS, BF_OFFERS, bfBoxCost, bfCostsFor, bfOfferEnabled } from "@/lib/black-friday";
 import { settingsAction, ga4TestAction, cttTestAction, cttSenderAction, ebookAction, shipheroSettingsAction, shipheroWebhooksAction } from "../../actions";
 import { SHIPHERO_ITEM_LABEL, SHIPHERO_WEBHOOKS, shipheroConfigured, shipheroProducts, shipheroWebhookSecrets, shipheroWebhooks } from "@/lib/shiphero";
 import { EBOOK_LOCALES } from "@/lib/ebook";
@@ -93,6 +93,13 @@ export default async function SettingsPage() {
             countries while switched on and until its cutoff (the countdown runs to it). Prices of the 1, 2 and 3 box options: Admin → Products (bf1, bf2, bf3).
           </p>
           <label className="mt-2 flex items-center gap-2"><input type="checkbox" name="bf_enabled" defaultChecked={bf.enabled} className="h-4 w-4" /> Black Friday orders open</label>
+          {/* Offers built but switched off (BfOffer.hidden): no page, checkout or orders until ticked here (off by default). */}
+          {BF_OFFER_IDS.filter((id) => BF_OFFERS[id].hidden).map((id) => (
+            <label key={id} className="mt-1 flex items-center gap-2">
+              <input type="checkbox" name={`bf_on_${id}`} defaultChecked={bfOfferEnabled(bf, id)} className="h-4 w-4" /> {BF_OFFERS[id].contentName} on sale (page /{BF_OFFERS[id].locales.join("|")}/black-friday/{BF_OFFERS[id].path})
+              <span className="text-xs text-amber-700">off by default: switch on only once its contents, photos, ShipHero SKU and wine cost are set</span>
+            </label>
+          ))}
           <div className="mt-2 flex flex-wrap items-end gap-3">
             <label>Cutoff (Berlin / Madrid time)
               <span className="mt-1 flex gap-2">
@@ -120,13 +127,13 @@ export default async function SettingsPage() {
             <label>Delivery<input name="bf_c_delivery" defaultValue={eur(bf.costs.delivery_cents)} className="mt-1 block w-20 rounded border p-1.5 text-sm" /></label>
             <span className="self-end pb-2 font-semibold">= €{eur(bfBoxCost(bf))} / box</span>
           </div>
-          {(["burbujas", "poco", "pocoeu", "galhofa", "sekt", "chedade", "chedabe"] as const).map((id) => {
+          {(["burbujas", "poco", "pocoeu", "galhofa", "sekt", "chedade", "chedabe", "galhofagift"] as const).map((id) => {
             const c = bfCostsFor(bf, id);
             const o = BF_OFFERS[id];
             return (
               <div key={id} className="mt-3">
                 <p className="text-xs font-semibold">
-                  {o.productName[o.locales[0]]} ({o.countries.join(", ")} · page /{o.locales.join("|")}/black-friday/{o.path}, options {o.prefix}1, {o.prefix}2, {o.prefix}3): costs per box of {o.bottlesPerBox} bottles
+                  {o.productName[o.locales[0]]} ({o.countries.join(", ")} · page /{o.locales.join("|")}/black-friday/{o.path}, options {BF_OFFER_BUNDLES[id].map((b) => b.key).join(", ")}): costs per box{o.hidden ? "" : ` of ${o.bottlesPerBox} bottles`}
                   {c.wine_cents === 0 && <span className="ml-1 text-amber-700">· wine cost not set: Finance overstates its profit</span>}
                 </p>
                 <div className="mt-1 flex flex-wrap gap-3 text-xs">
