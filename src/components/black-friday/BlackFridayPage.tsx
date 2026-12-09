@@ -225,6 +225,8 @@ export function BlackFridayPage({
     ),
   ].slice(0, 12);
   const t = (s: string) => fmt(s, v);
+  // Price per bottle of a bundle; none when the copy has no perBottle line (the Galhofa gift box: contents not known yet).
+  const perBottleText = (b: { priceCents: number; qty: number }) => (copy.perBottle ? fmt(copy.perBottle, { per: money(Math.round(b.priceCents / (b.qty * perBoxBottles))) }) : "");
 
   useEffect(() => {
     if (selected) track("ViewContent", { content_ids: [offer.slug], content_type: "product", value: selected.priceCents / 100, currency: "EUR" });
@@ -300,10 +302,7 @@ export function BlackFridayPage({
               {off ? <s className="bf-price-was">{moneyShort(listPrice(b.key))}</s> : null}
               {money(b.priceCents)}
             </span>
-            <span className="bf-per">
-              {b.qty > 1 ? fmt(copy.perBox, { per: money(perBox) }) + " · " : ""}
-              {fmt(copy.perBottle, { per: money(Math.round(b.priceCents / (b.qty * perBoxBottles))) })}
-            </span>
+            <span className="bf-per">{[b.qty > 1 ? fmt(copy.perBox, { per: money(perBox) }) : "", perBottleText(b)].filter(Boolean).join(" · ")}</span>
             <span className="bf-save">{vsOne > 0 ? fmt(copy.vsOne, { save: moneyShort(vsOne) }) : b.compareAtCents && b.compareAtCents > b.priceCents ? fmt(copy.youSave, { save: moneyShort(b.compareAtCents - b.priceCents) }) : ""}</span>
             <span className="bf-radio" aria-hidden="true" />
           </button>
@@ -427,8 +426,7 @@ export function BlackFridayPage({
               {promoOn && <p className="bf-promo-on bf-promo-on-light">{fmt(PROMO_ON[locale] ?? PROMO_ON.es, { code: leadCode, amount: money(off) })}</p>}
               {selected && (
                 <p className="bf-bigper">
-                  {selected.qty > 1 ? `${copy.bundles[selected.key]?.title ?? ""} · ${fmt(copy.perBox, { per: money(Math.round(selected.priceCents / selected.qty)) })} · ` : ""}
-                  {fmt(copy.perBottle, { per: money(Math.round(selected.priceCents / (selected.qty * perBoxBottles))) })} · {t(copy.checks[1])}
+                  {[selected.qty > 1 ? `${copy.bundles[selected.key]?.title ?? ""} · ${fmt(copy.perBox, { per: money(Math.round(selected.priceCents / selected.qty)) })}` : "", perBottleText(selected), t(copy.checks[1])].filter(Boolean).join(" · ")}
                 </p>
               )}
               <ul className="bf-checks bf-checks-offer">
@@ -625,11 +623,8 @@ export function BlackFridayPage({
       {open && selected && (
         <div className="bf-sticky">
           <div>
-            <b>{copy.bundles[selected.key]?.title ?? ""} · {copy.bundles[selected.key]?.bottles ?? ""}</b>
-            <small>
-              {fmt(copy.perBottle, { per: money(Math.round(selected.priceCents / (selected.qty * perBoxBottles))) })}
-              {selectedSave > 0 ? ` · ${fmt(copy.youSave, { save: moneyShort(selectedSave) })}` : ` · ${t(copy.checks[1])}`}
-            </small>
+            <b>{[copy.bundles[selected.key]?.title ?? "", copy.bundles[selected.key]?.bottles ?? ""].filter(Boolean).join(" · ")}</b>
+            <small>{[perBottleText(selected), selectedSave > 0 && copy.youSave ? fmt(copy.youSave, { save: moneyShort(selectedSave) }) : t(copy.checks[1])].filter(Boolean).join(" · ")}</small>
           </div>
           <button type="button" className="bf-cta" onClick={() => buy()} disabled={going}>
             {fmt(copy.ctaSticky, { price: priceLabel })}

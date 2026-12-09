@@ -43,9 +43,10 @@ export function boxesOffer(order: Order, bundles: Bundle[]): Offer | null {
   const boxes = next ? next.qty - current.qty : pairs ? 2 : 1;
   const price = next ? next.priceCents - current.priceCents : Math.round(top.priceCents / top.qty) * boxes;
   const locale = isLocale(order.locale) ? order.locale : "pt";
-  // Compared with the smallest pack's price per box; never on Dutch pages (no reference prices there).
+  // Compared with the smallest pack's price per box; never on Dutch pages (no reference prices there), nor for offers
+  // without any discount wording (BfOffer.noPromo: the Galhofa gift box).
   const unitCents = single?.priceCents ?? Math.round(byQty[0].priceCents / byQty[0].qty);
-  const compare = single || locale !== "nl" ? Math.max(price, unitCents * boxes) : price;
+  const compare = (single || locale !== "nl") && !bf?.noPromo ? Math.max(price, unitCents * boxes) : price;
   if (price <= 0) return null;
   const pct = Math.round(((compare - price) / compare) * 100);
   const deal = next && single ? dealOf(next, single.priceCents) : null;
@@ -120,6 +121,7 @@ export const BF_CROSS_OFFERS: Record<BfOfferId, { to: BfOfferId; priceCents: num
   sekt: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above
   chedade: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above
   chedabe: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above
+  galhofagift: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above (NL/BE orders)
 };
 
 const BF_CROSS_COPY: Record<BfOfferId, { title: string; label: string; description: string; image: string }> = {
@@ -141,6 +143,7 @@ const BF_CROSS_COPY: Record<BfOfferId, { title: string; label: string; descripti
   sekt: { title: "", label: "", description: "", image: "" },
   chedade: { title: "", label: "", description: "", image: "" },
   chedabe: { title: "", label: "", description: "", image: "" },
+  galhofagift: { title: "", label: "", description: "", image: "" },
 };
 
 /** The one-time offer shown after a Black Friday order is paid (Spanish orders only), else null. */

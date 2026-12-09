@@ -1,6 +1,7 @@
 import { and, count, countDistinct, gte, inArray, isNotNull, like } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { BF_DOURO_ALIASES, BF_OFFERS, bfHref, bfOfferFor, isBfLocale, type BfOfferId } from "@/lib/black-friday";
+import { BF_DOURO_ALIASES, BF_OFFERS, bfHref, bfOfferEnabled, bfOfferFor, isBfLocale, type BfOfferId } from "@/lib/black-friday";
+import { getSettings } from "@/lib/settings";
 
 // Live activity of a Black Friday offer for its page (David, 20/11/2026): real paid orders (city + boxes + when, never a
 // name) and how many visits are on the offer's pages right now. Real numbers only: invented counters or sales are
@@ -75,6 +76,8 @@ async function load(offerId: BfOfferId): Promise<Live> {
 export async function GET(req: Request) {
   const offer = new URL(req.url).searchParams.get("offer") ?? "";
   if (!(offer in BF_OFFERS)) return Response.json({ error: "offer" }, { status: 400 });
+  // A switched-off offer (BfOffer.hidden) has no public page, so no live numbers either.
+  if (BF_OFFERS[offer as BfOfferId].hidden && !bfOfferEnabled((await getSettings()).black_friday, offer as BfOfferId)) return Response.json({ error: "offer" }, { status: 404 });
   const hit = cache.get(offer);
   let data = hit && Date.now() - hit.at < 60_000 ? hit.data : null;
   if (!data) {

@@ -60,6 +60,7 @@ export const BF_PANEL_ADS: Record<BfOfferId, { locale: string; src: string; labe
     { locale: "de", src: "/ads/bfc_cheda_de_55_gold.jpg", label: "Cheda · 55 € · gold (price test)" },
     { locale: "de", src: "/ads/bfc_cheda_de_55_dark.jpg", label: "Cheda · 55 € · dark (price test)" },
   ],
+  galhofagift: [], // no ads yet: the offer is switched off
 };
 
 /** Meta campaigns per offer on 22/11/2026: status and daily budget (spend and purchases are in Ads Manager). */
@@ -82,6 +83,7 @@ export const BF_PANEL_CAMPAIGNS: Record<BfOfferId, { country: string; active: bo
   sekt: [{ country: "DE", active: false, budget: 40, note: "paused 21/11" }],
   chedade: [{ country: "DE", active: false, budget: 25, note: "price test from 23/11, paused 30/11" }],
   chedabe: [{ country: "BE", active: true, budget: 300, note: "from 30/11: the only campaign, French ads 45 / 75 / 99 €" }],
+  galhofagift: [],
 };
 
 /** What each offer is, in the admin's words (the Douro box is two different wines by country). */
@@ -94,6 +96,7 @@ export const BF_PANEL_TITLE: Record<BfOfferId, string> = {
   sekt: "3 sparkling D. Graça Bruto · Germany (Belgian warehouse)",
   chedade: "6 Cheda (3 red, 2 white, 1 rosé) at 55 € · Germany price test (Belgian warehouse)",
   chedabe: "6 Cheda (3 red, 2 white, 1 rosé) · Belgium, 45 / 75 / 99 € (Belgian warehouse)",
+  galhofagift: "Galhofa Christmas gift box · Netherlands, Belgium, 2 / 4 / 6 boxes at 59 / 105 / 145 € (Belgian warehouse) · OFF until contents, photos, SKU and wine cost are known",
 };
 
 /** Page addresses of an offer: its own suffix in every language (and the main page for the Douro box). */

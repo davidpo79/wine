@@ -68,7 +68,7 @@ await db
   .onConflictDoNothing();
 
 // Black Friday in Spain (16/11/2026): 3 bottles of D. Graça sparkling and 6 bottles of Poço do Canto Palhete 2019.
-const OFFER_PRODUCTS: Record<"burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade" | "chedabe", { name: string; shortDescription: string; wines: WineItem[] }> = {
+const OFFER_PRODUCTS: Record<"burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt" | "chedade" | "chedabe" | "galhofagift", { name: string; shortDescription: string; wines: WineItem[] }> = {
   burbujas: {
     name: "Black Friday · Espumante D. Graça Bruto · 3 garrafas",
     shortDescription: "Caixa de 3 garrafas de espumante bruto D. Graça, Douro. Espanha.",
@@ -111,13 +111,20 @@ const OFFER_PRODUCTS: Record<"burbujas" | "poco" | "pocoeu" | "galhofa" | "sekt"
       { name: "Cheda Rosé", vintage: "", type: "rose", producer: "Douro" },
     ],
   },
+  // Galhofa Christmas gift box (09/12/2026), switched off until enabled (BF_OFFERS.galhofagift.hidden).
+  // TODO(contents): the wines of one gift box (name, year, type) once the owner gives them.
+  galhofagift: {
+    name: "Galhofa · caixa de Natal · NL/BE",
+    shortDescription: "Caixa de oferta de Natal Galhofa, Douro DOC, vendida aos pares (2 / 4 / 6 caixas: 59 / 105 / 145 €). Países Baixos e Bélgica, armazém na Bélgica. 800 caixas.",
+    wines: [],
+  },
   pocoeu: {
     name: "Black Friday · Poço do Canto Palhete 2019 · 6 garrafas · DE/NL/BE",
     shortDescription: "Caixa de 6 garrafas de Poço do Canto Palhete 2019, tinto do Douro. Alemanha, Países Baixos e Bélgica, armazém na Bélgica (UPS). 440 caixas.",
     wines: [{ name: "Poço do Canto Palhete", vintage: "2019", type: "tinto", producer: "Douro" }],
   },
 };
-for (const id of ["burbujas", "poco", "pocoeu", "galhofa", "sekt", "chedade", "chedabe"] as const) {
+for (const id of ["burbujas", "poco", "pocoeu", "galhofa", "sekt", "chedade", "chedabe", "galhofagift"] as const) {
   const slug = BF_OFFERS[id].slug;
   let [p] = await db.select().from(schema.products).where(eq(schema.products.slug, slug)).limit(1);
   if (!p) {
@@ -398,6 +405,24 @@ if (resetEmail && resetPw) {
       await db.update(schema.bundles).set({ priceCents: b.priceCents, compareAtCents: b.compareAtCents, label: b.label }).where(eq(schema.bundles.key, b.key));
     await db.insert(schema.settings).values({ key: MARK, value: true }).onConflictDoNothing();
     console.log("patch applied: Galhofa NL/BE 45 / 75 / 102 €");
+  }
+}
+
+// One-time update, 09/12/2026 (owner): 800 Galhofa Christmas gift boxes in the Belgian warehouse (400 shipping cartons
+// of two) in Admin → Black Friday panels. A saved stock list replaces the defaults, so it is added to it here. The
+// offer itself stays switched off (BF_OFFERS.galhofagift.hidden) until enabled in Admin → Settings.
+{
+  const MARK = "patch_galhofagift_stock_20261209";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const [bf] = await db.select().from(schema.settings).where(eq(schema.settings.key, "black_friday"));
+    const cur = { ...DEFAULT_SETTINGS.black_friday, ...((bf?.value ?? {}) as Partial<typeof DEFAULT_SETTINGS.black_friday>) };
+    if (cur.stock?.galhofagift == null) {
+      const value = { ...cur, stock: { ...(cur.stock ?? {}), galhofagift: 800 } };
+      await db.insert(schema.settings).values({ key: "black_friday", value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
+    }
+    await db.insert(schema.settings).values({ key: MARK, value: true }).onConflictDoNothing();
+    console.log("patch applied: Galhofa gift box stock 800");
   }
 }
 

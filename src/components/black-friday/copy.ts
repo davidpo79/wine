@@ -555,6 +555,7 @@ export const BF_OFFER_COPY: Record<Exclude<BfOfferId, "douro6">, Partial<Record<
   sekt: {}, // filled below from the Spanish sparkling page, in German
   chedade: {}, // filled below from the German Cheda page
   chedabe: {}, // filled below from the Belgian Galhofa pages
+  galhofagift: {}, // filled below from the Dutch and French Galhofa pages
   // Germany, the Netherlands and Belgium (18/11/2026): the same box from the Belgian warehouse, 60 €, reference 120 €.
   pocoeu: {
     de: {
@@ -1180,6 +1181,175 @@ BF_OFFER_COPY.galhofa = {
     productName: "Galhofa · 6 vins du Douro",
     trust: ["🍷 Galhofa : 3 rouges, 2 blancs, 1 rosé · Douro DOC", ...CF.trust.slice(1)],
     recovery: { ...CF.recovery, titleFirst: "Vos 6 vins Galhofa vous attendent", subjectFirst: "Votre carton de vins Galhofa vous attend", subjectFinal: "Dernier rappel : votre commande Galhofa n'est pas terminée", smsNamed: "Wine Portugal : Bonjour {name}, votre commande Galhofa ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}", smsAnon: "Wine Portugal : votre commande Galhofa ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}" },
+  },
+};
+
+/** Galhofa Christmas gift box, Netherlands and Belgium (owner, 09/12/2026): sold in pairs, 2 / 4 / 6 gift boxes at
+ *  59 / 105 / 145 €, VAT and delivery included, from the Belgian warehouse. A Christmas gift page, not a sale: no
+ *  countdown, no deadline, no reference price, no saving or discount wording (Dutch Alcohol Act; owner's rule).
+ *  The offer is switched off (BF_OFFERS.galhofagift.hidden) until the missing facts are in.
+ *  TODO(contents): what is inside one gift box (bottles, wines, years) is not known yet. Until it is, the copy names
+ *  no bottle count and no wine, shows no per-bottle price (perBottle "") and has a single neutral card in "wines". */
+// TODO(photo): placeholder only. These are the Galhofa mix photos (bottles, not the gift box); replace with real
+// photos of the gift box before switching the offer on.
+const GALHOFA_GIFT_IMG = { ...GALHOFA_IMG };
+const GGN = BF_OFFER_COPY.galhofa.nl!;
+const GGF = BF_OFFER_COPY.galhofa.fr!;
+BF_OFFER_COPY.galhofagift = {
+  nl: {
+    ...GGN,
+    images: GALHOFA_GIFT_IMG,
+    noCountdown: true,
+    metaTitle: "Galhofa kerstgeschenkdoos · Douro-wijn als kerstcadeau · gratis verzending",
+    metaDescription: "Galhofa-kerstgeschenkdozen, Douro DOC, rechtstreeks van de producent. Per 2 verkocht: 2 dozen € 59, 4 dozen € 105, 6 dozen € 145. Inclusief btw en verzending vanuit België.",
+    topBar: "🎁 GALHOFA · KERSTGESCHENK UIT DE DOURO · GRATIS VERZENDING · INCLUSIEF BTW 🎁",
+    kicker: "Wine-Portugal.com · Kerst",
+    h1a: "GALHOFA",
+    h1b: "· KERSTGESCHENKDOOS",
+    headline: undefined, // no single box: the page opens with the name, the gift boxes are chosen below
+    headlineNote: undefined,
+    sub: "Een kerstcadeau met Douro-wijn van Galhofa, rechtstreeks van de producent. Per 2 geschenkdozen verkocht en verzonden vanuit België.",
+    mix: ["Kerstgeschenkdoos", "Douro DOC", "Per 2 verkocht"], // TODO(contents): the wines of a box once known
+    usual: "",
+    perBox: "{per} per geschenkdoos",
+    perBottle: "", // TODO(contents): no price per bottle until the bottles per box are known
+    youSave: "",
+    vsOne: "",
+    bundles: {
+      // TODO(contents): "bottles" is the line under the title (e.g. "4 flessen"); empty until a box's contents are known.
+      bfh2: { title: "2 geschenkdozen", bottles: "" },
+      bfh4: { title: "4 geschenkdozen", bottles: "" },
+      bfh6: { title: "6 geschenkdozen", bottles: "" },
+    },
+    cta: "Bestellen · {price}",
+    ctaSticky: "Bestellen · {price}",
+    checks: ["Inclusief btw", "Gratis verzending in Nederland en België", "Verwachte levering binnen {days} werkdagen na verzending", GGN.checks[3]],
+    winesTitle: "Galhofa uit de Douro",
+    // TODO(contents): one card per wine of the box (type, name, year, count, photo) once known.
+    wines: [
+      {
+        type: "Douro DOC",
+        name: "Galhofa",
+        count: "",
+        text: "Galhofa komt van Vinilourenço, een wijnhuis in de Douro Superior, in het noordoosten van Portugal: wijn met beschermde oorsprong, rechtstreeks van de producent, in een geschenkdoos voor de feestdagen.",
+        img: GALHOFA_GIFT_IMG.hero, // TODO(photo)
+        photo: true,
+      },
+    ],
+    eveningTitle: "Een cadeau voor de feestdagen",
+    evening: [
+      { when: "Onder de kerstboom", wine: "Douro-wijn als cadeau", icon: "🎄", p: "Een geschenkdoos met wijn uit de Douro, om samen van te genieten tijdens de feestdagen." },
+      { when: "Voor familie en vrienden", wine: "Per 2 geschenkdozen", icon: "🎁", p: "Je bestelt 2, 4 of 6 geschenkdozen: om weg te geven, of één om te geven en één om zelf te houden." },
+      { when: "Voor collega's en klanten", wine: "Tot 6 geschenkdozen", icon: "🤝", p: "Bestel tot 6 geschenkdozen in één keer, geleverd op één adres in Nederland of België." },
+    ],
+    story: [
+      GGN.story[0],
+      GGN.story[1],
+      { img: "/lp/bf/story-harvest2.webp", h: "In de kelder", p: "Vinilourenço maakt de Galhofa-wijnen in de Douro Superior, met traditionele Douro-druiven." },
+      { img: GALHOFA_GIFT_IMG.cut, h: "Naar jou", p: "Je geschenkdozen worden ingepakt in ons magazijn in België en komen naar verwachting binnen {days} werkdagen na verzending aan, met track & trace." },
+    ],
+    whyTitle: "Waarom dit kerstcadeau",
+    why: [
+      GGN.why[0],
+      GGN.why[1],
+      { h: "Uit ons magazijn in België", p: "De geschenkdozen staan al in België: gratis verzending naar Nederland en België, zonder extra kosten." },
+    ],
+    how: ["Je kiest 2, 4 of 6 geschenkdozen en betaalt veilig.", "Wij pakken je bestelling in ons magazijn in België.", "Je ontvangt ze naar verwachting binnen {days} werkdagen na verzending, met track & trace."],
+    faq: [
+      // TODO(contents): add "Wat zit er in een geschenkdoos?" once the contents are known.
+      { q: "Kan ik één geschenkdoos bestellen?", a: "Nee, de geschenkdozen worden per 2 verkocht: 2 dozen € 59, 4 dozen € 105 of 6 dozen € 145, inclusief btw en verzending." },
+      { q: "Is de verzending echt gratis?", a: "Ja. De prijs is inclusief verzending in Nederland en België en btw. Er komen geen extra kosten bij." },
+      GGN.faq[1],
+      { q: "Waar leveren jullie?", a: "We leveren de geschenkdozen in Nederland en België, vanuit ons magazijn in België." },
+      ...GGN.faq.slice(3),
+    ],
+    productName: "Galhofa · Kerstgeschenkdoos",
+    trust: ["🎁 Galhofa-kerstgeschenkdoos · Douro DOC", "🚚 Gratis verzending in Nederland en België met track & trace · verwacht binnen {days} werkdagen na verzending", ...GGN.trust.slice(2)],
+    recovery: {
+      ...GGN.recovery,
+      titleFirst: "Je Galhofa-geschenkdozen wachten op je",
+      subjectFirst: "Je Galhofa-kerstgeschenk wacht op je",
+      subjectFinal: "Laatste herinnering: je Galhofa-bestelling is nog niet afgerond",
+      help: "Gratis verzending, inclusief btw. Vragen? Beantwoord deze e-mail of stuur ons een WhatsApp: {whatsapp}.",
+    },
+  },
+  fr: {
+    ...GGF,
+    images: GALHOFA_GIFT_IMG,
+    noCountdown: true,
+    metaTitle: "Coffret cadeau de Noël Galhofa · vin du Douro à offrir · livraison gratuite",
+    metaDescription: "Coffrets cadeaux de Noël Galhofa, Douro DOC, directement du producteur. Vendus par 2 : 2 coffrets 59 €, 4 coffrets 105 €, 6 coffrets 145 €. TVA et livraison depuis la Belgique comprises.",
+    topBar: "🎁 GALHOFA · CADEAU DE NOËL DU DOURO · LIVRAISON GRATUITE · TVA COMPRISE 🎁",
+    kicker: "Wine-Portugal.com · Noël",
+    h1a: "GALHOFA",
+    h1b: "· COFFRET CADEAU DE NOËL",
+    headline: undefined, // no single box: the page opens with the name, the gift boxes are chosen below
+    headlineNote: undefined,
+    sub: "Un cadeau de Noël avec du vin du Douro de Galhofa, directement du producteur. Vendu par 2 coffrets, expédié depuis la Belgique.",
+    mix: ["Coffret cadeau de Noël", "Douro DOC", "Vendu par 2"], // TODO(contents): the wines of a box once known
+    usual: "",
+    perBox: "{per} le coffret",
+    perBottle: "", // TODO(contents): no price per bottle until the bottles per box are known
+    youSave: "",
+    vsOne: "",
+    bundles: {
+      // TODO(contents): "bottles" is the line under the title (e.g. "4 bouteilles"); empty until a box's contents are known.
+      bfh2: { title: "2 coffrets", bottles: "" },
+      bfh4: { title: "4 coffrets", bottles: "" },
+      bfh6: { title: "6 coffrets", bottles: "" },
+    },
+    cta: "Commander · {price}",
+    ctaSticky: "Commander · {price}",
+    checks: ["Toutes taxes incluses", "Livraison gratuite en Belgique et aux Pays-Bas", "Livraison en {days} jours ouvrables", GGF.checks[3]],
+    freeShip: { big: "Livraison gratuite", small: "En Belgique et aux Pays-Bas, en {days} jours ouvrables" },
+    winesTitle: "Galhofa, du Douro",
+    // TODO(contents): one card per wine of the box (type, name, year, count, photo) once known.
+    wines: [
+      {
+        type: "Douro DOC",
+        name: "Galhofa",
+        count: "",
+        text: "Galhofa vient de Vinilourenço, un domaine du Douro Superior, au nord-est du Portugal : un vin d'appellation d'origine, directement du producteur, en coffret pour les fêtes.",
+        img: GALHOFA_GIFT_IMG.hero, // TODO(photo)
+        photo: true,
+      },
+    ],
+    eveningTitle: "Un cadeau pour les fêtes",
+    evening: [
+      { when: "Sous le sapin", wine: "Du vin du Douro à offrir", icon: "🎄", p: "Un coffret de vin du Douro, à partager pendant les fêtes." },
+      { when: "Pour la famille et les amis", wine: "Par 2 coffrets", icon: "🎁", p: "Vous commandez 2, 4 ou 6 coffrets : à offrir, ou un à offrir et un à garder." },
+      { when: "Pour les collègues et les clients", wine: "Jusqu'à 6 coffrets", icon: "🤝", p: "Commandez jusqu'à 6 coffrets en une fois, livrés à une adresse en Belgique ou aux Pays-Bas." },
+    ],
+    story: [
+      GGF.story[0],
+      GGF.story[1],
+      { img: "/lp/bf/story-harvest2.webp", h: "Au chai", p: "Vinilourenço élabore les vins Galhofa dans le Douro Superior, avec des cépages traditionnels du Douro." },
+      { img: GALHOFA_GIFT_IMG.cut, h: "Chez vous", p: "Vos coffrets sont préparés dans notre entrepôt en Belgique et arrivent en {days} jours ouvrables, avec suivi." },
+    ],
+    whyTitle: "Pourquoi ce cadeau",
+    why: [
+      GGF.why[0],
+      GGF.why[1],
+      { h: "Depuis notre entrepôt en Belgique", p: "Les coffrets sont déjà en Belgique : livraison gratuite en Belgique et aux Pays-Bas, sans frais en plus." },
+    ],
+    how: ["Vous choisissez 2, 4 ou 6 coffrets et payez en toute sécurité.", "Nous préparons votre commande dans notre entrepôt en Belgique.", "Vous la recevez en {days} jours ouvrables, avec numéro de suivi."],
+    faq: [
+      // TODO(contents): add "Que contient un coffret ?" once the contents are known.
+      { q: "Puis-je commander un seul coffret ?", a: "Non, les coffrets sont vendus par 2 : 2 coffrets 59 €, 4 coffrets 105 € ou 6 coffrets 145 €, TVA et livraison comprises." },
+      { q: "La livraison est-elle vraiment gratuite ?", a: "Oui. Le prix comprend la livraison en Belgique et aux Pays-Bas et toutes les taxes. Aucun frais ne s'ajoute." },
+      GGF.faq[1],
+      { q: "Où livrez-vous ?", a: "Nous livrons les coffrets en Belgique et aux Pays-Bas, depuis notre entrepôt en Belgique." },
+      ...GGF.faq.slice(3),
+    ],
+    productName: "Galhofa · Coffret cadeau de Noël",
+    trust: ["🎁 Coffret cadeau de Noël Galhofa · Douro DOC", "🚚 Livraison gratuite en Belgique et aux Pays-Bas avec suivi · {days} jours ouvrables", ...GGF.trust.slice(2)],
+    recovery: {
+      ...GGF.recovery,
+      titleFirst: "Vos coffrets Galhofa vous attendent",
+      subjectFirst: "Votre cadeau de Noël Galhofa vous attend",
+      subjectFinal: "Dernier rappel : votre commande Galhofa n'est pas terminée",
+      help: "Livraison gratuite, toutes taxes incluses. Des questions ? Répondez à cet e-mail ou écrivez-nous sur WhatsApp : {whatsapp}.",
+    },
   },
 };
 

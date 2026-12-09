@@ -33,6 +33,7 @@ export const SHIPHERO_ITEM_LABEL: Record<ShipheroItemKey, string> = {
   poco_6: "Poço do Canto Palhete 2019 · 6 bottles",
   dgraca_3: "D. Graça Espumante Bruto · 3 bottles",
   trilogia_2160: "Trilogia 2160 Christmas box · 3 bottles",
+  galhofa_giftbox: "Galhofa Christmas gift box", // TODO(contents): what is inside one gift box
 };
 
 /** What the warehouse picks for an order: one line per box type, quantity = boxes (plus boxes added by a paid upsell). */
@@ -44,6 +45,8 @@ export function shipheroItemsFor(o: Pick<Order, "bundleKey" | "qtyBoxes" | "coun
       ? "poco_6"
       : offer.id === "galhofa"
         ? "galhofa_mix_6"
+        : offer.id === "galhofagift"
+          ? "galhofa_giftbox" // TODO(sku): no ShipHero SKU yet (Admin → Settings → ShipHero); without one no order is sent
         : offer.id === "burbujas" || offer.id === "sekt"
           ? "dgraca_3"
           : o.country === "ES" || o.country === "PT"
