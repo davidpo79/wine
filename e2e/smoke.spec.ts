@@ -152,7 +152,7 @@ test("health endpoint reports the database reachable", async ({ request }) => {
 });
 
 for (const bundle of BUNDLES) {
-  test(`mock buyer: ${bundle.qty} ${bundle.qty === 1 ? "box" : "boxes"} up to the payment step, without paying`, async ({ page, context }) => {
+  test(`mock buyer: ${bundle.qty} boxes up to the payment step, without paying`, async ({ page, context }) => {
     const calls = await guard(context);
 
     // 1. Landing page.
