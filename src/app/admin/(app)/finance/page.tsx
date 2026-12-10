@@ -3,6 +3,7 @@ import { desc } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { eur } from "@/lib/money";
 import { getBfCatalog, getCatalog } from "@/lib/catalog";
+import { bfBundlesForMarket } from "@/lib/market-pricing";
 import { BF_OFFER_IDS, bfOfferCountries, bfOfferFor } from "@/lib/black-friday";
 import { getSettings } from "@/lib/settings";
 import { computeOrderCosts, dailyPnl, isAdCategory, lisbonDay, splitProfit } from "@/lib/profit";
@@ -58,8 +59,12 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
   const esExamples = (esCatalog?.bundles ?? []).map((b) => ({ b, c: computeOrderCosts({ totalCents: b.priceCents + b.shippingCents, qtyBoxes: b.qty, paymentMethodType: "card", country: "ES" }, [], settings) }));
   // Black Friday box (6 bottles), by delivery country (VAT differs: Germany 19%, Spain 21%).
   const bfCatalogs = await Promise.all(BF_OFFER_IDS.map((id) => getBfCatalog(id)));
-  const bfExamples = bfCatalogs.flatMap((c) => c?.bundles ?? []).flatMap((b) =>
-    bfOfferCountries(bfOfferFor(b.key)!, settings.black_friday.countries).map((country) => ({ b, country, c: computeOrderCosts({ totalCents: b.priceCents + b.shippingCents, qtyBoxes: b.qty, paymentMethodType: "card", bundleKey: b.key, country }, [], settings) })),
+  const bfExamples = bfCatalogs.flatMap((c) => c?.bundles ?? []).flatMap((b0) =>
+    // At each country's own price where it has one (the Galhofa box "douro6" in Spain and Portugal, market-pricing.ts).
+    bfOfferCountries(bfOfferFor(b0.key)!, settings.black_friday.countries).map((country) => {
+      const b = bfBundlesForMarket([b0], country)[0];
+      return { b, country, c: computeOrderCosts({ totalCents: b.priceCents + b.shippingCents, qtyBoxes: b.qty, paymentMethodType: "card", bundleKey: b.key, country }, [], settings) };
+    }),
   );
 
   return (

@@ -426,5 +426,19 @@ if (resetEmail && resetPw) {
   }
 }
 
+// One-time update, 10/12/2026 (owner): Poço do Canto from the Belgian warehouse (Germany, Netherlands, Belgium) at Spain's
+// prices, 55 / 95 / 125 € (was 60 / 99 / 135 €). Reference prices are left as they are (not shown on its pages).
+// The Galhofa box in Spain (45 / 75 / 99 €) needs no patch: it is a per-market price list in market-pricing.ts, the
+// German Cheda page keeps the bundles table's 68,50 / 129 / 185 €.
+{
+  const MARK = "patch_pocoeu_55_95_125_20261210";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    for (const b of BF_OFFER_BUNDLES.pocoeu) await db.update(schema.bundles).set({ priceCents: b.priceCents }).where(eq(schema.bundles.key, b.key));
+    await db.insert(schema.settings).values({ key: MARK, value: true }).onConflictDoNothing();
+    console.log("patch applied: Poço do Canto DE/NL/BE 55 / 95 / 125 €");
+  }
+}
+
 console.log("seed done");
 await pg.end();

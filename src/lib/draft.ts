@@ -16,7 +16,7 @@ import { normalizePhone } from "./leads";
 import { getDict } from "./i18n";
 import { isCountry, isLocale, MARKETS, normalizePhoneFor, normalizePostal, PHONE_OPTIONAL, postalValid, type Country, type Locale } from "./markets";
 import { fmt } from "./i18n/rich";
-import { MARKET_BUNDLE_PRICES, pickBundle } from "./market-pricing";
+import { bfKeyHasMarketPrice, bfMarketPrice, MARKET_BUNDLE_PRICES, pickBundle } from "./market-pricing";
 
 const orderCountry = (o: Pick<Order, "country">): Country => (isCountry(o.country) ? o.country : "PT");
 const orderLocale = (o: Pick<Order, "locale">): Locale => (isLocale(o.locale) ? o.locale : "pt");
@@ -182,11 +182,14 @@ export async function updateDraft(order: Order, patch: DraftPatch) {
   if (patch.consentCalls !== undefined) set.consentCalls = patch.consentCalls;
 
   // Bundle / promo / delivery country change: recompute amounts on the server, at the delivery country's prices
-  // (the Trilogia in Spain has its own, see market-pricing.ts; Black Friday prices do not depend on it).
+  // (the Trilogia in Spain has its own, see market-pricing.ts; so has the Galhofa box "douro6" in Spain and Portugal).
   // Only into or out of a market with its own price list (Spain): between the others the prices are the same.
+  const countryMoved = set.country !== undefined && set.country !== order.country;
   const marketChanged =
-    set.country !== undefined && set.country !== order.country && !isBfBundle(order.bundleKey) &&
-    (!!MARKET_BUNDLE_PRICES[set.country as Country] || (isCountry(order.country) && !!MARKET_BUNDLE_PRICES[order.country]));
+    countryMoved &&
+    (isBfBundle(order.bundleKey)
+      ? bfMarketPrice(order.bundleKey, set.country)?.priceCents !== bfMarketPrice(order.bundleKey, order.country)?.priceCents
+      : !!MARKET_BUNDLE_PRICES[set.country as Country] || (isCountry(order.country) && !!MARKET_BUNDLE_PRICES[order.country]));
   if (patch.bundleKey !== undefined || patch.promo !== undefined || marketChanged) {
     // Only within the order's product: a Trilogia order cannot become a Black Friday one, and the other way round.
     const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey, country), getSettings()]);
@@ -234,8 +237,15 @@ export async function updateDraft(order: Order, patch: DraftPatch) {
  * of Spain): any other order there is left exactly as it was before per-market prices.
  */
 export function marketPriceFix(order: Pick<Order, "bundleKey" | "subtotalCents" | "discountCents" | "promoCode" | "country">, bundles: Bundle[], settings: Settings) {
-  if (isBfBundle(order.bundleKey)) return null;
   const base = order.subtotalCents + order.discountCents;
+  // Black Friday: only the keys with a market price (the Galhofa box "douro6": Spain and Portugal 45 / 75 / 99 €, the
+  // German and Russian pages the bundles table's 68,50 / 129 / 185 €). Same pack, at its delivery country's price.
+  if (isBfBundle(order.bundleKey)) {
+    if (!bfKeyHasMarketPrice(order.bundleKey)) return null;
+    const bundle = bundles.find((b) => b.key === order.bundleKey && b.active);
+    if (!bundle || bundle.priceCents === base) return null;
+    return { bundle, amounts: computeAmounts(bundle, settings, order.promoCode) };
+  }
   const sold = bundles.find((b) => b.key === order.bundleKey && b.active);
   const ownList = isCountry(order.country) && !!MARKET_BUNDLE_PRICES[order.country];
   const otherMarketPrice = Object.values(MARKET_BUNDLE_PRICES).some((m) => m?.[order.bundleKey]?.priceCents === base);
@@ -248,7 +258,7 @@ export function marketPriceFix(order: Pick<Order, "bundleKey" | "subtotalCents" 
 
 /** Before payment: re-prices a draft whose stored price is not its delivery country's (see marketPriceFix). */
 export async function enforceMarketPrice(order: Order): Promise<{ order: Order; changed: boolean }> {
-  if (isBfBundle(order.bundleKey)) return { order, changed: false };
+  if (isBfBundle(order.bundleKey) && !bfKeyHasMarketPrice(order.bundleKey)) return { order, changed: false };
   const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey, order.country), getSettings()]);
   const fix = catalog ? marketPriceFix(order, catalog.bundles, settings) : null;
   if (!fix) return { order, changed: false };

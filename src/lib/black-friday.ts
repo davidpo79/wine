@@ -103,6 +103,8 @@ export const bottlesPerBox = (bundleKey: string | null | undefined) => bfOfferFo
 
 /**
  * Pricing of 29/10/2026: 68,50 € per box; 2 boxes 129 € (64,50 €/box), 3 boxes 185 € (61,67 €/box). Delivery included.
+ * Since 10/12/2026 these are the German (Cheda) and Russian pages' prices only: delivered to Spain (or Portugal, from the
+ * Spanish Galhofa page) the box is 45 / 75 / 99 € (BF_MARKET_BUNDLE_PRICES in market-pricing.ts).
  * No reference ("usual") price: the box was never sold at one, and a struck-through price in a sale must be the lowest
  * price of the last 30 days (PAngV §11 / EU Omnibus). The page only compares 2 and 3 boxes with buying single boxes.
  */
@@ -170,10 +172,12 @@ export const BF_OFFER_BUNDLES: Record<Exclude<BfOfferId, "douro6">, BfBundleSeed
     { key: "bfh4", label: "Galhofa caixa de Natal NL/BE · 4 caixas", qty: 4, priceCents: 10500, compareAtCents: null, shippingCents: 0, badge: null, sort: 92 },
     { key: "bfh6", label: "Galhofa caixa de Natal NL/BE · 6 caixas", qty: 6, priceCents: 14500, compareAtCents: null, shippingCents: 0, badge: null, sort: 93 },
   ],
+  // 10/12/2026 (owner): the Belgian warehouse's Poço do Canto at Spain's prices, 55 / 95 / 125 € (was 60 / 99 / 135 €).
+  // The reference price stays on the rows but is not shown (the page hides it since 09/12/2026, see the offer page).
   pocoeu: [
-    { key: "bfq1", label: "Black Friday · Poço do Canto DE/NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 6000, compareAtCents: 12000, shippingCents: 0, badge: null, sort: 41 },
-    { key: "bfq2", label: "Black Friday · Poço do Canto DE/NL/BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 9900, compareAtCents: 24000, shippingCents: 0, badge: "Mais escolhido", sort: 42 },
-    { key: "bfq3", label: "Black Friday · Poço do Canto DE/NL/BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 13500, compareAtCents: 36000, shippingCents: 0, badge: "Melhor preço", sort: 43 },
+    { key: "bfq1", label: "Black Friday · Poço do Canto DE/NL/BE · 1 caixa · 6 garrafas", qty: 1, priceCents: 5500, compareAtCents: 12000, shippingCents: 0, badge: null, sort: 41 },
+    { key: "bfq2", label: "Black Friday · Poço do Canto DE/NL/BE · 2 caixas · 12 garrafas", qty: 2, priceCents: 9500, compareAtCents: 24000, shippingCents: 0, badge: "Mais escolhido", sort: 42 },
+    { key: "bfq3", label: "Black Friday · Poço do Canto DE/NL/BE · 3 caixas · 18 garrafas", qty: 3, priceCents: 12500, compareAtCents: 36000, shippingCents: 0, badge: "Melhor preço", sort: 43 },
   ],
 };
 
@@ -189,6 +193,18 @@ export const bfProductName = (locale: Locale, bundleKey?: string | null) => {
 
 /** What a customer reads: Black Friday is over (David, 03/12/2026), no product name, e-mail, SMS or call says it. */
 export const customerName = (s: string) => s.replace(/^Black[ -]Friday\s*[·:-]?\s*/i, "").trim();
+
+/**
+ * Whether an offer page (and its e-mails) shows the reference ("usual", struck-through) price set on its bundles.
+ * Never the Douro box ("douro6", main page: no reference price; Spain's Galhofa prices have none either); not on the
+ * Dutch pages (the Dutch Alcohol Act caps alcohol discounts at 25 % and a struck-through price must be the lowest of the
+ * last 30 days, review of 25/11/2026); nor the Poço do Canto page for Germany, the Netherlands and Belgium after Black
+ * Friday (09/12/2026: its 120 € reference was the Black Friday comparison); nor offers without any discount wording.
+ */
+export const bfShowsReference = (offer: BfOffer | BfOfferId, locale: string) => {
+  const o = typeof offer === "string" ? BF_OFFERS[offer] : offer;
+  return o.id !== "douro6" && locale !== "nl" && o.id !== "pocoeu" && !o.noPromo;
+};
 
 export const bfHref = (locale: BfLocale, offer: BfOffer = BF_OFFERS.douro6) => `/${locale}/black-friday${offer.path ? `/${offer.path}` : ""}`;
 

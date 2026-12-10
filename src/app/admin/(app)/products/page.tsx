@@ -4,7 +4,7 @@ import { asc } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { publicUrl, bucketConfigured } from "@/lib/bucket";
 import { eur, perBottleCents } from "@/lib/money";
-import { MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
+import { BF_MARKET_BUNDLE_PRICES, MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
 import { PER_BOX_FLOOR_CENTS } from "@/lib/settings-defaults";
 import { bundleAction, productAction } from "../../actions";
 import { ActionForm, Submit } from "../../ui";
@@ -21,6 +21,8 @@ export default async function Products() {
       <p className="text-sm text-muted">
         The Trilogia prices below apply to every market except Spain, which has its own fixed list (no reference price):{" "}
         {Object.entries(MARKET_BUNDLE_PRICES.ES ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}. Other packs are not sold in Spain.
+        {" "}The Galhofa 6-wine box (bf1–bf3) delivered to Spain or Portugal also has a fixed list (no reference price):{" "}
+        {Object.entries(BF_MARKET_BUNDLE_PRICES.ES ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}; the prices below apply to Germany (Cheda page).
       </p>
       {products.map((p) => (
         <div key={p.id} className="space-y-4">

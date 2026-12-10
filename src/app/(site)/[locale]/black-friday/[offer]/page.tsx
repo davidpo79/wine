@@ -8,7 +8,7 @@ import { dateFor, deliveryDaysFor, getDict } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n/rich";
 import { LOCALE_INFO } from "@/lib/markets";
 import { getAdmin } from "@/lib/auth";
-import { BF_DOURO_ALIASES, bfCountryFor, bfHref, bfOfferByPath, bfOfferEnabled, bfOpen, bfOpenCountries, isBfLocale, type BfLocale, type BfOffer } from "@/lib/black-friday";
+import { BF_DOURO_ALIASES, bfCountryFor, bfHref, bfOfferByPath, bfOfferEnabled, bfOpen, bfOpenCountries, bfShowsReference, isBfLocale, type BfLocale, type BfOffer } from "@/lib/black-friday";
 import DouroBox, { generateMetadata as douroMetadata } from "../page";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { BlackFridayPage } from "@/components/black-friday/BlackFridayPage";
@@ -71,12 +71,9 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
   if (!bfOfferEnabled(bf, offer) && !admin) notFound();
   // The Belgian Cheda page in Dutch delivers to Belgium, not the Netherlands.
   const country = offer.countries.includes(bfCountryFor(locale)) ? bfCountryFor(locale) : offer.countries[0];
-  // These offers show the reference price set on their bundles (Admin → Products), unlike the Douro box.
-  // Not on the Dutch pages: the Dutch Alcohol Act caps alcohol discounts at 25 % and a struck-through price must be the
-  // lowest of the last 30 days (review of 25/11/2026). The bundle saving against single boxes (8-12 %) stays.
-  // Nor on the Poço do Canto page for Germany, the Netherlands and Belgium after Black Friday (09/12/2026): its 120 €
-  // reference was the Black Friday comparison, not a price of the last 30 days.
-  const reference = locale !== "nl" && offer.id !== "pocoeu" && !offer.noPromo;
+  // These offers show the reference price set on their bundles (Admin → Products), unlike the Douro box; not on the
+  // Dutch pages nor the Poço do Canto page for DE/NL/BE (see bfShowsReference). The bundle saving against single boxes stays.
+  const reference = bfShowsReference(offer, locale);
   const bundles = (catalog?.bundles ?? []).map((b) => ({ key: b.key, qty: b.qty, priceCents: b.priceCents, compareAtCents: reference ? b.compareAtCents : null }));
   const cutoffLabel = cutoffText(locale, bf.cutoff_at);
   const sells = bfOpenCountries(bf).includes(country) || !!admin;
