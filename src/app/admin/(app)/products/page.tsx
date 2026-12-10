@@ -4,6 +4,7 @@ import { asc } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { publicUrl, bucketConfigured } from "@/lib/bucket";
 import { eur, perBottleCents } from "@/lib/money";
+import { MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
 import { PER_BOX_FLOOR_CENTS } from "@/lib/settings-defaults";
 import { bundleAction, productAction } from "../../actions";
 import { ActionForm, Submit } from "../../ui";
@@ -17,6 +18,10 @@ export default async function Products() {
   return (
     <div className="space-y-6">
       <h1 className="font-serif text-3xl font-semibold">Product & pricing</h1>
+      <p className="text-sm text-muted">
+        The Trilogia prices below apply to every market except Spain, which has its own fixed list (no reference price):{" "}
+        {Object.entries(MARKET_BUNDLE_PRICES.ES ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}. Other packs are not sold in Spain.
+      </p>
       {products.map((p) => (
         <div key={p.id} className="space-y-4">
           <section className="rounded-lg border bg-white p-4">

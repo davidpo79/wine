@@ -4,6 +4,8 @@ import { guideFor } from "@/lib/ebook";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
+import { MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
+import type { Bundle } from "@/db/schema";
 import { BF_ALL_COUNTRIES, customerName, bfCountryFor, bfHref, bfOfferCountries, bfOfferEnabled, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { getAdmin } from "@/lib/auth";
@@ -54,7 +56,12 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
   const countries: Country[] = bf
     ? [...new Set([wanted, ...open])].filter((c) => open.includes(c) || c === wanted)
     : [...new Set([wanted, ...COUNTRIES_FOR_LOCALE[locale], ...open])].filter((c) => open.includes(c) || c === wanted);
-  const bundles = (catalog?.bundles ?? []).map((b) => ({ key: b.key, label: b.label, qty: b.qty, priceCents: b.priceCents, compareAtCents: bf ? null : b.compareAtCents, shippingCents: b.shippingCents })); // Black Friday: no reference price
+  const toOpt = (b: Bundle) => ({ key: b.key, label: b.label, qty: b.qty, priceCents: b.priceCents, compareAtCents: bf ? null : b.compareAtCents, shippingCents: b.shippingCents }); // Black Friday: no reference price
+  const bundles = (catalog?.bundles ?? []).map(toOpt);
+  // The Trilogia in markets with their own prices (Spain: 1, 2, 4 boxes): the packs follow the chosen delivery country.
+  const marketBundles: Partial<Record<Country, ReturnType<typeof toOpt>[]>> = bf
+    ? {}
+    : Object.fromEntries(await Promise.all(countries.filter((c) => MARKET_BUNDLE_PRICES[c]).map(async (c) => [c, ((await getCatalog(undefined, c))?.bundles ?? []).map(toOpt)] as const)));
   const cutoffIso = bf ? settings.black_friday.cutoff_at : (settings.markets?.[wanted]?.cutoff_at ?? settings.cutoff_at);
   const cutoffLabel = dateFor(locale, cutoffIso).slice(0, 5);
   const deliveryDays = deliveryDaysFor(locale, bf ? settings.black_friday.delivery_days : (settings.markets?.[wanted]?.delivery_days ?? ""));
@@ -85,6 +92,7 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
       <div lang={LOCALE_INFO[locale].htmlLang} data-locale={locale} style={{ display: "contents" }}>
       <CheckoutPage
         bundles={bundles}
+        marketBundles={marketBundles}
         reviews={verified.length ? verified : locale === "pt" ? settings.reviews ?? [] : []}
         cutoffLabel={cutoffLabel}
         deliveryDays={deliveryDays}

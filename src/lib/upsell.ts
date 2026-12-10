@@ -1,6 +1,7 @@
 import type { Bundle, Order } from "@/db/schema";
 import type { Settings } from "./settings-defaults";
 import { dealOf } from "./offers";
+import { noReferencePrice } from "./market-pricing";
 import { getDict, moneyShortFor } from "./i18n";
 import { fmt } from "./i18n/rich";
 import { isCountry, isLocale, MARKETS } from "./markets";
@@ -46,7 +47,8 @@ export function boxesOffer(order: Order, bundles: Bundle[]): Offer | null {
   // Compared with the smallest pack's price per box; never on Dutch pages (no reference prices there), nor for offers
   // without any discount wording (BfOffer.noPromo: the Galhofa gift box).
   const unitCents = single?.priceCents ?? Math.round(byQty[0].priceCents / byQty[0].qty);
-  const compare = (single || locale !== "nl") && !bf?.noPromo ? Math.max(price, unitCents * boxes) : price;
+  // Nor in Spain (the Trilogia's Spanish prices, 10/12/2026: no reference price at all, EU Omnibus).
+  const compare = (single || locale !== "nl") && !bf?.noPromo && !(noReferencePrice(order.country) && !bf) ? Math.max(price, unitCents * boxes) : price;
   if (price <= 0) return null;
   const pct = Math.round(((compare - price) / compare) * 100);
   const deal = next && single ? dealOf(next, single.priceCents) : null;

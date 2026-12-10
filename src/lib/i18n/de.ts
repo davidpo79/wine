@@ -679,6 +679,7 @@ export const de: Dict = {
     apiErrors: {
       invalidRequest: "Ungültige Anfrage.",
       orderUnavailable: "Diese Bestellung ist nicht mehr verfügbar.",
+      priceChanged: "Der Preis Ihrer Bestellung wurde für das Lieferland aktualisiert. Bitte prüfen Sie den Betrag und zahlen Sie erneut.",
       offerGone: "Dieses Angebot ist nicht mehr verfügbar.",
       offerUnavailable: "Angebot nicht verfügbar.",
       noStockOffer: "Für dieses Angebot ist leider nichts mehr auf Lager.",

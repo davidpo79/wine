@@ -52,7 +52,7 @@ export const es: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | El regalo de vino con el que siempre acierta",
-    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. 2 cajas por 79 €, 4 por 139 € o 6 por 189 €, envío incluido.",
+    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. 1 caja por 49,90 €, 2 por 89,90 € o 4 por 149,70 € (paga 3, llévate 4), envío incluido.",
     topBar: "✦ OFERTA DE NAVIDAD · {deal}{delivery} + GUÍA DE RECETAS GRATIS ✦",
     topBarNoGuide: "✦ OFERTA DE NAVIDAD · {deal}{delivery} ✦",
     topBarDelivery: " · ENVÍO INCLUIDO",
@@ -679,6 +679,7 @@ export const es: Dict = {
     apiErrors: {
       invalidRequest: "Solicitud no válida.",
       orderUnavailable: "Este pedido ya no está disponible.",
+      priceChanged: "El precio de su pedido se ha actualizado para el país de entrega. Compruebe el total y vuelva a pagar.",
       offerGone: "Esta oferta ya no está disponible.",
       offerUnavailable: "Oferta no disponible.",
       noStockOffer: "Lo sentimos, ya no queda stock para esta oferta.",

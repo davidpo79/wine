@@ -3,11 +3,16 @@ import { db, schema } from "@/db";
 import type { Bundle, Product } from "@/db/schema";
 import type { Settings } from "./settings-defaults";
 import { BF_OFFERS, BF_SLUGS, bfOfferFor, type BfOfferId } from "./black-friday";
+import { bundlesForMarket } from "./market-pricing";
 
 export type Catalog = { product: Product; bundles: Bundle[] };
 
-/** The Christmas Trilogia (the main shop), or with `slug` another product (the Black Friday box). */
-export async function getCatalog(slug?: string): Promise<Catalog | null> {
+/**
+ * The Christmas Trilogia (the main shop), or with `slug` another product (the Black Friday box).
+ * `country`: the delivery market whose Trilogia prices apply (Spain has its own, see market-pricing.ts); without it,
+ * the global prices. Black Friday products always keep their own bundles.
+ */
+export async function getCatalog(slug?: string, country?: string | null): Promise<Catalog | null> {
   const [product] = await db
     .select()
     .from(schema.products)
@@ -18,17 +23,21 @@ export async function getCatalog(slug?: string): Promise<Catalog | null> {
   const bundles = await db
     .select()
     .from(schema.bundles)
-    .where(and(eq(schema.bundles.productId, product.id), eq(schema.bundles.active, true)))
+    .where(eq(schema.bundles.productId, product.id))
     .orderBy(asc(schema.bundles.sort));
-  return { product, bundles };
+  const trilogia = !(BF_SLUGS as readonly string[]).includes(product.slug);
+  return { product, bundles: trilogia ? bundlesForMarket(bundles, country) : bundles.filter((b) => b.active) };
 }
 
 export const getBfCatalog = (offer: BfOfferId = "douro6") => getCatalog(BF_OFFERS[offer].slug);
 
-/** The catalog an order or a bundle key belongs to (Black Friday keys: bf1, bfs2, bfp3...; see BF_OFFERS). */
-export const catalogForBundle = (bundleKey: string | null | undefined) => {
+/**
+ * The catalog an order or a bundle key belongs to (Black Friday keys: bf1, bfs2, bfp3...; see BF_OFFERS), priced for
+ * the order's delivery `country` (the Trilogia in Spain: see market-pricing.ts).
+ */
+export const catalogForBundle = (bundleKey: string | null | undefined, country?: string | null) => {
   const offer = bfOfferFor(bundleKey);
-  return offer ? getCatalog(offer.slug) : getCatalog();
+  return offer ? getCatalog(offer.slug) : getCatalog(undefined, country);
 };
 
 /** Boxes in orders that are paid or further along (used for the optional stock cap). */

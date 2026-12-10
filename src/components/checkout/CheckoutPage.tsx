@@ -149,7 +149,8 @@ const PAYPAL_FAILED: Record<string, string> = {
 };
 
 export function CheckoutPage({
-  bundles,
+  bundles: baseBundles,
+  marketBundles,
   reviews,
   cutoffLabel,
   deliveryDays,
@@ -159,6 +160,8 @@ export function CheckoutPage({
   product,
 }: {
   bundles: BundleOpt[];
+  /** Packs and prices by delivery country where they differ from `bundles` (the Trilogia in Spain). */
+  marketBundles?: Partial<Record<Country, BundleOpt[]>>;
   reviews: Review[];
   cutoffLabel: string;
   deliveryDays: string;
@@ -184,6 +187,8 @@ export function CheckoutPage({
   const DRAFT_KEY = draftKey(locale) + (bf ? `_${bfPrefix}` : "");
   const [country, setCountry] = useState<Country>(initialCountry);
   const market = MARKETS[country];
+  // The packs on offer follow the delivery country (Spain: 1, 2 or 4 boxes at its own prices); the server re-prices.
+  const bundles = marketBundles?.[country] ?? baseBundles;
   // The printed card is made in Portugal: offered for parcels from the Douro only.
   // Not on Black Friday orders sent to Portugal: the card is the Christmas (Trilogia) one.
   const giftCardPrice = market.warehouse === "douro" && !bf ? giftCardSetting : null;
@@ -412,6 +417,8 @@ export function CheckoutPage({
       const data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error();
       setAmounts(data.amounts);
+      // A new delivery country may not sell the chosen pack (1 box: Spain only): the server picked another.
+      if (patch.country && typeof data.bundle_key === "string") setBundleKey(data.bundle_key);
       if (Array.isArray(data.methods)) {
         setMethods(data.methods);
         setMethod((cur) =>
@@ -615,6 +622,7 @@ export function CheckoutPage({
     }
     if (!r.ok) {
       jlog("payment_error", { stage: "prepare", method: "express", status: r.status, msg: String(data.error ?? "").slice(0, 100) }, d.o);
+      applyRepriced(data); // re-priced for the delivery country (409): show the new total
       return fail(data.error ?? t.cannotContinue);
     }
     pixelEvent("InitiateCheckout", { value: data.value, currency: "EUR", num_items: data.num_items, content_ids: [contentId], content_type: "product" }, data.initiate_event_id);
@@ -628,6 +636,7 @@ export function CheckoutPage({
     const pd = await pr.json().catch(() => ({}));
     if (!pr.ok || pd.kind !== "stripe") {
       jlog("payment_error", { stage: "pay", method: "express", status: pr.status, msg: String(pd.error ?? "").slice(0, 100) }, d.o);
+      applyRepriced(pd); // re-priced for the delivery country (409): show the new total
       return fail(pd.error ?? t.notStarted);
     }
     jlog("payment_start", { method: "express", kind: "stripe" }, d.o);
@@ -707,6 +716,11 @@ export function CheckoutPage({
 
   // ---- actions ----------------------------------------------------------------------------
   const selected = bundles.find((b) => b.key === bundleKey) ?? bundles[0];
+  // A payment refused because the order was re-priced for its delivery country: show the new pack and total.
+  const applyRepriced = (x: { amounts?: Amounts; bundle_key?: unknown } | null | undefined) => {
+    if (x?.amounts) setAmounts(x.amounts);
+    if (typeof x?.bundle_key === "string") setBundleKey(x.bundle_key);
+  };
   const changeBundle = (key: string) => {
     setBundleKey(key);
     jlog("bundle_select", { bundle: key, where: "checkout" });
@@ -800,6 +814,7 @@ export function CheckoutPage({
     }
     if (!r.ok) {
       jlog("payment_error", { stage: "prepare", status: r.status, msg: String(data.error ?? "").slice(0, 100) }, draft.o);
+      applyRepriced(data); // re-priced for the delivery country (409): show the new total
       setFormError(data.error ?? t.cannotContinue);
       setPaying(false);
       return;
@@ -869,6 +884,7 @@ export function CheckoutPage({
     }
     if (!r.ok) {
       jlog("payment_error", { stage: "pay", method, status: r.status, msg: String(data.error ?? "").slice(0, 100) }, draft.o);
+      applyRepriced(data); // re-priced for the delivery country (409): show the new total
       setFormError(data.error ?? t.notStarted);
       setPaying(false);
       return;
