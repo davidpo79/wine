@@ -680,6 +680,7 @@ export const pt = {
     apiErrors: {
       invalidRequest: "Pedido inválido.",
       orderUnavailable: "Esta encomenda já não está disponível.",
+      priceChanged: "O preço da encomenda foi atualizado para o país de entrega. Confirme o total e volte a pagar.",
       offerGone: "Esta oferta já não está disponível.",
       offerUnavailable: "Oferta indisponível.",
       noStockOffer: "Já não há stock para esta oferta.",

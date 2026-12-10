@@ -679,6 +679,7 @@ export const nl: Dict = {
     apiErrors: {
       invalidRequest: "Ongeldig verzoek.",
       orderUnavailable: "Deze bestelling is niet meer beschikbaar.",
+      priceChanged: "De prijs van je bestelling is aangepast aan het leveringsland. Controleer het totaal en betaal opnieuw.",
       offerGone: "Deze aanbieding is niet meer beschikbaar.",
       offerUnavailable: "Aanbieding niet beschikbaar.",
       noStockOffer: "Er is geen voorraad meer voor deze aanbieding.",

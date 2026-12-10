@@ -16,6 +16,7 @@ import { normalizePhone } from "./leads";
 import { getDict } from "./i18n";
 import { isCountry, isLocale, MARKETS, normalizePhoneFor, normalizePostal, PHONE_OPTIONAL, postalValid, type Country, type Locale } from "./markets";
 import { fmt } from "./i18n/rich";
+import { MARKET_BUNDLE_PRICES, pickBundle } from "./market-pricing";
 
 const orderCountry = (o: Pick<Order, "country">): Country => (isCountry(o.country) ? o.country : "PT");
 const orderLocale = (o: Pick<Order, "locale">): Locale => (isLocale(o.locale) ? o.locale : "pt");
@@ -46,16 +47,17 @@ export type DraftCtx = { utm: Utm | null; fbp: string | null; fbc: string | null
 
 export async function createDraft(input: { bundleKey: string; promo?: string; isGift?: boolean; giftMessage?: string; eventId?: string; locale?: Locale; country?: Country }, ctx: DraftCtx) {
   const bf = isBfBundle(input.bundleKey);
-  const [catalog, settings, sold] = await Promise.all([catalogForBundle(input.bundleKey), getSettings(), paidBoxes()]);
   const locale = input.locale ?? "pt";
   const country = input.country ?? "PT";
+  // Priced for the delivery country (the Trilogia in Spain has its own prices, see market-pricing.ts).
+  const [catalog, settings, sold] = await Promise.all([catalogForBundle(input.bundleKey, country), getSettings(), paidBoxes()]);
   const cutoff = settings.markets?.[country]?.cutoff_at ?? settings.cutoff_at;
   // Black Friday has its own switch and cutoff (Settings → Black Friday), not the Christmas ones.
   // A switched-off offer (BfOffer.hidden, e.g. the Galhofa gift box) takes no orders until enabled in Admin → Settings.
   const offer = bfOfferFor(input.bundleKey);
   const open = bf ? bfOpen(settings.black_friday) && (!offer || bfOfferEnabled(settings.black_friday, offer)) : canBuy(salesState({ ...settings, cutoff_at: cutoff }, sold));
   if (!catalog || !catalog.bundles.length || !open) return { ok: false as const, status: 409, error: getDict(locale).checkout.errors.salesClosed };
-  const bundle = catalog.bundles.find((b) => b.key === input.bundleKey && b.active) ?? catalog.bundles.find((b) => b.qty === 2) ?? catalog.bundles[0];
+  const bundle = pickBundle(catalog.bundles, input.bundleKey)!;
   const a = computeAmounts(bundle, settings, input.promo);
   const id = await nextOrderId();
   const [order] = await db
@@ -179,16 +181,23 @@ export async function updateDraft(order: Order, patch: DraftPatch) {
   }
   if (patch.consentCalls !== undefined) set.consentCalls = patch.consentCalls;
 
-  // Bundle / promo change: recompute amounts on the server.
-  if (patch.bundleKey !== undefined || patch.promo !== undefined) {
+  // Bundle / promo / delivery country change: recompute amounts on the server, at the delivery country's prices
+  // (the Trilogia in Spain has its own, see market-pricing.ts; Black Friday prices do not depend on it).
+  // Only into or out of a market with its own price list (Spain): between the others the prices are the same.
+  const marketChanged =
+    set.country !== undefined && set.country !== order.country && !isBfBundle(order.bundleKey) &&
+    (!!MARKET_BUNDLE_PRICES[set.country as Country] || (isCountry(order.country) && !!MARKET_BUNDLE_PRICES[order.country]));
+  if (patch.bundleKey !== undefined || patch.promo !== undefined || marketChanged) {
     // Only within the order's product: a Trilogia order cannot become a Black Friday one, and the other way round.
-    const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey), getSettings()]);
-    const bundle = catalog?.bundles.find((b) => b.key === (patch.bundleKey ?? order.bundleKey) && b.active);
+    const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey, country), getSettings()]);
+    const wanted = patch.bundleKey ?? order.bundleKey;
+    // A new market may not sell the chosen pack (1 box: Spain only; 6 boxes: not in Spain): then 2 boxes.
+    const bundle = marketChanged && catalog ? pickBundle(catalog.bundles, wanted) : catalog?.bundles.find((b) => b.key === wanted && b.active);
     if (bundle) {
       const a = computeAmounts(bundle, settings, patch.promo !== undefined ? patch.promo : order.promoCode);
       Object.assign(set, { bundleId: bundle.id, bundleKey: bundle.key, qtyBoxes: bundle.qty, subtotalCents: a.subtotal, discountCents: a.discount, promoCode: a.promoCode, shippingCents: a.shipping, totalCents: a.total });
-      // The extra-box offer is priced from the current tier: drop it if the tier changes.
-      if (bundle.key !== order.bundleKey) {
+      // The extra-box offer is priced from the current tier: drop it if the tier or its price changes.
+      if (bundle.key !== order.bundleKey || bundle.priceCents !== order.subtotalCents + order.discountCents) {
         await db.delete(schema.orderAddons).where(and(eq(schema.orderAddons.orderId, order.id), eq(schema.orderAddons.status, "pending"), eq(schema.orderAddons.kind, "boxes")));
       }
     }
@@ -214,6 +223,45 @@ export async function updateDraft(order: Order, patch: DraftPatch) {
     await scheduleRecovery(order.id, updated.email).catch((e) => console.error("[recovery] schedule", e));
   }
   return updated;
+}
+
+/**
+ * The Trilogia price of an order must be the one of its delivery country: a Spanish order pays the Spanish prices and
+ * an order to any other country cannot keep them (nor the 1-box pack, sold in Spain only). Pure: `bundles` must be
+ * those of the order's country (catalogForBundle(key, country)). Returns the corrected bundle and amounts, or null when
+ * the stored price is already right. Only the pack and its base price are compared (not the promo code). Markets
+ * without their own price list are checked only for a pack they do not sell or a market-list price (an order moved out
+ * of Spain): any other order there is left exactly as it was before per-market prices.
+ */
+export function marketPriceFix(order: Pick<Order, "bundleKey" | "subtotalCents" | "discountCents" | "promoCode" | "country">, bundles: Bundle[], settings: Settings) {
+  if (isBfBundle(order.bundleKey)) return null;
+  const base = order.subtotalCents + order.discountCents;
+  const sold = bundles.find((b) => b.key === order.bundleKey && b.active);
+  const ownList = isCountry(order.country) && !!MARKET_BUNDLE_PRICES[order.country];
+  const otherMarketPrice = Object.values(MARKET_BUNDLE_PRICES).some((m) => m?.[order.bundleKey]?.priceCents === base);
+  if (!ownList && sold && !otherMarketPrice) return null;
+  const bundle = pickBundle(bundles, order.bundleKey);
+  if (!bundle) return null;
+  if (bundle.key === order.bundleKey && bundle.priceCents === base) return null;
+  return { bundle, amounts: computeAmounts(bundle, settings, order.promoCode) };
+}
+
+/** Before payment: re-prices a draft whose stored price is not its delivery country's (see marketPriceFix). */
+export async function enforceMarketPrice(order: Order): Promise<{ order: Order; changed: boolean }> {
+  if (isBfBundle(order.bundleKey)) return { order, changed: false };
+  const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey, order.country), getSettings()]);
+  const fix = catalog ? marketPriceFix(order, catalog.bundles, settings) : null;
+  if (!fix) return { order, changed: false };
+  const { bundle, amounts: a } = fix;
+  const [updated] = await db
+    .update(schema.orders)
+    .set({ bundleId: bundle.id, bundleKey: bundle.key, qtyBoxes: bundle.qty, subtotalCents: a.subtotal, discountCents: a.discount, promoCode: a.promoCode, shippingCents: a.shipping, totalCents: a.total })
+    .where(eq(schema.orders.id, order.id))
+    .returning();
+  // The extra-box offer was priced from the old tier.
+  await db.delete(schema.orderAddons).where(and(eq(schema.orderAddons.orderId, order.id), eq(schema.orderAddons.status, "pending"), eq(schema.orderAddons.kind, "boxes")));
+  await logOrderEvent(order.id, "market_price_fix", { country: order.country, from_bundle: order.bundleKey, to_bundle: bundle.key, from_total: order.totalCents, to_total: a.total });
+  return { order: updated ?? order, changed: true };
 }
 
 export type FieldErrors = Partial<Record<keyof DraftPatch, string>>;

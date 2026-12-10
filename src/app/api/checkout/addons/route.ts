@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return Response.json({ error: "Pedido inválido." }, { status: 400 });
   const order = await loadDraft(parsed.data.o, parsed.data.t);
   if (!order || order.status !== "pending_payment") return Response.json({ error: apiErrorsFor(order).orderUnavailable }, { status: 409 });
-  const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey), getSettings()]); // the order's own product (Black Friday boxes: their offer)
+  const [catalog, settings] = await Promise.all([catalogForBundle(order.bundleKey, order.country), getSettings()]); // the order's own product (Black Friday boxes: their offer), at its market's prices
   if (!catalog) return Response.json({ error: apiErrorsFor(order).unavailable }, { status: 409 });
 
   const wanted = [...new Set(parsed.data.keys)].map((k) => findOffer(k, order, catalog.bundles, settings)).filter((x) => x !== null);

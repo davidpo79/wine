@@ -39,7 +39,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
   d14.setDate(d14.getDate() - 13);
   const from = /^\d{4}-\d{2}-\d{2}$/.test(sp.from ?? "") ? sp.from! : lisbonDay(d14);
   const to = /^\d{4}-\d{2}-\d{2}$/.test(sp.to ?? "") ? sp.to! : today;
-  const [settings, catalog] = await Promise.all([getSettings(), getCatalog()]);
+  const [settings, catalog, esCatalog] = await Promise.all([getSettings(), getCatalog(), getCatalog(undefined, "ES")]);
   const { days, total, adsByPlatform } = await dailyPnl(from, to, settings);
   const allExpenses = await db.select().from(schema.expenses).orderBy(desc(schema.expenses.date)).limit(300);
   const adEntries = allExpenses.filter((e) => isAdCategory(e.category));
@@ -54,6 +54,8 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
   const ps = settings.profit_split;
   const split = splitProfit(total.profit, total.boxes, ps);
   const examples = (catalog?.bundles ?? []).map((b) => ({ b, c: computeOrderCosts({ totalCents: b.priceCents + b.shippingCents, qtyBoxes: b.qty, paymentMethodType: "card" }, [], settings) }));
+  // The Trilogia at Spain's own prices (market-pricing.ts, 10/12/2026).
+  const esExamples = (esCatalog?.bundles ?? []).map((b) => ({ b, c: computeOrderCosts({ totalCents: b.priceCents + b.shippingCents, qtyBoxes: b.qty, paymentMethodType: "card", country: "ES" }, [], settings) }));
   // Black Friday box (6 bottles), by delivery country (VAT differs: Germany 19%, Spain 21%).
   const bfCatalogs = await Promise.all(BF_OFFER_IDS.map((id) => getBfCatalog(id)));
   const bfExamples = bfCatalogs.flatMap((c) => c?.bundles ?? []).flatMap((b) =>
@@ -272,6 +274,12 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
                 {examples.map(({ b, c }) => (
                   <tr key={b.key} className="border-t">
                     <td className="py-1 text-left">{b.qty} box{b.qty > 1 ? "es" : ""} ({b.qty * 3} bottles)</td>
+                    <td>{eur(c.paid)}</td><td>{eur(c.vat)}</td><td>{eur(c.costs)}</td><td className="font-semibold text-green-800">{eur(c.profit)}</td>
+                  </tr>
+                ))}
+                {esExamples.map(({ b, c }) => (
+                  <tr key={`es-${b.key}`} className="border-t">
+                    <td className="py-1 text-left">Spain · {b.qty} box{b.qty > 1 ? "es" : ""} ({b.qty * 3} bottles)</td>
                     <td>{eur(c.paid)}</td><td>{eur(c.vat)}</td><td>{eur(c.costs)}</td><td className="font-semibold text-green-800">{eur(c.profit)}</td>
                   </tr>
                 ))}

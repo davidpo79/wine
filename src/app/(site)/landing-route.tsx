@@ -24,13 +24,15 @@ export function landingMetadata(locale: Locale): Metadata {
 
 /** The landing page in one language. The delivery country is the visitor's (IP) when it speaks this language. */
 export async function LandingRoute({ locale }: { locale: Locale }) {
-  const [catalog, settings, sold, v] = await Promise.all([getCatalog(), getSettings(), paidBoxes(), visitor()]);
+  const [settings, sold, v] = await Promise.all([getSettings(), paidBoxes(), visitor()]);
+  const country = countryFor(locale, v);
+  // Prices of the page's delivery market (the Spanish page: Spain's own Trilogia prices, see market-pricing.ts).
+  const catalog = await getCatalog(undefined, country);
   const d = getDict(locale);
   if (!catalog || catalog.bundles.length === 0) {
     return <main style={{ padding: 40, textAlign: "center" }}>{locale === "pt" ? "Loja em preparação. Volte em breve." : "…"}</main>;
   }
   const open = await enabledCountries(settings);
-  const country = countryFor(locale, v);
   const market = settings.markets[country];
   const cutoffIso = market?.cutoff_at ?? settings.cutoff_at;
   let mode: SalesMode = salesState({ ...settings, cutoff_at: cutoffIso }, sold).mode;
