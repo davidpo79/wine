@@ -45,7 +45,7 @@ export default async function BlackFriday({ params, searchParams }: { params: Pa
   // Portugal (20/11/2026): the Portuguese Black Friday page is Poço do Canto.
   if (locale === "pt") redirect(bfHref("pt", BF_OFFERS.poco));
   if (!isDouroLocale(locale)) notFound();
-  const [catalog, settings, v, admin, sp] = await Promise.all([getBfCatalog(), getSettings(), visitor(), getAdmin().catch(() => null), searchParams]);
+  const [settings, v, admin, sp] = await Promise.all([getSettings(), visitor(), getAdmin().catch(() => null), searchParams]);
   // Shown in the visitor's language: a German link opened on a Spanish phone goes to the Spanish page (and the other
   // way round), unless the visitor picked the language in the switcher (saved) or the link says ?lang=.
   // The Russian page is reached only by its own link (the community in Germany): it is never switched to German.
@@ -56,8 +56,13 @@ export default async function BlackFriday({ params, searchParams }: { params: Pa
     redirect(`${bfHref(wanted)}${qs ? `?${qs}` : ""}`);
   }
   const bf = settings.black_friday;
-  // Delivery country: the visitor's (IP) when it is a Black Friday country, else the one of the language.
-  const country = v.ipCountry && bf.countries.includes(v.ipCountry as never) ? (v.ipCountry as (typeof bf.countries)[number]) : bfCountryFor(locale);
+  // Delivery country: the visitor's (IP) when this box is delivered there, else the one of the language.
+  const ipCountry = v.ipCountry && bf.countries.includes(v.ipCountry as never) && (BF_OFFERS.douro6.countries as readonly string[]).includes(v.ipCountry) ? (v.ipCountry as (typeof bf.countries)[number]) : null;
+  // The Russian page delivers to Germany only (as its checkout).
+  const country = locale === "ru" ? "DE" : (ipCountry ?? bfCountryFor(locale));
+  // Prices of that delivery country, as the checkout charges them (Spain: the Galhofa box at 45 / 75 / 99 €, see
+  // market-pricing.ts; Germany: the bundles table's 68,50 / 129 / 185 €).
+  const catalog = await getBfCatalog("douro6", country);
   const bundles = (catalog?.bundles ?? []).map((b) => ({ key: b.key, qty: b.qty, priceCents: b.priceCents, compareAtCents: null })); // never a reference price (see BF_BUNDLES)
   const cutoffLabel = dateFor(locale, bf.cutoff_at).slice(0, 5);
   const open = (bfOpen(bf) || !!admin) && bundles.length > 0;

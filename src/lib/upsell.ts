@@ -113,11 +113,13 @@ export function findOffer(key: string, order: Order, bundles: Bundle[], settings
  * Black Friday one-time offer after payment (Spain, 16/11/2026, prices approved by David): the other offer, from the
  * same warehouse and in the same parcel, below its page price. Douro box or Poço do Canto buyers: 3 sparkling for 69 €
  * (page: 90 €); sparkling buyers: the 6-bottle Douro box for 55 € (page: 68,50 €). No ads and no extra delivery on it.
+ * 10/12/2026: the Galhofa box costs 45 € on the Spanish page (market-pricing.ts), so the sparkling buyers' offer is the
+ * page price, 45 €, without any reference price (55 € would be dearer than the page; 68,50 € is no longer a Spanish price).
  */
 export const BF_CROSS_OFFERS: Record<BfOfferId, { to: BfOfferId; priceCents: number; compareCents: number }> = {
   douro6: { to: "burbujas", priceCents: 6900, compareCents: 9000 },
   poco: { to: "burbujas", priceCents: 6900, compareCents: 9000 },
-  burbujas: { to: "douro6", priceCents: 5500, compareCents: 6850 },
+  burbujas: { to: "douro6", priceCents: 4500, compareCents: 4500 },
   pocoeu: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used: the offer after payment is for Spanish orders only
   galhofa: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above
   sekt: { to: "burbujas", priceCents: 6900, compareCents: 9000 }, // never used, as above

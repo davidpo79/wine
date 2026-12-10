@@ -51,3 +51,35 @@ export function bundlesForMarket<B extends PricedBundle>(all: B[], country?: str
 export function pickBundle<B extends Pick<Bundle, "key" | "qty" | "active">>(bundles: B[], key: string | null | undefined): B | undefined {
   return bundles.find((b) => b.key === key && b.active) ?? bundles.find((b) => b.qty === 2) ?? bundles[0];
 }
+
+// Black Friday offers with per-market prices (10/12/2026, owner): the Galhofa 6-wine box ("douro6": bf1/bf2/bf3) on the
+// Spanish page (/es/black-friday/galhofa) at 45 € (1 box), 75 € (2), 99 € (3), VAT and delivery included, no reference
+// price. The same offer is the German Cheda page (/de/black-friday/cheda) and the Russian one: they keep the prices of
+// the bundles table (68,50 / 129 / 185 €). Priced by the order's delivery country, like the Trilogia above: Spain, and
+// Portugal (the Spanish page's buyers may send the box to a Portuguese address; the German and Russian pages deliver to
+// Germany). Only listed keys change; other keys of the offer keep their own rows.
+export type BfMarketPrice = { priceCents: number; shippingCents: number };
+const GALHOFA_ES: Record<string, BfMarketPrice> = {
+  bf1: { priceCents: 4500, shippingCents: 0 },
+  bf2: { priceCents: 7500, shippingCents: 0 },
+  bf3: { priceCents: 9900, shippingCents: 0 },
+};
+export const BF_MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, BfMarketPrice>>> = { ES: GALHOFA_ES, PT: GALHOFA_ES };
+
+/** The market price of a Black Friday bundle key in a delivery country, or null (the bundles table's price applies). */
+export const bfMarketPrice = (key: string | null | undefined, country?: string | null): BfMarketPrice | null =>
+  (key && isCountry(country) ? BF_MARKET_BUNDLE_PRICES[country]?.[key] : undefined) ?? null;
+
+/** Whether a Black Friday bundle key has its own price in some market (its orders are then re-priced by country). */
+export const bfKeyHasMarketPrice = (key: string | null | undefined) => !!key && Object.values(BF_MARKET_BUNDLE_PRICES).some((m) => !!m?.[key]);
+
+/**
+ * The bundles of a Black Friday offer (active rows) priced for a delivery country: listed keys at the market's price,
+ * without reference price; the others as they are. Without a country (or a list for it): the rows unchanged.
+ */
+export function bfBundlesForMarket<B extends PricedBundle>(rows: B[], country?: string | null): B[] {
+  return rows.map((b) => {
+    const p = bfMarketPrice(b.key, country);
+    return p ? { ...b, priceCents: p.priceCents, shippingCents: p.shippingCents, compareAtCents: null } : b;
+  });
+}

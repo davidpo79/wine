@@ -50,7 +50,7 @@ export async function POST(req: Request) {
         let bf: BfCallInfo | null = null;
         let callCutoff = cutoff;
         if (offer) {
-          const catalog = await getCatalog(offer.slug);
+          const catalog = await getCatalog(offer.slug, order.country); // at the order's market prices (the Galhofa box in Spain)
           const name = (offer.productName as Partial<Record<string, string>>)[locale] ?? Object.values(offer.productName)[0] ?? offer.contentName;
           bf = {
             product: name.replace(/^Black Friday · /, ""),

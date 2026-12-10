@@ -127,7 +127,10 @@ test("black friday one-time offer after payment: the other offer, Spain only, an
   assert.equal(fromBox?.priceCents, 6900);
   assert.equal(bfCrossOffer({ bundleKey: "bfp2", country: "ES", locale: "es" })?.sku, BF_OFFERS.burbujas.slug);
   assert.equal(bfCrossOffer({ bundleKey: "bfs1", country: "ES", locale: "es" })?.sku, BF_OFFERS.douro6.slug);
-  assert.equal(bfCrossOffer({ bundleKey: "bfs1", country: "ES", locale: "es" })?.priceCents, 5500);
+  // 10/12/2026: the Galhofa box is 45 € on the Spanish page: offered at that price, without a reference price.
+  assert.equal(bfCrossOffer({ bundleKey: "bfs1", country: "ES", locale: "es" })?.priceCents, 4500);
+  assert.equal(bfCrossOffer({ bundleKey: "bfs1", country: "ES", locale: "es" })?.compareCents, 4500);
+  assert.equal(bfCrossOffer({ bundleKey: "bfs1", country: "ES", locale: "es" })?.percentOff, 0);
   assert.equal(bfCrossOffer({ bundleKey: "bf1", country: "DE", locale: "de" }), null);
   assert.equal(bfCrossOffer({ bundleKey: "x2", country: "PT", locale: "pt" }), null);
   // 69 € sparkling on a 68,50 € box: wine 30 € only (same parcel), VAT 21% and 3% fee on both.
@@ -157,7 +160,9 @@ test("Poço do Canto for Germany, the Netherlands and Belgium: own offer, prices
   assert.equal(bfOfferByPath("poco-do-canto", "nl")?.id, "pocoeu");
   assert.equal(bfOfferByPath("poco-do-canto", "de")?.id, "pocoeu");
   assert.equal(bfOfferFor("bfq2")?.id, "pocoeu");
-  assert.deepEqual(BF_OFFER_BUNDLES.pocoeu.map((b) => [b.priceCents, b.compareAtCents]), [[6000, 12000], [9900, 24000], [13500, 36000]]);
+  // 10/12/2026 (owner): 55 / 95 / 125 €, as Spain's Poço do Canto; the reference prices stay on the rows (not shown).
+  assert.deepEqual(BF_OFFER_BUNDLES.pocoeu.map((b) => [b.priceCents, b.compareAtCents]), [[5500, 12000], [9500, 24000], [12500, 36000]]);
+  assert.deepEqual(BF_OFFER_BUNDLES.poco.map((b) => b.priceCents), BF_OFFER_BUNDLES.pocoeu.map((b) => b.priceCents));
   assert.equal(bfBoxCost(DEFAULT_SETTINGS.black_friday, "pocoeu"), 2750); // 12 + 2,50 + 2,50 + 2 + 8,50 (+ 3% fee and 20% marketing = 41,30 €)
   for (const l of ["de", "nl", "fr"] as const) assert.ok(bfCopyFor("pocoeu", l), l);
   assert.equal(bfCopyFor("douro6", "nl"), null);

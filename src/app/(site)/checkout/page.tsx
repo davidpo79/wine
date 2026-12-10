@@ -4,7 +4,7 @@ import { guideFor } from "@/lib/ebook";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
-import { MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
+import { bfBundlesForMarket, bfMarketPrice, MARKET_BUNDLE_PRICES } from "@/lib/market-pricing";
 import type { Bundle } from "@/db/schema";
 import { BF_ALL_COUNTRIES, customerName, bfCountryFor, bfHref, bfOfferCountries, bfOfferEnabled, bfOfferFor, bfOpenCountries, isBfLocale } from "@/lib/black-friday";
 import { bfCopyFor } from "@/components/black-friday/copy";
@@ -59,8 +59,10 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
   const toOpt = (b: Bundle) => ({ key: b.key, label: b.label, qty: b.qty, priceCents: b.priceCents, compareAtCents: bf ? null : b.compareAtCents, shippingCents: b.shippingCents }); // Black Friday: no reference price
   const bundles = (catalog?.bundles ?? []).map(toOpt);
   // The Trilogia in markets with their own prices (Spain: 1, 2, 4 boxes): the packs follow the chosen delivery country.
+  // Black Friday: the Galhofa box "douro6" in Spain and Portugal (45 / 75 / 99 €; Germany pays the bundles table's).
+  const bfRows = catalog?.bundles ?? [];
   const marketBundles: Partial<Record<Country, ReturnType<typeof toOpt>[]>> = bf
-    ? {}
+    ? Object.fromEntries(countries.filter((c) => bfRows.some((b) => bfMarketPrice(b.key, c))).map((c) => [c, bfBundlesForMarket(bfRows, c).map(toOpt)] as const))
     : Object.fromEntries(await Promise.all(countries.filter((c) => MARKET_BUNDLE_PRICES[c]).map(async (c) => [c, ((await getCatalog(undefined, c))?.bundles ?? []).map(toOpt)] as const)));
   const cutoffIso = bf ? settings.black_friday.cutoff_at : (settings.markets?.[wanted]?.cutoff_at ?? settings.cutoff_at);
   const cutoffLabel = dateFor(locale, cutoffIso).slice(0, 5);

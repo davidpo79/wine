@@ -65,8 +65,8 @@ export type BfCopy = {
 export const BF_COPY: Record<"de" | "es" | "ru", BfCopy> = {
   es: {
     images: { hero: "/lp/bf/bottles.webp", heroW: 1200, heroH: 712, cut: "/lp/bf/bottles-cut.webp" },
-    metaTitle: "Black Friday · 6 vinos del Douro por 68,50 € con envío gratis",
-    metaDescription: "3 tintos, 2 blancos y 1 rosado del Douro DOC, directos del productor. 68,50 € la caja de 6, impuestos incluidos y envío gratis. Solo hasta el {date}.",
+    metaTitle: "Black Friday · 6 vinos del Douro por 45 € con envío gratis",
+    metaDescription: "3 tintos, 2 blancos y 1 rosado del Douro DOC, directos del productor. 45 € la caja de 6, 75 € las 2, 99 € las 3, impuestos incluidos y envío gratis. Solo hasta el {date}.",
     topBar: "🔥 BLACK FRIDAY · ENVÍO GRATIS · IMPUESTOS INCLUIDOS · HASTA EL {date} 🔥",
     kicker: "Wine-Portugal.com",
     h1a: "BLACK",
@@ -562,8 +562,8 @@ export const BF_OFFER_COPY: Record<Exclude<BfOfferId, "douro6">, Partial<Record<
       ...DE,
       images: { hero: "/lp/bf/poco-row.webp", heroW: 1100, heroH: 766, cut: "/lp/bf/poco-cut.webp", cutIsBox: true, who: "/lp/bf/story-douro.webp" },
       who: { ...DE.who, alt: "Das Douro-Tal" },
-      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 für 60 € mit Gratisversand",
-      metaDescription: "Box mit 6 Flaschen Poço do Canto Palhete 2019, Rotwein aus dem Douro. 60 € pro Box, inkl. MwSt. und Versand. Nur 360 Boxen, bis {date}.",
+      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 für 55 € mit Gratisversand",
+      metaDescription: "Box mit 6 Flaschen Poço do Canto Palhete 2019, Rotwein aus dem Douro. 55 € pro Box, inkl. MwSt. und Versand. Nur 360 Boxen, bis {date}.",
       headline: "6 Flaschen Rotwein aus dem Douro, Portugal – {price}",
       headlineNote: "Inkl. MwSt. und Gratisversand",
       sub: "Poço do Canto Palhete 2019 · Rotwein aus dem Douro",
@@ -608,8 +608,8 @@ export const BF_OFFER_COPY: Record<Exclude<BfOfferId, "douro6">, Partial<Record<
     },
     nl: {
       images: { hero: "/lp/bf/poco-row.webp", heroW: 1100, heroH: 766, cut: "/lp/bf/poco-cut.webp", cutIsBox: true, who: "/lp/bf/story-douro.webp" },
-      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 voor € 60 met gratis verzending",
-      metaDescription: "Doos met 6 flessen Poço do Canto Palhete 2019, rode wijn uit de Douro. € 60 per doos, inclusief btw en verzending. Slechts 360 dozen, geldig t/m {date}.",
+      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 voor € 55 met gratis verzending",
+      metaDescription: "Doos met 6 flessen Poço do Canto Palhete 2019, rode wijn uit de Douro. € 55 per doos, inclusief btw en verzending. Slechts 360 dozen, geldig t/m {date}.",
       topBar: "🔥 BLACK FRIDAY · GRATIS VERZENDING · INCL. BTW · T/M {date} 🔥",
       kicker: "Wine-Portugal.com",
       h1a: "BLACK",
@@ -706,8 +706,8 @@ export const BF_OFFER_COPY: Record<Exclude<BfOfferId, "douro6">, Partial<Record<
     },
     fr: {
       images: { hero: "/lp/bf/poco-row.webp", heroW: 1100, heroH: 766, cut: "/lp/bf/poco-cut.webp", cutIsBox: true, who: "/lp/bf/story-douro.webp" },
-      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 pour 60 € livraison offerte",
-      metaDescription: "Caisse de 6 bouteilles de Poço do Canto Palhete 2019, vin rouge du Douro. 60 € la caisse, TVA et livraison comprises. Seulement 360 caisses, jusqu'au {date}.",
+      metaTitle: "Black Friday · 6 Poço do Canto Palhete 2019 pour 55 € livraison offerte",
+      metaDescription: "Caisse de 6 bouteilles de Poço do Canto Palhete 2019, vin rouge du Douro. 55 € la caisse, TVA et livraison comprises. Seulement 360 caisses, jusqu'au {date}.",
       topBar: "🔥 BLACK FRIDAY · LIVRAISON OFFERTE · TVA COMPRISE · JUSQU'AU {date} 🔥",
       kicker: "Wine-Portugal.com",
       h1a: "BLACK",
@@ -1401,7 +1401,7 @@ BF_OFFER_COPY.poco.es = {
 };
 
 /** Poço do Canto for Germany, the Netherlands and Belgium (David and Amir, 09/12/2026): the Belgian warehouse stock,
- *  same prices (60 / 99 / 135 €), no longer a Black Friday page: no countdown, no deadline, no reference price (see the
+ *  same prices (55 / 95 / 125 € since 10/12/2026, were 60 / 99 / 135 €), no longer a Black Friday page: no countdown, no deadline, no reference price (see the
  *  offer page), the product and price as the headline, as the Belgian Cheda and Spanish Poço do Canto pages. */
 const POCO_DE = BF_OFFER_COPY.pocoeu.de!;
 const POCO_NL = BF_OFFER_COPY.pocoeu.nl!;
@@ -1410,8 +1410,8 @@ BF_OFFER_COPY.pocoeu = {
   de: {
     ...POCO_DE,
     noCountdown: true,
-    metaTitle: "Poço do Canto Palhete 2019 · 6 Flaschen für 60 € mit Gratisversand",
-    metaDescription: "Box mit 6 Flaschen Poço do Canto Palhete 2019, Rotwein aus dem Douro, direkt vom Erzeuger. 60 € pro Box, 99 € für 2, 135 € für 3. Inkl. MwSt. und Versand.",
+    metaTitle: "Poço do Canto Palhete 2019 · 6 Flaschen für 55 € mit Gratisversand",
+    metaDescription: "Box mit 6 Flaschen Poço do Canto Palhete 2019, Rotwein aus dem Douro, direkt vom Erzeuger. 55 € pro Box, 95 € für 2, 125 € für 3. Inkl. MwSt. und Versand.",
     topBar: "🍷 POÇO DO CANTO · ROTWEIN AUS DEM DOURO · GRATISVERSAND · INKL. MWST. 🍷",
     h1a: "POÇO DO CANTO",
     h1b: "· ROTWEIN AUS DEM DOURO",
@@ -1447,8 +1447,8 @@ BF_OFFER_COPY.pocoeu = {
   nl: {
     ...POCO_NL,
     noCountdown: true,
-    metaTitle: "Poço do Canto Palhete 2019 · 6 flessen voor € 60 met gratis verzending",
-    metaDescription: "Doos met 6 flessen Poço do Canto Palhete 2019, rode wijn uit de Douro, rechtstreeks van de producent. € 60 per doos, € 99 voor 2, € 135 voor 3. Inclusief btw en verzending.",
+    metaTitle: "Poço do Canto Palhete 2019 · 6 flessen voor € 55 met gratis verzending",
+    metaDescription: "Doos met 6 flessen Poço do Canto Palhete 2019, rode wijn uit de Douro, rechtstreeks van de producent. € 55 per doos, € 95 voor 2, € 125 voor 3. Inclusief btw en verzending.",
     topBar: "🍷 POÇO DO CANTO · RODE WIJN UIT DE DOURO · GRATIS VERZENDING · INCLUSIEF BTW 🍷",
     h1a: "POÇO DO CANTO",
     h1b: "· RODE WIJN UIT DE DOURO",
@@ -1486,8 +1486,8 @@ BF_OFFER_COPY.pocoeu = {
   fr: {
     ...POCO_FR,
     noCountdown: true,
-    metaTitle: "Poço do Canto Palhete 2019 · 6 bouteilles pour 60 € livraison offerte",
-    metaDescription: "Caisse de 6 bouteilles de Poço do Canto Palhete 2019, vin rouge du Douro, directement du producteur. 60 € la caisse, 99 € les 2, 135 € les 3. TVA et livraison comprises.",
+    metaTitle: "Poço do Canto Palhete 2019 · 6 bouteilles pour 55 € livraison offerte",
+    metaDescription: "Caisse de 6 bouteilles de Poço do Canto Palhete 2019, vin rouge du Douro, directement du producteur. 55 € la caisse, 95 € les 2, 125 € les 3. TVA et livraison comprises.",
     topBar: "🍷 POÇO DO CANTO · VIN ROUGE DU DOURO · LIVRAISON OFFERTE · TVA COMPRISE 🍷",
     h1a: "POÇO DO CANTO",
     h1b: "· VIN ROUGE DU DOURO",

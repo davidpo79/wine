@@ -13,7 +13,7 @@ import { unsubscribeUrl } from "../leads";
 import { zonedDate, zonedToUtc } from "../time";
 import { dayMonthFor, moneyFor, moneyShortFor } from "../i18n";
 import { fmt } from "../i18n/rich";
-import { BF_OFFERS, bfHref, isBfLocale, type BfOffer } from "../black-friday";
+import { BF_OFFERS, bfHref, bfShowsReference, isBfLocale, type BfOffer } from "../black-friday";
 import { sendMarketingEmail } from "../email";
 import { KINDS, MIDDLE, WELCOME_COPY, WELCOME_LOCALES, type Kind, type WelcomeLocale } from "./copy";
 
@@ -264,7 +264,9 @@ export async function varsFor(locale: WelcomeLocale, email: string, name: string
     name,
     product: productNameOf(offer, locale),
     price: short(b1.priceCents),
-    regular: b1.compareAtCents && b1.compareAtCents > b1.priceCents ? short(b1.compareAtCents) : null,
+    // No reference price where the offer page shows none (Dutch pages; the Poço do Canto page for DE/NL/BE since
+    // 09/12/2026: its 120 € reference was the Black Friday comparison, not a price of the last 30 days).
+    regular: bfShowsReference(offer, locale) && b1.compareAtCents && b1.compareAtCents > b1.priceCents ? short(b1.compareAtCents) : null,
     perBottle: money(Math.round(b1.priceCents / offer.bottlesPerBox)),
     two: short(b2?.priceCents ?? b1.priceCents * 2),
     date: dayMonthFor(locale, settings.black_friday.cutoff_at).replace(/\.$/, ""),

@@ -2,6 +2,7 @@
 // box, 3% payment fee, 20% marketing, VAT of the delivery country), per country, and if every box sells.
 import { BF_DOURO_ALIASES, BF_OFFERS, bfBoxCost, bfCostsFor, bfHref, type BfOfferId } from "./black-friday";
 import type { Country } from "./markets";
+import { bfMarketPrice } from "./market-pricing";
 import type { Settings } from "./settings-defaults";
 
 export type CountryEconomics = { country: Country; vatPercent: number; vat: number; fee: number; marketing: number; costs: number; profit: number; margin: number };
@@ -126,7 +127,8 @@ export function bfPanel(id: BfOfferId, s: Pick<Settings, "black_friday" | "cost_
   const fee = bf.fee_percent ?? 3;
   const mkt = bf.marketing_percent ?? 20;
   const boxCost = bfBoxCost(bf, id);
-  const countries = price == null ? [] : o.countries.filter((c) => c !== "PT").map((c) => boxEconomics(price, boxCost, bf.vat_percent[c] ?? 21, fee, mkt, c));
+  // A country with its own 1-box price (the Galhofa box in Spain, 45 €: market-pricing.ts) is counted at that price.
+  const countries = price == null ? [] : o.countries.filter((c) => c !== "PT").map((c) => boxEconomics(bfMarketPrice(`${o.prefix}1`, c)?.priceCents ?? price, boxCost, bf.vat_percent[c] ?? 21, fee, mkt, c));
   const stock = bf.stock?.[id] ?? null;
   const profits = countries.map((c) => c.profit);
   return {
