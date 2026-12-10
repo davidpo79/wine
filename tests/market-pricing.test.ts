@@ -120,7 +120,7 @@ const DOURO6 = BF_BUNDLES.map(bfRow);
 const POCOEU = BF_OFFER_BUNDLES.pocoeu.map(bfRow);
 
 test("Galhofa box (douro6) delivered to Spain: 45 / 75 / 99 €, delivery included, no reference price", () => {
-  for (const c of ["ES", "PT"]) {
+  for (const c of ["ES"]) {
     const es = bfBundlesForMarket(DOURO6, c);
     assert.deepEqual(es.map((b) => [b.key, b.qty, b.priceCents, b.shippingCents, b.compareAtCents]), [
       ["bf1", 1, 4500, 0, null],
@@ -130,6 +130,10 @@ test("Galhofa box (douro6) delivered to Spain: 45 / 75 / 99 €, delivery includ
     assert.deepEqual(es.map((b) => b.id), DOURO6.map((b) => b.id)); // orders keep pointing at the real rows
     assert.deepEqual(es.map((b) => computeAmounts(b, settings, null).total), [4500, 7500, 9900]);
   }
+});
+
+test("Galhofa box: Spain only; Portugal keeps the table prices", () => {
+  assert.deepEqual(bfBundlesForMarket(DOURO6, "PT"), DOURO6);
 });
 
 test("Galhofa box: Spain only; the German Cheda page (and Russian, Germany) keeps 68,50 / 129 / 185 €", () => {

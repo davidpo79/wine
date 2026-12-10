@@ -64,7 +64,7 @@ const GALHOFA_ES: Record<string, BfMarketPrice> = {
   bf2: { priceCents: 7500, shippingCents: 0 },
   bf3: { priceCents: 9900, shippingCents: 0 },
 };
-export const BF_MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, BfMarketPrice>>> = { ES: GALHOFA_ES, PT: GALHOFA_ES };
+export const BF_MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, BfMarketPrice>>> = { ES: GALHOFA_ES };
 
 /** The market price of a Black Friday bundle key in a delivery country, or null (the bundles table's price applies). */
 export const bfMarketPrice = (key: string | null | undefined, country?: string | null): BfMarketPrice | null =>
