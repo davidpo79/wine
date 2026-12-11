@@ -1,4 +1,5 @@
 import type { Utm } from "@/db/schema";
+import { isLocale } from "./markets";
 
 export const UTM_COOKIE = "wp_utm";
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
@@ -32,4 +33,11 @@ export function sourceFromUtm(utm: Utm | null | undefined, fbc?: string | null) 
   if (src === "google") return "Google ads";
   if (src === "tiktok") return "TikTok ads";
   return src ? src.slice(0, 40) : "Direct";
+}
+
+/** Pages that ads link to: the home, a language home (/es, /nl, /fr: the Christmas Trilogia ads) and the Black Friday pages. */
+export function landsWithUtm(path: string) {
+  if (path === "/" || /\/black-friday(\/[^/]+)?$/.test(path)) return true;
+  const m = /^\/([a-z]{2})\/?$/.exec(path);
+  return !!m && isLocale(m[1]);
 }
