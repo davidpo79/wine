@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { eq } from "drizzle-orm";
-import { UTM_COOKIE, utmFromSearch } from "@/lib/utm";
+import { UTM_COOKIE, landsWithUtm, utmFromSearch } from "@/lib/utm";
 import { COOKIE, readSession } from "@/lib/session-token";
 import { gated, ptCallerAllowed } from "@/lib/pt-callers/access";
 import { db, schema } from "@/db";
@@ -39,7 +39,7 @@ export async function middleware(req: NextRequest) {
 
   // First-touch UTM attribution: stored for 30 days, never overwritten by later visits.
   const res = NextResponse.next();
-  if ((path === "/" || /\/black-friday(\/[^/]+)?$/.test(path)) && !req.cookies.get(UTM_COOKIE)) {
+  if (landsWithUtm(path) && !req.cookies.get(UTM_COOKIE)) {
     const utm = utmFromSearch(req.nextUrl.searchParams);
     if (utm) {
       res.cookies.set(UTM_COOKIE, encodeURIComponent(JSON.stringify(utm)), {
@@ -53,5 +53,5 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-// Node runtime: the role is read from the database. Only the home and Black Friday pages (UTM) and admin / API paths run it.
-export const config = { matcher: ["/", "/black-friday", "/:locale/black-friday", "/:locale/black-friday/:offer", "/rus", "/admin/:path*", "/api/:path*"], runtime: "nodejs" };
+// Node runtime: the role is read from the database. Only the home, language home and Black Friday pages (UTM) and admin / API paths run it.
+export const config = { matcher: ["/", "/:locale(pt|de|nl|fr|ru|en|es)", "/black-friday", "/:locale/black-friday", "/:locale/black-friday/:offer", "/rus", "/admin/:path*", "/api/:path*"], runtime: "nodejs" };
