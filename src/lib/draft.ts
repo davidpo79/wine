@@ -2,6 +2,7 @@
 // paid through ifthenpay (MB WAY, card, Apple/Google Pay, Multibanco). The order row is the single source of truth.
 import { and, eq } from "drizzle-orm";
 import { phoneDigits } from "./phone-digits";
+import { normalizeEmail } from "./email-normalize";
 import { db, schema } from "@/db";
 import type { Bundle, Order, OrderAddon, Utm } from "@/db/schema";
 import { catalogForBundle, paidBoxes, salesState, canBuy } from "./catalog";
@@ -143,7 +144,7 @@ export async function updateDraft(order: Order, patch: DraftPatch) {
   const set: Partial<typeof schema.orders.$inferInsert> = { lastSavedAt: new Date() };
   if (patch.country !== undefined && isCountry(patch.country)) set.country = patch.country;
   const country = (set.country as Country | undefined) ?? orderCountry(order);
-  if (patch.email !== undefined) set.email = clip(patch.email, 160)?.trim().toLowerCase() || null;
+  if (patch.email !== undefined) set.email = normalizeEmail(clip(patch.email, 160) ?? "").slice(0, 160) || null;
   if (patch.phone !== undefined) set.phone = (country === "PT" ? (normalizePhone(patch.phone) ?? ptLandline(patch.phone)) : normalizePhoneFor(patch.phone, country)) ?? (clip(patch.phone, 30)?.trim() || null);
   if (patch.firstName !== undefined || patch.lastName !== undefined) {
     const [f0, ...l0] = (order.customerName ?? "").split(" ");

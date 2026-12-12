@@ -137,7 +137,9 @@ export async function startPayment(order: Order, method: ifp.PayMethod, opts: { 
           ...(Object.keys(pmo).length ? { payment_method_options: pmo } : {}),
           receipt_email: order.email ?? undefined,
           description,
-          shipping: order.customerName && a.line1 ? { name: order.customerName, phone: order.phone ?? undefined, address: { line1: a.line1, line2: a.line2 ?? undefined, postal_code: a.postal_code ?? undefined, city: a.city ?? undefined, country } } : undefined,
+          // Express wallets (Apple Pay / Google Pay) send their own delivery address when they confirm; Stripe refuses that if the
+          // address was already set here with our restricted key, so the wallet's address is the one on the PaymentIntent.
+          shipping: opts.pmType !== "express_wallet" && order.customerName && a.line1 ? { name: order.customerName, phone: order.phone ?? undefined, address: { line1: a.line1, line2: a.line2 ?? undefined, postal_code: a.postal_code ?? undefined, city: a.city ?? undefined, country } } : undefined,
           metadata: { kind: "order", order_id: order.id, ref },
         };
       };
