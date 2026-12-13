@@ -1103,7 +1103,8 @@ export function CheckoutPage({
             {b.qty > 1 && (singleCents || bundles.every((x) => x.qty > 1)) ? (
               <span className="block font-semibold text-xmas">
                 {(() => {
-                  const deal = dealOf(b, singleCents);
+                  // Dutch pages: price per box, never a discount (Dutch Alcohol Act).
+                  const deal = dealOf(b, locale === "nl" ? 0 : singleCents);
                   // Black Friday: the saving in euros, the same words as the offer page (not "−12 %").
                   return product?.vsOne && deal.saving > 0 ? fmt(product.vsOne, { save: moneyShort(deal.saving) }) : dealText(deal, d.deal, moneyShort).short;
                 })()}

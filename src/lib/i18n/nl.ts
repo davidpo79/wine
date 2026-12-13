@@ -51,7 +51,7 @@ export const nl: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Het kerstcadeau dat altijd goed valt",
-    metaDescription: "Drie wijnen uit de Douro, een kerstdoos en een gratis digitale gids. 2 dozen voor € 79, 4 voor € 139 of 6 voor € 189, levering inbegrepen.",
+    metaDescription: "Drie wijnen uit de Douro, een kerstdoos en een gratis digitale gids. 1 doos voor € 25, 2 voor € 40 of 4 voor € 75, levering inbegrepen.",
     topBar: "✦ KERSTAANBIEDING · {deal}{delivery} + GRATIS RECEPTENGIDS ✦",
     topBarNoGuide: "✦ KERSTAANBIEDING · {deal}{delivery} ✦",
     topBarDelivery: " · LEVERING INBEGREPEN",
