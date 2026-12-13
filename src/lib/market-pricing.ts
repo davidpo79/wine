@@ -14,16 +14,29 @@ import { isCountry, type Country } from "./markets";
 export type MarketBundlePrice = { priceCents: number; shippingCents: number; label: string; badge: string | null };
 
 /** Keys not listed for a market are not sold there; listed keys are sold even if switched off globally (x1). */
+// 13/12/2026 (David): the ad markets (Spain, the Netherlands, Belgium) sell the gift box at 1 box 25 €, 2 boxes 40 €,
+// 4 boxes 75 €, VAT and delivery included. No reference price in these markets; Dutch pages read each pack by its price
+// per box, never as a discount (Dutch Alcohol Act).
 export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, MarketBundlePrice>>> = {
   ES: {
-    x1: { priceCents: 4990, shippingCents: 0, label: "1 caja · 3 botellas", badge: null },
-    x2: { priceCents: 8990, shippingCents: 0, label: "2 cajas · 6 botellas", badge: "Más elegido" },
-    x4: { priceCents: 14970, shippingCents: 0, label: "4 cajas · 12 botellas", badge: "Paga 3, llévate 4" },
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 caja · 3 botellas", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 cajas · 6 botellas", badge: "Más elegido" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 cajas · 12 botellas", badge: "Paga 3, llévate 4" },
+  },
+  NL: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 doos · 3 flessen", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen · 6 flessen", badge: "Meest gekozen" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen · 12 flessen", badge: null },
+  },
+  BE: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 doos / boîte · 3 flessen / bouteilles", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen / boîtes · 6 flessen / bouteilles", badge: null },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen / boîtes · 12 flessen / bouteilles", badge: null },
   },
 };
 
 /** Markets that never show a reference (struck-through) price, not even in the one-time offer. */
-export const NO_REFERENCE_PRICE: readonly Country[] = ["ES"];
+export const NO_REFERENCE_PRICE: readonly Country[] = ["ES", "NL", "BE"];
 export const noReferencePrice = (country: unknown) => isCountry(country) && NO_REFERENCE_PRICE.includes(country);
 
 type PricedBundle = Pick<Bundle, "key" | "label" | "priceCents" | "compareAtCents" | "shippingCents" | "badge" | "active" | "sort">;

@@ -19,8 +19,8 @@ export default async function Products() {
     <div className="space-y-6">
       <h1 className="font-serif text-3xl font-semibold">Product & pricing</h1>
       <p className="text-sm text-muted">
-        The Trilogia prices below apply to every market except Spain, which has its own fixed list (no reference price):{" "}
-        {Object.entries(MARKET_BUNDLE_PRICES.ES ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}. Other packs are not sold in Spain.
+        The Trilogia prices below apply to every market except those with their own fixed list (no reference price):{" "}
+        {Object.entries(MARKET_BUNDLE_PRICES).map(([c, list]) => `${c}: ${Object.entries(list ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}`).join("; ")}. Other packs are not sold there.
         {" "}The Galhofa 6-wine box (bf1–bf3) delivered to Spain or Portugal also has a fixed list (no reference price):{" "}
         {Object.entries(BF_MARKET_BUNDLE_PRICES.ES ?? {}).map(([k, p]) => `${k} ${eur(p.priceCents)}`).join(" · ")}; the prices below apply to Germany (Cheda page).
       </p>

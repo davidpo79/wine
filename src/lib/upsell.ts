@@ -50,8 +50,11 @@ export function boxesOffer(order: Order, bundles: Bundle[]): Offer | null {
   // Nor in Spain (the Trilogia's Spanish prices, 10/12/2026: no reference price at all, EU Omnibus).
   const compare = (single || locale !== "nl") && !bf?.noPromo && !(noReferencePrice(order.country) && !bf) ? Math.max(price, unitCents * boxes) : price;
   if (price <= 0) return null;
+  // Dutch pages: no "2nd box for 15 €" after a single box (reads as a discount on the unit price, Dutch Alcohol Act).
+  if (locale === "nl" && single && current.qty === 1 && !bf) return null;
   const pct = Math.round(((compare - price) / compare) * 100);
-  const deal = next && single ? dealOf(next, single.priceCents) : null;
+  // Dutch pages: never "pay 3, get 4" (no discount wording, Dutch Alcohol Act).
+  const deal = next && single && locale !== "nl" ? dealOf(next, single.priceCents) : null;
   const t = getDict(locale).upsell;
   const p = moneyShortFor(locale)(price);
   const what = boxes === 1 ? t.whatOne : fmt(t.whatMany, { n: boxes });

@@ -79,7 +79,8 @@ export function LandingPage({
 
   // Without a 1-box bundle (gift boxes sold in pairs since 08/12/2026) each pack reads by its price per box.
   const singleCents = buy.bundles.find((b) => b.qty === 1)?.priceCents ?? 0;
-  const offers = buy.bundles.map((b) => toOffer(b, singleCents)).sort((a, b) => a.qty - b.qty);
+  // Dutch pages read each pack by its price per box, never as a discount (Dutch Alcohol Act).
+  const offers = buy.bundles.map((b) => toOffer(b, locale === "nl" ? 0 : singleCents)).sort((a, b) => a.qty - b.qty);
   const sel = offers.find((o) => o.b.key === buy.selected.key) ?? offers[0];
   const q = sel.qty;
   const canBuy = buy.mode === "open" || buy.mode === "after_christmas";
