@@ -33,10 +33,10 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE_URL);
 
-// Boxes are sold in pairs since 08/12/2026 (#101): 2 boxes 79 €, 4 boxes 139 €, 6 boxes 189 €; no single box.
+// Portugal since 16/12/2026 (same as every market): 1 box 25 €, 2 boxes 40 €, 4 boxes 75 €, delivery included.
 const BUNDLES = [
-  { qty: 2, key: "x2", total: /79,00\s*€/ },
-  { qty: 4, key: "x4", total: /139,00\s*€/ },
+  { qty: 2, key: "x2", total: /40,00\s*€/ },
+  { qty: 4, key: "x4", total: /75,00\s*€/ },
 ] as const;
 
 // Clearly fake buyer: example.com is a reserved domain and 910 000 000 is not a customer number.

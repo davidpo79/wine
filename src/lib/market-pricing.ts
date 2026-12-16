@@ -17,7 +17,14 @@ export type MarketBundlePrice = { priceCents: number; shippingCents: number; lab
 // 13/12/2026 (David): the ad markets (Spain, the Netherlands, Belgium) sell the gift box at 1 box 25 €, 2 boxes 40 €,
 // 4 boxes 75 €, VAT and delivery included. No reference price in these markets; Dutch pages read each pack by its price
 // per box, never as a discount (Dutch Alcohol Act).
+// 16/12/2026 (David): the same offer in Germany and Luxembourg (the German page sells to both) and in Portugal, so
+// every market is on 25 / 40 / 75 €. The `bundles` table (79 / 139 / 189 €) only prices an order with no country.
 export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, MarketBundlePrice>>> = {
+  PT: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 caixa · 3 garrafas", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 caixas · 6 garrafas", badge: "Mais escolhido" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 caixas · 12 garrafas", badge: "Pague 3, leve 4" },
+  },
   ES: {
     x1: { priceCents: 2500, shippingCents: 0, label: "1 caja · 3 botellas", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 cajas · 6 botellas", badge: "Más elegido" },
@@ -33,10 +40,20 @@ export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, Market
     x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen / boîtes · 6 flessen / bouteilles", badge: null },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen / boîtes · 12 flessen / bouteilles", badge: null },
   },
+  DE: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box · 3 Flaschen", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen · 6 Flaschen", badge: "Am beliebtesten" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen · 12 Flaschen", badge: null },
+  },
+  LU: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box / boîte · 3 Flaschen / bouteilles", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen / boîtes · 6 Flaschen / bouteilles", badge: null },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen / boîtes · 12 Flaschen / bouteilles", badge: null },
+  },
 };
 
 /** Markets that never show a reference (struck-through) price, not even in the one-time offer. */
-export const NO_REFERENCE_PRICE: readonly Country[] = ["ES", "NL", "BE"];
+export const NO_REFERENCE_PRICE: readonly Country[] = ["ES", "NL", "BE", "DE", "LU", "PT"];
 export const noReferencePrice = (country: unknown) => isCountry(country) && NO_REFERENCE_PRICE.includes(country);
 
 type PricedBundle = Pick<Bundle, "key" | "label" | "priceCents" | "compareAtCents" | "shippingCents" | "badge" | "active" | "sort">;
