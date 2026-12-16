@@ -15,6 +15,7 @@ import { getSettings } from "./settings";
 import { dayMonthFor, deliveryDaysFor, getDict } from "./i18n";
 import { fmt } from "./i18n/rich";
 import { COUNTRIES, isCountry, isLocale, MARKETS, type Country, type Locale } from "./markets";
+import { MARKET_BUNDLE_PRICES } from "./market-pricing";
 
 // Abandoned-checkout follow-ups. Every step re-checks the order before acting, so a payment at any
 // moment stops the sequence. Messages need consent_messages, calls need consent_calls.
@@ -337,6 +338,15 @@ const INTL: Record<"de" | "nl" | "fr", { language: string; name: string; greetin
   },
 };
 
+/** The Trilogia prices the call reads for a market: its own list (ES, NL, BE, DE, LU since 16/12/2026), else the pairs. */
+function pricesSentence(country: Country): string {
+  const list = MARKET_BUNDLE_PRICES[country];
+  if (!list) return "The boxes are sold in pairs (two per shipping carton). Prices with shipping included: 2 boxes 79 euros, 4 boxes 139 euros, 6 boxes 189 euros. A single box is not sold.";
+  const euros = (c: number) => (c % 100 ? (c / 100).toFixed(2).replace(".", ",") : String(c / 100));
+  const parts = Object.entries(list).map(([k, p]) => { const n = Number(k.slice(1)); return `${n} ${n === 1 ? "box" : "boxes"} ${euros(p.priceCents + p.shippingCents)} euros`; });
+  return `Prices with shipping included: ${parts.join(", ")}.`;
+}
+
 function callScriptIntl(order: Order, locale: Locale, first: string, total: string, cutoffLabel: string, guide: boolean, linkBy: "sms" | "email", deliveryDays: string) {
   const l = INTL[locale as keyof typeof INTL];
   const market = MARKETS[isCountry(order.country) ? order.country : "DE"];
@@ -346,7 +356,7 @@ function callScriptIntl(order: Order, locale: Locale, first: string, total: stri
     greeting: l.greeting(first),
     instructions: `You are ${l.name}, the virtual assistant of Wine Portugal (a woman). Speak ${l.language}, warmly, in short sentences. You already introduced yourself as a virtual assistant; if asked whether you are a person, say honestly that you are an automated virtual assistant.
 Context: ${order.customerName ?? "The customer"} started an order on the shop's site (in ${LANGUAGE_NAMES[locale]}): Trilogia 2160, ${order.qtyBoxes} ${order.qtyBoxes === 1 ? "box" : "boxes"} (${order.qtyBoxes * 3} bottles), total ${total} euros including VAT. The order was not paid.
-Product: a Christmas gift box with three Douro DOC wines, 2160 Onde Tudo Nasce by Martin Boutique Wines: Branco 2025, Rosé 2024 and Tinto 2023${guide ? ", plus the free digital recipe guide Sabores de Portugal" : ""}. The boxes are sold in pairs (two per shipping carton). Prices with shipping included: 2 boxes 79 euros, 4 boxes 139 euros, 6 boxes 189 euros. A single box is not sold. Shipped from our warehouse in Belgium${deliveryDays ? `, delivery in ${deliveryDays} working days` : ""}; orders paid by ${cutoffLabel} arrive before Christmas. Payment on the site: ${payment}.
+Product: a Christmas gift box with three Douro DOC wines, 2160 Onde Tudo Nasce by Martin Boutique Wines: Branco 2025, Rosé 2024 and Tinto 2023${guide ? ", plus the free digital recipe guide Sabores de Portugal" : ""}. ${pricesSentence(market.country)} Shipped from our warehouse in Belgium${deliveryDays ? `, delivery in ${deliveryDays} working days` : ""}; orders paid by ${cutoffLabel} arrive before Christmas. Payment on the site: ${payment}.
 Goal: find out whether there was a question or a problem, and help them finish. If they want to finish, ${linkBy === "email" ? "say we will email them the payment link right after the call, to the address they left on the site" : "say we will text them the link now and it takes a minute"}.
 Rules: never ask for card details or take a payment by phone. Never invent information that is not here; if you do not know, say the team answers on WhatsApp at +351 910 348 577. If they are not interested or ask not to be called, apologise, confirm we will not call again and say goodbye. Never pressure. At most 3 minutes. Sales only to adults over 18.`,
   };

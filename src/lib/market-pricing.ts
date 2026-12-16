@@ -17,6 +17,8 @@ export type MarketBundlePrice = { priceCents: number; shippingCents: number; lab
 // 13/12/2026 (David): the ad markets (Spain, the Netherlands, Belgium) sell the gift box at 1 box 25 €, 2 boxes 40 €,
 // 4 boxes 75 €, VAT and delivery included. No reference price in these markets; Dutch pages read each pack by its price
 // per box, never as a discount (Dutch Alcohol Act).
+// 16/12/2026 (David): the same offer in Germany and Luxembourg (the German page sells to both), so every market but
+// Portugal is on 25 / 40 / 75 €.
 export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, MarketBundlePrice>>> = {
   ES: {
     x1: { priceCents: 2500, shippingCents: 0, label: "1 caja · 3 botellas", badge: null },
@@ -33,10 +35,20 @@ export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, Market
     x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen / boîtes · 6 flessen / bouteilles", badge: null },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen / boîtes · 12 flessen / bouteilles", badge: null },
   },
+  DE: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box · 3 Flaschen", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen · 6 Flaschen", badge: "Am beliebtesten" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen · 12 Flaschen", badge: null },
+  },
+  LU: {
+    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box / boîte · 3 Flaschen / bouteilles", badge: null },
+    x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen / boîtes · 6 Flaschen / bouteilles", badge: null },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen / boîtes · 12 Flaschen / bouteilles", badge: null },
+  },
 };
 
 /** Markets that never show a reference (struck-through) price, not even in the one-time offer. */
-export const NO_REFERENCE_PRICE: readonly Country[] = ["ES", "NL", "BE"];
+export const NO_REFERENCE_PRICE: readonly Country[] = ["ES", "NL", "BE", "DE", "LU"];
 export const noReferencePrice = (country: unknown) => isCountry(country) && NO_REFERENCE_PRICE.includes(country);
 
 type PricedBundle = Pick<Bundle, "key" | "label" | "priceCents" | "compareAtCents" | "shippingCents" | "badge" | "active" | "sort">;
