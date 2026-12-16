@@ -51,7 +51,7 @@ export const pt = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Acerte na prenda de Natal",
-    metaDescription: "Três vinhos do Douro, caixa de Natal e guia digital de oferta. 2 caixas por 79 €, 4 por 139 € ou 6 por 189 €, com envio incluído.",
+    metaDescription: "Três vinhos do Douro, caixa de Natal e guia digital de oferta. 1 caixa por 25 €, 2 por 40 € ou 4 por 75 €, com envio incluído.",
     topBar: "✦ OFERTA DE NATAL · {deal}{delivery} + GUIA DE RECEITAS GRÁTIS ✦",
     topBarNoGuide: "✦ OFERTA DE NATAL · {deal}{delivery} ✦",
     topBarDelivery: " · ENVIO INCLUÍDO",
