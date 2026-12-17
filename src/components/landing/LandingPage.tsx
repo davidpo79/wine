@@ -204,7 +204,7 @@ export function LandingPage({
               <span className="bundlename">{boxes(o.qty)}</span>
               <span className="bundlecaption">{o.qty === 1 ? t.captionOne : o.qty === 2 ? t.captionTwo : o.deal.paid ? fmt(t.captionPayGet, { qty: o.qty, paid: o.deal.paid }) : o.deal.perBoxCents == null ? t.captionBest : o === best ? t.captionLowest : fmt(t.captionMany, { qty: o.qty })}</span>
               <span className="price">{money(o.price)}</span>
-              <span className={o.compare ? "was" : "was plain"}>{o.compare ? money(o.compare) : t.pricePerBox}</span>
+              <span className={o.compare ? "was" : "was plain"}>{o.compare ? money(o.compare) : o.qty === 1 ? t.pricePerBox : t.priceTotal}</span>
               <span className="saving">{o.saving ? fmt(t.save, { amount: money(o.saving) }) : d.common.vatIncluded}</span>
               <span className="perbox">
                 {o.qty === 1
