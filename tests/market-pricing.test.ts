@@ -27,18 +27,18 @@ const settings = { ...DEFAULT_SETTINGS };
 const AD_MARKETS = ["ES", "NL", "BE", "DE", "LU", "PT"] as const;
 const OTHERS = COUNTRIES.filter((c) => !(AD_MARKETS as readonly string[]).includes(c));
 
-test("Every market (ES, NL, BE 13/12/2026; DE, LU, PT 16/12/2026): 1 box 25 €, 2 boxes 40 €, 4 boxes 75 €, delivery included, no reference price", () => {
+test("Every market (17/12/2026): 2 boxes 40 €, 4 boxes 75 €, no single box, delivery included, no reference price", () => {
   for (const c of AD_MARKETS) {
     const m = bundlesForMarket(ROWS, c);
     assert.deepEqual(m.map((b) => [b.key, b.qty, b.priceCents, b.shippingCents, b.compareAtCents, b.active]), [
-      ["x1", 1, 2500, 0, null, true],
       ["x2", 2, 4000, 0, null, true],
       ["x4", 4, 7500, 0, null, true],
     ], c);
-    assert.ok(!m.some((b) => b.key === "x6"), `no 6 boxes in ${c}`);
-    assert.deepEqual(m.map((b) => b.id), [1, 2, 3]); // orders keep pointing at the real rows
+    assert.ok(!m.some((b) => b.key === "x6" || b.key === "x1"), `no 1 or 6 boxes in ${c}`);
+    assert.deepEqual(m.map((b) => b.id), [2, 3]); // orders keep pointing at the real rows
     assert.ok(noReferencePrice(c), c);
-    assert.deepEqual(m.map((b) => computeAmounts(b, settings, null).total), [2500, 4000, 7500], c);
+    assert.deepEqual(m.map((b) => computeAmounts(b, settings, null).total), [4000, 7500], c);
+    assert.ok(m.every((b) => b.badge !== "Paga 3, llévate 4" && b.badge !== "Pague 3, leve 4"), `no "pay 3, get 4" without a single box in ${c}`);
   }
   const es = bundlesForMarket(ROWS, "ES");
   assert.ok(es.every((b) => /caja/.test(b.label)), "Spanish labels");
@@ -46,11 +46,11 @@ test("Every market (ES, NL, BE 13/12/2026; DE, LU, PT 16/12/2026): 1 box 25 €,
   assert.ok(bundlesForMarket(ROWS, "DE").every((b) => /Box/.test(b.label)), "German labels");
   assert.deepEqual(OTHERS, [], "no market keeps the global prices");
   assert.ok(bundlesForMarket(ROWS, "PT").every((b) => /caixa/.test(b.label)), "Portuguese labels");
-  // Spain: 4 boxes read as "pay 3, get 4"; 2 boxes as "2nd box for 15 €".
-  assert.equal(dealOf(es[2], es[0].priceCents).paid, 3);
-  assert.equal(dealOf(es[1], es[0].priceCents).nextBoxCents, 1500);
+  // No single box to compare with: each pack reads by its price per box, never "pay 3, get 4" or "2nd box for 15 €".
+  const single = es.find((b) => b.qty === 1)?.priceCents ?? 0;
+  assert.deepEqual(es.map((b) => [dealOf(b, single).paid, dealOf(b, single).nextBoxCents, dealOf(b, single).perBoxCents]), [[null, null, 2000], [null, null, 1875]]);
   // Dutch pages read each pack by its price per box (no single-box comparison): never a discount.
-  const nl = dealOf(bundlesForMarket(ROWS, "NL")[2], 0);
+  const nl = dealOf(bundlesForMarket(ROWS, "NL")[1], 0);
   assert.deepEqual([nl.saving, nl.percent, nl.paid, nl.perBoxCents], [0, 0, null, 1875]);
 });
 
@@ -64,8 +64,8 @@ test("An order with no market keeps the bundles table's prices exactly", () => {
   assert.deepEqual(Object.keys(MARKET_BUNDLE_PRICES).sort(), [...COUNTRIES].sort());
 });
 
-test("The 1-box pack is sold in every market", () => {
-  for (const c of COUNTRIES) assert.equal(bundlesForMarket(ROWS, c).some((b) => b.key === "x1"), (AD_MARKETS as readonly string[]).includes(c), c);
+test("The 1-box pack is sold in no market (17/12/2026: two boxes per carton)", () => {
+  for (const c of COUNTRIES) assert.equal(bundlesForMarket(ROWS, c).some((b) => b.key === "x1"), false, c);
 });
 
 test("Server price of a new order follows its delivery country", () => {
@@ -73,7 +73,7 @@ test("Server price of a new order follows its delivery country", () => {
     const b = pickBundle(bundlesForMarket(ROWS, country), key)!;
     return { key: b.key, total: computeAmounts(b, settings, null).total };
   };
-  assert.deepEqual(price("ES", "x1"), { key: "x1", total: 2500 });
+  assert.deepEqual(price("ES", "x1"), { key: "x2", total: 4000 }); // an old 1-box ad link: 2 boxes
   assert.deepEqual(price("NL", "x2"), { key: "x2", total: 4000 });
   assert.deepEqual(price("BE", "x4"), { key: "x4", total: 7500 });
   assert.deepEqual(price("ES", "x6"), { key: "x2", total: 4000 }); // not sold there: 2 boxes
@@ -83,8 +83,8 @@ test("Server price of a new order follows its delivery country", () => {
   assert.deepEqual(price("DE", "x6"), { key: "x2", total: 4000 }); // Germany since 16/12/2026: no 6 boxes
   assert.deepEqual(price("DE", "x2"), { key: "x2", total: 4000 });
   assert.deepEqual(price("LU", "x4"), { key: "x4", total: 7500 });
-  assert.deepEqual(price("PT", "x1"), { key: "x1", total: 2500 });
-  assert.deepEqual(price("DE", "x1"), { key: "x1", total: 2500 });
+  assert.deepEqual(price("PT", "x1"), { key: "x2", total: 4000 });
+  assert.deepEqual(price("DE", "x1"), { key: "x2", total: 4000 });
 });
 
 test("Before payment: an order cannot keep another market's price", () => {
@@ -103,9 +103,10 @@ test("Before payment: an order cannot keep another market's price", () => {
   assert.deepEqual(fix("DE", order("x2", 7900)), { key: "x2", total: 4000 }); // a German cart started at 79 €
   assert.deepEqual(fix("DE", order("x6", 18900)), { key: "x2", total: 4000 });
   // Already right: left alone.
-  assert.equal(fix("ES", order("x1", 2500)), null);
+  // An unpaid 1-box cart: moved to 2 boxes before payment.
+  assert.deepEqual(fix("ES", order("x1", 2500)), { key: "x2", total: 4000 });
   assert.equal(fix("NL", order("x4", 7500)), null);
-  assert.equal(fix("PT", order("x1", 2500)), null);
+  assert.equal(fix("PT", order("x2", 4000)), null);
   assert.equal(fix("DE", order("x2", 4000)), null);
   // An order with no market at an older global price is left as it was before.
   assert.equal(fix("XX", order("x2", 8490)), null);
@@ -125,10 +126,8 @@ test("One-time box offer: no reference price in any market; Dutch pages no 'pay 
     assert.equal(x.compareCents, x.priceCents);
     assert.equal(x.percentOff, 0);
   }
-  // Dutch pages: no "2nd box for 15 €" after one box, and no "pay 3, get 4" wording on the next step.
-  assert.equal(boxesOffer(o("NL", "x1", 1, "nl"), bundlesForMarket(ROWS, "NL")), null);
-  assert.equal(boxesOffer(o("BE", "x1", 1, "nl"), bundlesForMarket(ROWS, "BE")), null);
-  assert.ok(boxesOffer(o("BE", "x1", 1, "fr"), bundlesForMarket(ROWS, "BE")));
+  // No single box (17/12/2026): never a "2nd box for 15 €" offer; Dutch pages no "pay 3, get 4" wording on the next step.
+  for (const [c, l] of [["NL", "nl"], ["BE", "nl"], ["BE", "fr"], ["ES", "es"]] as const) assert.equal(boxesOffer(o(c, "x1", 1, l), bundlesForMarket(ROWS, c)), null, `${c} ${l}`);
   const nl = boxesOffer(o("NL", "x2", 2, "nl"), bundlesForMarket(ROWS, "NL"))!;
   assert.doesNotMatch(`${nl.title} ${nl.description}`, /betalen|korting|%/i);
 });

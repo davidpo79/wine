@@ -13,40 +13,36 @@ import { isCountry, type Country } from "./markets";
 
 export type MarketBundlePrice = { priceCents: number; shippingCents: number; label: string; badge: string | null };
 
-/** Keys not listed for a market are not sold there; listed keys are sold even if switched off globally (x1). */
+/** Keys not listed for a market are not sold there; listed keys are sold even if switched off globally. */
 // 13/12/2026 (David): the ad markets (Spain, the Netherlands, Belgium) sell the gift box at 1 box 25 €, 2 boxes 40 €,
 // 4 boxes 75 €, VAT and delivery included. No reference price in these markets; Dutch pages read each pack by its price
 // per box, never as a discount (Dutch Alcohol Act).
 // 16/12/2026 (David): the same offer in Germany and Luxembourg (the German page sells to both) and in Portugal, so
 // every market is on 25 / 40 / 75 €. The `bundles` table (79 / 139 / 189 €) only prices an order with no country.
+// 17/12/2026 (David, from the team): no single gift box any more, only 2 boxes 40 € or 4 boxes 75 € (the boxes ship
+// two per carton). Without a 1-box pack each pack reads by its price per box (20 € / 18,75 €), never as "pay 3, get 4".
 export const MARKET_BUNDLE_PRICES: Partial<Record<Country, Record<string, MarketBundlePrice>>> = {
   PT: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 caixa · 3 garrafas", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 caixas · 6 garrafas", badge: "Mais escolhido" },
-    x4: { priceCents: 7500, shippingCents: 0, label: "4 caixas · 12 garrafas", badge: "Pague 3, leve 4" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 caixas · 12 garrafas", badge: null },
   },
   ES: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 caja · 3 botellas", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 cajas · 6 botellas", badge: "Más elegido" },
-    x4: { priceCents: 7500, shippingCents: 0, label: "4 cajas · 12 botellas", badge: "Paga 3, llévate 4" },
+    x4: { priceCents: 7500, shippingCents: 0, label: "4 cajas · 12 botellas", badge: null },
   },
   NL: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 doos · 3 flessen", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen · 6 flessen", badge: "Meest gekozen" },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen · 12 flessen", badge: null },
   },
   BE: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 doos / boîte · 3 flessen / bouteilles", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 dozen / boîtes · 6 flessen / bouteilles", badge: null },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 dozen / boîtes · 12 flessen / bouteilles", badge: null },
   },
   DE: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box · 3 Flaschen", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen · 6 Flaschen", badge: "Am beliebtesten" },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen · 12 Flaschen", badge: null },
   },
   LU: {
-    x1: { priceCents: 2500, shippingCents: 0, label: "1 Box / boîte · 3 Flaschen / bouteilles", badge: null },
     x2: { priceCents: 4000, shippingCents: 0, label: "2 Boxen / boîtes · 6 Flaschen / bouteilles", badge: null },
     x4: { priceCents: 7500, shippingCents: 0, label: "4 Boxen / boîtes · 12 Flaschen / bouteilles", badge: null },
   },

@@ -33,7 +33,7 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE_URL);
 
-// Portugal since 16/12/2026 (same as every market): 1 box 25 €, 2 boxes 40 €, 4 boxes 75 €, delivery included.
+// Portugal since 16/12/2026 (same as every market): 2 boxes 40 €, 4 boxes 75 €, delivery included (no single box since 17/12/2026).
 const BUNDLES = [
   { qty: 2, key: "x2", total: /40,00\s*€/ },
   { qty: 4, key: "x4", total: /75,00\s*€/ },
