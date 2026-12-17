@@ -175,6 +175,7 @@ export function BlackFridayPage({
   open: openAtLoad,
   leadAmountCents = 0,
   leadCode = "",
+  initialQty = null,
 }: {
   offer?: BfOfferId;
   copy: BfCopy;
@@ -187,6 +188,8 @@ export function BlackFridayPage({
   leadAmountCents?: number;
   /** The exit popup's code (Settings: bf_lead_code): once the visitor has it, the page shows the prices with it. */
   leadCode?: string;
+  /** Boxes the ad link asks for (?q=2 or utm_content "2box"): selected at load when the page sells that pack. */
+  initialQty?: number | null;
 }) {
   const { locale, country, money, moneyShort } = useI18n();
   const offer = BF_OFFERS[offerId];
@@ -211,7 +214,8 @@ export function BlackFridayPage({
   const listPrice = (k: string) => bundlesIn.find((b) => b.key === k)?.priceCents ?? 0;
   const [open, setOpen] = useState(openAtLoad);
   // 1 box selected by default: the big price and the Buy button always show the same price (David, 25/11/2026).
-  const [key, setKey] = useState(bundles.find((b) => b.qty === 1)?.key ?? bundles[0]?.key);
+  // An ad for 2 or 3 boxes opens with that pack selected, so the page shows the price the ad promised.
+  const [key, setKey] = useState((initialQty ? bundles.find((b) => b.qty === initialQty)?.key : undefined) ?? bundles.find((b) => b.qty === 1)?.key ?? bundles[0]?.key);
   const [going, setGoing] = useState(false);
   const selected = bundles.find((b) => b.key === key) ?? bundles[0];
   const selectedBundle = selected;

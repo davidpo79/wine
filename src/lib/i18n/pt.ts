@@ -594,7 +594,7 @@ export const pt = {
     pendingReference: "Referência",
     pendingAmount: "Valor",
     pendingPayBy: "Pagar até",
-    pendingXmas: "Para entrega antes do Natal, o pagamento tem de ser feito até 30/11.",
+    pendingXmas: "Para entrega antes do Natal, o pagamento tem de ser feito até {date}.",
     pendingSubject: "Encomenda {id}: pagamento Multibanco pendente",
   },
   review: {

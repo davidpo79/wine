@@ -13,6 +13,7 @@ import { visitor } from "@/lib/visitor";
 import { BF_OFFERS, BF_PRODUCT_SLUG, bfCountryFor, bfHref, bfOpen } from "@/lib/black-friday";
 import { BF_COPY } from "@/components/black-friday/copy";
 import { BlackFridayPage } from "@/components/black-friday/BlackFridayPage";
+import { qtyFromLink } from "@/lib/ad-qty";
 import "../../landing.css";
 import "@/components/black-friday/black-friday.css";
 
@@ -79,7 +80,7 @@ export default async function BlackFriday({ params, searchParams }: { params: Pa
     <I18nProvider locale={locale} country={country} languages={[...DOURO_LOCALES]} dict={getDict(locale)} guide={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div lang={LOCALE_INFO[locale].htmlLang} data-locale={locale}>
-        <BlackFridayPage copy={BF_COPY[locale]} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code ? settings.bf_lead_amount_cents : 0} leadCode={settings.bf_lead_code} />
+        <BlackFridayPage copy={BF_COPY[locale]} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code ? settings.bf_lead_amount_cents : 0} leadCode={settings.bf_lead_code} initialQty={qtyFromLink(sp)} />
       </div>
     </I18nProvider>
   );
