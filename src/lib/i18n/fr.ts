@@ -594,7 +594,7 @@ export const fr: Dict = {
     pendingReference: "Référence",
     pendingAmount: "Montant",
     pendingPayBy: "À payer avant le",
-    pendingXmas: "Pour une livraison avant Noël, le paiement doit être effectué au plus tard le 22/12.",
+    pendingXmas: "Pour une livraison avant Noël, le paiement doit être effectué au plus tard le {date}.",
     pendingSubject: "Commande {id} : paiement Multibanco en attente",
   },
   review: {

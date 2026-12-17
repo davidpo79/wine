@@ -169,13 +169,16 @@ export async function sendPending(o: Order, mb: MultibancoDetails) {
   const t = getDict(locale).email;
   const exp = mb.expiresAt ? mb.expiresAt.toLocaleDateString(LOCALE_INFO[locale].intl, { timeZone: "Europe/Lisbon" }) : null;
   const ref = (mb.reference ?? "").replace(/\D/g, "").replace(/(\d{3})(?=\d)/g, "$1 ");
+  // "Pay by <date> to receive it before Christmas": the order's own cutoff (it said 30/11 in every email), none once passed.
+  const cutoffIso = orderCutoffIso(await getSettings(), o);
+  const xmas = new Date(cutoffIso).getTime() > Date.now() ? dayMonthFor(locale, cutoffIso) : null;
   const html = layout(
     t.pendingTitle,
     `<p>${t.helloPlain}</p>
 <p>${t.pendingText}</p>
 <p style="font-size:17px;background:#F6EFE2;padding:12px 14px">${t.pendingEntity}: <strong>${esc(mb.entity ?? "")}</strong><br>${t.pendingReference}: <strong>${esc(ref)}</strong><br>${t.pendingAmount}: <strong>${moneyFor(locale)(mb.amountCents)}</strong>${exp ? `<br>${t.pendingPayBy}: <strong>${esc(exp)}</strong>` : ""}</p>
 ${orderSummary(o)}
-<p>${t.pendingXmas}</p>`,
+${xmas ? `<p>${fmt(t.pendingXmas, { date: xmas })}</p>` : ""}`,
     locale,
   );
   return send(o, o.email, fmt(t.pendingSubject, { id: o.id }), html, "pending");

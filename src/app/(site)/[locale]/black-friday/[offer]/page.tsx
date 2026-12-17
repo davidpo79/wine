@@ -12,6 +12,7 @@ import { BF_DOURO_ALIASES, bfCountryFor, bfHref, bfOfferByPath, bfOfferEnabled, 
 import DouroBox, { generateMetadata as douroMetadata } from "../page";
 import { bfCopyFor } from "@/components/black-friday/copy";
 import { BlackFridayPage } from "@/components/black-friday/BlackFridayPage";
+import { qtyFromLink } from "@/lib/ad-qty";
 import "../../../landing.css";
 import "@/components/black-friday/black-friday.css";
 
@@ -91,7 +92,7 @@ export default async function BlackFridayOffer({ params, searchParams }: { param
     <I18nProvider locale={locale} country={country} languages={[...offer.locales]} dict={getDict(locale)} guide={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div lang={LOCALE_INFO[locale].htmlLang} data-locale={locale}>
-        <BlackFridayPage offer={offer.id} copy={copy} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code && !offer.noPromo ? settings.bf_lead_amount_cents : 0} leadCode={offer.noPromo ? "" : settings.bf_lead_code} />
+        <BlackFridayPage offer={offer.id} copy={copy} bundles={bundles} cutoffIso={bf.cutoff_at} cutoffLabel={cutoffLabel} deliveryDays={deliveryDaysFor(locale, bf.delivery_days)} open={open} leadAmountCents={settings.bf_lead_code && !offer.noPromo ? settings.bf_lead_amount_cents : 0} leadCode={offer.noPromo ? "" : settings.bf_lead_code} initialQty={qtyFromLink(await searchParams)} />
       </div>
     </I18nProvider>
   );

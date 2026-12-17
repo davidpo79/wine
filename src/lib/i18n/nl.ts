@@ -594,7 +594,7 @@ export const nl: Dict = {
     pendingReference: "Referentie",
     pendingAmount: "Bedrag",
     pendingPayBy: "Betalen vóór",
-    pendingXmas: "Voor levering vóór Kerstmis moet de betaling uiterlijk op 22/12 gebeuren.",
+    pendingXmas: "Voor levering vóór Kerstmis moet de betaling uiterlijk op {date} gebeuren.",
     pendingSubject: "Bestelling {id}: Multibanco-betaling in afwachting",
   },
   review: {

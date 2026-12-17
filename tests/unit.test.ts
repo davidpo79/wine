@@ -306,6 +306,15 @@ test("reviews: shown only in the page's language", async () => {
   assert.equal(inPageLanguage({ locale: "nl", title: null, text: null }, "de"), true); // stars only: no language
 });
 
+test("ad links: boxes from ?q= or utm_content", async () => {
+  const { qtyFromLink } = await import("../src/lib/ad-qty");
+  assert.equal(qtyFromLink({ q: "2" }), 2);
+  assert.equal(qtyFromLink({ utm_content: "2box" }), 2);
+  assert.equal(qtyFromLink({ utm_content: "xmas_nl_3box" }), 3);
+  assert.equal(qtyFromLink({ utm_content: "giftbox_nl2_dec13" }), null);
+  assert.equal(qtyFromLink({}), null);
+});
+
 test("ctt: request signature, item id and push hash", async () => {
   const { createHmac } = await import("node:crypto");
   const { cttSign, shopItemId, orderIdFromShopItem, validShopUpdateHash } = await import("../src/lib/ctt");

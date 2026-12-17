@@ -595,7 +595,7 @@ export const en: Dict = {
     pendingReference: "Reference",
     pendingAmount: "Amount",
     pendingPayBy: "Pay by",
-    pendingXmas: "To receive it before Christmas, pay by 30/11.",
+    pendingXmas: "To receive it before Christmas, pay by {date}.",
     pendingSubject: "Order {id}: waiting for Multibanco payment",
   },
   review: {
