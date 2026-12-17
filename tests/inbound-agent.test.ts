@@ -49,7 +49,7 @@ test("greeting by Lisbon time of day; instructions carry the shop's facts and th
   assert.match(g, /^Olá, muito boa tarde! Bem-vindo à Wine Portugal\. Sou a Madalena, a assistente virtual da empresa\./);
   assert.match(g, /pode ser gravada/);
   const i = inboundInstructions("30/11");
-  for (const re of [/vinho\.prendadenatal\.com/, /1 box 25 euros/, /2 boxes 40 euros/, /4 boxes 75 euros/, /3,90 euros/, /Christmas orders are taken until 30\/11; never promise arrival before Christmas/, /cannot transfer the call/, /team will call them back/, /European Portuguese/]) assert.match(i, re);
+  for (const re of [/vinho\.prendadenatal\.com/, /2 boxes 40 euros/, /4 boxes 75 euros/, /A single box is not sold/, /3,90 euros/, /Christmas orders are taken until 30\/11; never promise arrival before Christmas/, /cannot transfer the call/, /team will call them back/, /European Portuguese/]) assert.match(i, re);
   assert.doesNotMatch(i, /wine-portugal\.com/);
   for (const re of [/never claim that wine has health benefits/, /over 18/, /never invent vintages, grape varieties, alcohol percentages/, /8 to 12 degrees/]) assert.match(CONDUCT_RULE, re);
   assert.doesNotMatch(g + i + CONDUCT_RULE, DASHES);

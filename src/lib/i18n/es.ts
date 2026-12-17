@@ -52,7 +52,7 @@ export const es: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | El regalo de vino con el que siempre acierta",
-    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. 1 caja por 25 €, 2 por 40 € o 4 por 75 € (paga 3, llévate 4), envío incluido.",
+    metaDescription: "Tres vinos del Duero portugués en una caja de Navidad, con una guía digital de recetas de regalo. 2 cajas por 40 € o 4 por 75 €, envío incluido.",
     topBar: "✦ OFERTA DE NAVIDAD · {deal}{delivery} + GUÍA DE RECETAS GRATIS ✦",
     topBarNoGuide: "✦ OFERTA DE NAVIDAD · {deal}{delivery} ✦",
     topBarDelivery: " · ENVÍO INCLUIDO",

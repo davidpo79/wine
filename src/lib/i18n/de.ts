@@ -51,7 +51,7 @@ export const de: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Das Weingeschenk, mit dem Sie richtig liegen",
-    metaDescription: "Drei Douro-Weine in einer Weihnachtsbox, dazu ein digitaler Rezept-Guide als Geschenk. 1 Box für 25 €, 2 für 40 € oder 4 für 75 €, Lieferung inklusive.",
+    metaDescription: "Drei Douro-Weine in einer Weihnachtsbox, dazu ein digitaler Rezept-Guide als Geschenk. 2 Boxen für 40 € oder 4 für 75 €, Lieferung inklusive.",
     topBar: "✦ WEIHNACHTSANGEBOT · {deal}{delivery} + GRATIS REZEPT-GUIDE ✦",
     topBarNoGuide: "✦ WEIHNACHTSANGEBOT · {deal}{delivery} ✦",
     topBarDelivery: " · LIEFERUNG INKLUSIVE",

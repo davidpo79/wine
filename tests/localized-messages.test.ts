@@ -307,7 +307,7 @@ test("AI call: a script per page language (pt, ru, de, nl, fr); only numbers of 
   assert.match(ru.instructions, /по SMS на русском языке/);
   assert.match(ru.instructions, /CTT только по континентальной Португалии/);
   assert.match(ru.instructions, /2 коробки \(6 бутылок\), итого 89,90 €/);
-  assert.match(ru.instructions, /1 коробка 25 €, 2 коробки 40 €, 4 коробки 75 €\./);
+  assert.match(ru.instructions, /2 коробки 40 €, 4 коробки 75 €\. Одну коробку отдельно не продаём/);
   assert.match(ru.instructions, /до 30\.11\.2026/);
   assert.doesNotMatch(ru.greeting + ru.instructions, /Olá|português|encomenda/);
   assert.doesNotMatch(ru.greeting + ru.instructions, DASHES);

@@ -51,7 +51,7 @@ export const fr: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | Le cadeau de Noël qui fait mouche",
-    metaDescription: "Trois vins du Douro, un coffret de Noël et un guide numérique offert. 1 coffret pour 25 €, 2 pour 40 € ou 4 pour 75 €, livraison incluse.",
+    metaDescription: "Trois vins du Douro, un coffret de Noël et un guide numérique offert. 2 coffrets pour 40 € ou 4 pour 75 €, livraison incluse.",
     topBar: "✦ OFFRE DE NOËL · {deal}{delivery} + GUIDE DE RECETTES OFFERT ✦",
     topBarNoGuide: "✦ OFFRE DE NOËL · {deal}{delivery} ✦",
     topBarDelivery: " · LIVRAISON INCLUSE",

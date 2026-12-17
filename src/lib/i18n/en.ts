@@ -52,7 +52,7 @@ export const en: Dict = {
   },
   lp: {
     metaTitle: "Trilogia 2160 | The Christmas gift that always lands well",
-    metaDescription: "Three Douro wines in a Christmas gift box, with a free digital recipe guide. 1 box for €25, 2 for €40 or 4 for €75, delivery included.",
+    metaDescription: "Three Douro wines in a Christmas gift box, with a free digital recipe guide. 2 boxes for €40 or 4 for €75, delivery included.",
     topBar: "✦ FOR CHRISTMAS · {deal}{delivery} + FREE RECIPE GUIDE ✦",
     topBarNoGuide: "✦ FOR CHRISTMAS · {deal}{delivery} ✦",
     topBarDelivery: " · DELIVERY INCLUDED",
