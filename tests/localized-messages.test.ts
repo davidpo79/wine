@@ -57,11 +57,11 @@ test("Portuguese messages are byte-identical to before (recovery emails, lead em
   // SMS exactly as the old template literal built it, with and without a first name.
   assert.equal(
     recovery.recoverySmsText(order(), LINK, STOP, cut),
-    `Wine Portugal: Olá Ana, a sua Trilogia 2160 (2 caixas) ficou por concluir. Retome aqui: ${LINK} Encomendas até 30/11 chegam antes do Natal. Para não receber mais: ${STOP}`,
+    `Wine Portugal: Olá Ana, a sua Trilogia 2160 (2 caixas) ficou por concluir. Retome aqui: ${LINK} Encomendas até 30/11. Para não receber mais: ${STOP}`,
   );
   assert.equal(
     recovery.recoverySmsText(order({ customerName: null, qtyBoxes: 1 }), LINK, STOP, cut),
-    `Wine Portugal: A sua Trilogia 2160 (1 caixa) ficou por concluir. Retome aqui: ${LINK} Encomendas até 30/11 chegam antes do Natal. Para não receber mais: ${STOP}`,
+    `Wine Portugal: A sua Trilogia 2160 (1 caixa) ficou por concluir. Retome aqui: ${LINK} Encomendas até 30/11. Para não receber mais: ${STOP}`,
   );
   assert.equal(getDict("pt").messages.recovery.callSms.replace("{link}", LINK), `Wine Portugal: como combinado, aqui está o link para concluir a sua Trilogia 2160: ${LINK}`);
   assert.equal(
@@ -77,7 +77,7 @@ test("recovery email per language: subject, greeting, button, cutoff, no Portugu
   assert.match(ru.html, /<html lang="ru">/);
   assert.match(ru.html, /Здравствуйте, Ольга!/);
   assert.match(ru.html, /Завершить заказ/);
-  assert.match(ru.html, /Заказы, оплаченные до 30\.11, будут доставлены до Рождества/);
+  assert.match(ru.html, /Заказы принимаем до 30\.11\./);
   assert.match(ru.html, /Я не хочу больше получать сообщения об этом заказе/);
   assert.match(ru.html, /Trilogia 2160 · 2 коробки \(6 бутылок\)/);
   assert.doesNotMatch(ru.html, /Concluir|Olá|encomenda|Encomendas/);
@@ -127,7 +127,7 @@ test("SMS text and box labels per language (Russian plurals)", () => {
   assert.equal(recovery.bundleLabel(order({ locale: "de", qtyBoxes: 2 })), "2 Boxen");
   assert.equal(
     recovery.recoverySmsText(order({ locale: "ru", customerName: "Ольга Иванова", qtyBoxes: 4 }), LINK, STOP, "30.11"),
-    `Wine Portugal: Здравствуйте, Ольга! Ваш заказ Trilogia 2160 (4 коробки) не завершён. Продолжить: ${LINK} Заказы до 30.11 будут доставлены до Рождества. Отказаться от сообщений: ${STOP}`,
+    `Wine Portugal: Здравствуйте, Ольга! Ваш заказ Trilogia 2160 (4 коробки) не завершён. Продолжить: ${LINK} Заказы до 30.11. Отказаться от сообщений: ${STOP}`,
   );
   const de = recovery.recoverySmsText(order({ locale: "de", country: "DE", customerName: "Anna Weber" }), LINK, STOP, "30.11.");
   assert.equal(de, `Wine Portugal: Hallo Anna, Ihre Bestellung der Trilogia 2160 (2 Boxen) ist noch nicht abgeschlossen. Hier geht es weiter: ${LINK} Bestellungen bis zum 30.11. kommen vor Weihnachten an. Keine Nachrichten mehr: ${STOP}`);

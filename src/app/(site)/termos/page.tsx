@@ -17,7 +17,7 @@ export default function Termos() {
       <h2>4. Encomenda e pagamento</h2>
       <p>O contrato considera-se celebrado quando o pagamento é confirmado. Aceitamos cartão de crédito ou débito, Apple Pay e Google Pay, processados pela Stripe, e MB WAY e Multibanco, processados pela ifthenpay. Nas encomendas pagas por Multibanco, a encomenda só é confirmada quando o pagamento for recebido; referências não pagas no prazo indicado deixam de ser válidas.</p>
       <h2>5. Entrega</h2>
-      <p>Entregamos em Portugal Continental, através dos CTT, no prazo indicado no site (preparação em até 48 horas e entrega em 2 a 4 dias úteis). Encomendas pagas até 30/11/2026 são entregues antes do Natal.</p>
+      <p>Entregamos em Portugal Continental, através dos CTT, no prazo indicado no site (preparação em até 48 horas e entrega em 2 a 4 dias úteis). Aceitamos encomendas de Natal até 23/12/2026. A entrega demora 2 a 4 dias úteis depois do envio, por isso as encomendas feitas nos últimos dias podem chegar depois do Natal.</p>
       <h2>6. Direito de livre resolução</h2>
       <p>
         Nos termos do Decreto-Lei n.º 24/2014, de 14 de fevereiro, o consumidor tem 14 dias a contar da receção dos bens para resolver o contrato, sem necessidade de indicar o motivo. Ver os detalhes em{" "}

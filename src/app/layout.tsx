@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "Trilogia 2160 · A prenda de Natal do Douro | Wine Portugal",
   description:
-    "Rosé, Branco e Tinto Douro DOC em caixa de oferta, com livro de receitas oferecido. Encomende até 30/11 para entrega antes do Natal em Portugal Continental.",
+    "Rosé, Branco e Tinto Douro DOC em caixa de oferta, com livro de receitas oferecido. Envio CTT incluído para Portugal Continental.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     locale: "pt_PT",
     siteName: "Wine Portugal",
     title: "Trilogia 2160 · A prenda de Natal do Douro",
-    description: "Rosé, Branco e Tinto Douro DOC em caixa de oferta + livro de receitas. Entrega antes do Natal.",
+    description: "Rosé, Branco e Tinto Douro DOC em caixa de oferta + livro de receitas. Envio incluído.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Trilogia 2160, prenda de Natal do Douro" }],
   },
 };
