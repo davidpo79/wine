@@ -99,6 +99,8 @@ export const ru: Dict = {
     captionMany: "{qty} подарка готовы",
     captionLowest: "Лучшая цена за коробку",
     pricePerBox: "Цена за коробку",
+    // Under the price of 2 or more boxes: that price is the total, not the price of one box.
+    priceTotal: "Общая цена",
     save: "Выгода {amount}",
     shippingPlus: "+ {amount} доставка",
     perBox: "{amount} / коробка",

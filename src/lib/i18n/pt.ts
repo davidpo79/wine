@@ -98,6 +98,8 @@ export const pt = {
     captionMany: "{qty} prendas resolvidas",
     captionLowest: "O melhor preço por caixa",
     pricePerBox: "Preço por caixa",
+    // Under the price of 2 or more boxes: that price is the total, not the price of one box.
+    priceTotal: "Preço total",
     save: "Poupa {amount}",
     shippingPlus: "+ {amount} portes",
     perBox: "{amount} / caixa",

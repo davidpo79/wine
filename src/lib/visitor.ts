@@ -50,8 +50,12 @@ export function homeLocaleFor(v: Visitor, open: Country[]): Locale {
   return "pt";
 }
 
-/** Delivery country preselected for a language page: the IP country if it speaks this language, else the default. */
-export function countryFor(locale: Locale, v: Visitor): Country {
+/**
+ * Delivery country preselected for a language page: the one the link asks for (?c=BE, for ads aimed at one country) if
+ * the page speaks its language, else the IP country if it speaks this language, else the default.
+ */
+export function countryFor(locale: Locale, v: Visitor, wanted?: string | null): Country {
+  if (isCountry(wanted) && COUNTRIES_FOR_LOCALE[locale].includes(wanted)) return wanted;
   if (isCountry(v.ipCountry) && COUNTRIES_FOR_LOCALE[locale].includes(v.ipCountry)) return v.ipCountry;
   return defaultCountry(locale);
 }

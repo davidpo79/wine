@@ -23,9 +23,9 @@ export function landingMetadata(locale: Locale): Metadata {
 }
 
 /** The landing page in one language. The delivery country is the visitor's (IP) when it speaks this language. */
-export async function LandingRoute({ locale }: { locale: Locale }) {
+export async function LandingRoute({ locale, wantedCountry }: { locale: Locale; wantedCountry?: string | null }) {
   const [settings, sold, v] = await Promise.all([getSettings(), paidBoxes(), visitor()]);
-  const country = countryFor(locale, v);
+  const country = countryFor(locale, v, wantedCountry?.toUpperCase());
   // Prices of the page's delivery market (the Spanish page: Spain's own Trilogia prices, see market-pricing.ts).
   const catalog = await getCatalog(undefined, country);
   const d = getDict(locale);

@@ -98,6 +98,8 @@ export const de: Dict = {
     captionMany: "{qty} Geschenke erledigt",
     captionLowest: "Der beste Preis pro Box",
     pricePerBox: "Preis pro Box",
+    // Under the price of 2 or more boxes: that price is the total, not the price of one box.
+    priceTotal: "Gesamtpreis",
     save: "Sie sparen {amount}",
     shippingPlus: "+ {amount} Versand",
     perBox: "{amount} / Box",
