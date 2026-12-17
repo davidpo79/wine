@@ -1,4 +1,5 @@
 import { publicReviews } from "@/lib/reviews";
+import { inPageLanguage } from "@/lib/review-language";
 import type { Metadata } from "next";
 import { guideFor } from "@/lib/ebook";
 import { cookies } from "next/headers";
@@ -84,7 +85,7 @@ export default async function Checkout({ searchParams }: { searchParams: SP }) {
   // Verified reviews with text (Admin → Reviews) first; the manual list in Settings only while there are none.
   const rv = await publicReviews(locale, 12).catch(() => ({ list: [] as Awaited<ReturnType<typeof publicReviews>>["list"] }));
   const verified = rv.list
-    .filter((r) => r.text) // newest with text, good or bad: no cherry-picking
+    .filter((r) => r.text && inPageLanguage(r, locale)) // newest with text in the checkout's language, good or bad: no cherry-picking
     .slice(0, 3)
     .map((r) => ({ name: r.name, text: r.text!, city: undefined, source: `${"★".repeat(r.rating)} · ${getDict(locale).review.verified}` }));
   return (

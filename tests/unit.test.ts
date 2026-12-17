@@ -297,6 +297,15 @@ test("reviews: signed link and display name", async () => {
   assert.equal(defaultDisplayName(null), "");
 });
 
+test("reviews: shown only in the page's language", async () => {
+  const { inPageLanguage } = await import("../src/lib/review-language");
+  const dutch = { locale: "nl", title: "Vlotte levering, lekkere wijn!", text: "De wijn smaakt ook heerlijk!" };
+  assert.equal(inPageLanguage(dutch, "nl"), true);
+  assert.equal(inPageLanguage(dutch, "de"), false);
+  assert.equal(inPageLanguage(dutch, "es"), false);
+  assert.equal(inPageLanguage({ locale: "nl", title: null, text: null }, "de"), true); // stars only: no language
+});
+
 test("ctt: request signature, item id and push hash", async () => {
   const { createHmac } = await import("node:crypto");
   const { cttSign, shopItemId, orderIdFromShopItem, validShopUpdateHash } = await import("../src/lib/ctt");
