@@ -18,12 +18,12 @@ const Stars = ({ n, className = "" }: { n: number; className?: string }) => (
   </span>
 );
 
-/** Verified customer reviews (approved in Admin → Reviews). Hidden until there is at least one. */
+/** Verified customer reviews (approved in Admin → Reviews), in the page's language. Hidden until there is one to show. */
 export function Reviews({ data }: { data: ReviewsData }) {
   const { d, locale } = useI18n();
   const t = d.review;
   const [all, setAll] = useState(false);
-  if (!data.count) return null;
+  if (!data.count || !data.list.length) return null;
   const intl = LOCALE_INFO[locale].intl;
   const region = (() => {
     try {

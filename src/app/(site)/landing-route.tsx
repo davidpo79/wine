@@ -1,4 +1,5 @@
 import { publicReviews } from "@/lib/reviews";
+import { inPageLanguage } from "@/lib/review-language";
 import type { Metadata } from "next";
 import { guideFor } from "@/lib/ebook";
 import { getCatalog, paidBoxes, salesState } from "@/lib/catalog";
@@ -50,7 +51,8 @@ export async function LandingRoute({ locale, wantedCountry }: { locale: Locale; 
   const url = `${SITE.url}${homeHref(locale) === "/" ? "" : homeHref(locale)}`;
 
   const rv = await publicReviews(locale, 24).catch(() => ({ count: 0, average: 0, list: [] }));
-  const reviewsData = { count: rv.count, average: rv.average, list: rv.list.map((r) => ({ ...r, date: r.date.toISOString() })) };
+  // The cards show only reviews in the page's language; the average and count still cover every approved review.
+  const reviewsData = { count: rv.count, average: rv.average, list: rv.list.filter((r) => inPageLanguage(r, locale)).map((r) => ({ ...r, date: r.date.toISOString() })) };
 
   const jsonLd = {
     "@context": "https://schema.org",

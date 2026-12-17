@@ -313,7 +313,7 @@ export function LandingPage({
             {/* The winery's (Martin Boutique Wines) customer count, given by the owner; the stars are this shop's own
                 review average when there are reviews, and link to them. */}
             <p className="customersline">
-              {reviews && reviews.count > 0 ? (
+              {reviews && reviews.count > 0 && reviews.list.length > 0 /* the section is there to link to */ ? (
                 <a href="#avaliacoes" className="starsmini" aria-label={`${reviews.average.toFixed(1)} / 5`}>
                   <span style={{ width: `${(reviews.average / 5) * 100}%` }}>★★★★★</span>★★★★★
                 </a>
