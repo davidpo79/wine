@@ -25,7 +25,7 @@ export default async function Envios() {
             : `${x1 ? `${eur(x1.shippingCents)} para 1 caixa` : "indicados no pagamento"}${free ? `, grátis a partir de ${free.qty} caixas` : ""}`}
           .
         </li>
-        <li>Natal: encomendas pagas até 30/11/2026 são entregues antes do Natal.</li>
+        <li>Natal: aceitamos encomendas até 23/12/2026. As encomendas feitas nos últimos dias podem chegar depois do Natal.</li>
       </ul>
       <h2>Encomenda danificada ou errada</h2>
       <p>Se a caixa chegar danificada ou com um produto diferente do encomendado, contacte-nos em {SITE.email} ou por WhatsApp {SITE.whatsapp}, com fotografias, no prazo de 48 horas após a receção da caixa. Substituímos ou reembolsamos sem custos para si, incluindo os portes da devolução.</p>

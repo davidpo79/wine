@@ -25,7 +25,7 @@ export function Terms() {
       <h2>4. Ordering and payment</h2>
       <p>The contract is concluded when the payment is confirmed. We accept credit and debit cards, Apple Pay and Google Pay (processed by Stripe), and MB WAY and Multibanco (processed by ifthenpay). With Multibanco, the order is only confirmed once the payment arrives; references not paid within the stated period expire.</p>
       <h2>5. Delivery</h2>
-      <p>We deliver to mainland Portugal with CTT within the times shown on the site (preparation up to 48 hours, delivery in 2-4 working days). Orders paid by 30/11/2026 are delivered before Christmas.</p>
+      <p>We deliver to mainland Portugal with CTT within the times shown on the site (preparation up to 48 hours, delivery in 2-4 working days). We take Christmas orders until 23/12/2026; orders placed in the last days may arrive after Christmas.</p>
       <h2>6. Right of withdrawal</h2>
       <p>
         Under Decree-Law 24/2014 of 14 February (Decreto-Lei n.º 24/2014), consumers have 14 days from receiving the goods to withdraw from the contract without giving a reason. Details on the{" "}
@@ -107,7 +107,7 @@ export async function Shipping() {
             : `${x1 ? `${eur(x1.shippingCents)} for 1 box` : "shown at checkout"}${free ? `, free from ${free.qty} boxes` : ""}`}
           .
         </li>
-        <li>Christmas: orders paid by 30/11/2026 are delivered before Christmas.</li>
+        <li>Christmas: we take orders until 23/12/2026; orders placed in the last days may arrive after Christmas.</li>
       </ul>
       <h2>Damaged or wrong order</h2>
       <p>If the box arrives damaged or with the wrong product, write to us at {SITE.email} or on WhatsApp {SITE.whatsapp} with photos within 48 hours of receiving it. We replace the product or refund you at no cost to you, including the return postage.</p>

@@ -267,6 +267,13 @@
       "when": 1795294580451,
       "tag": "0037_creator_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797512400000,
+      "tag": "0038_pt_christmas_cutoff",
+      "breakpoints": true
     }
   ]
 }
