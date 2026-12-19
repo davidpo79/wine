@@ -21,6 +21,7 @@ import { fmt } from "@/lib/i18n/rich";
 import { SITE } from "@/lib/site";
 import { homeHref, legalHref } from "@/lib/i18n/paths";
 import { MARKETS, PHONE_OPTIONAL, isCountry, type Country } from "@/lib/markets";
+import { linkCountrySwitch } from "@/lib/checkout-country";
 import { contentIdFor } from "@/lib/black-friday";
 
 type BundleOpt = {
@@ -333,6 +334,16 @@ export function CheckoutPage({
             if (wantedBundle && wantedBundle !== d.bundle_key) {
               setBundleKey(wantedBundle);
               patch.bundleKey = wantedBundle;
+            }
+            // The delivery country the landing page passed (/nl?c=BE -> &c=BE) wins over the saved checkout's: a
+            // Belgian on the Dutch page must not reopen an earlier Netherlands checkout (iDEAL instead of Bancontact).
+            // Only from the landing page (?b=), not on a reload or recovery link (?o=&t=).
+            const linkCountry = fromUrl ? null : linkCountrySwitch(sp.get("c"), d.country, countries);
+            if (linkCountry) {
+              jlog("country_change", { from: String(d.country ?? ""), to: linkCountry, source: "link" });
+              setCountry(linkCountry);
+              elementsRef.current = null;
+              patch.country = linkCountry;
             }
             // A code got later (Black Friday popup): apply it to the saved checkout too.
             try {
