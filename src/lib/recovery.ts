@@ -128,6 +128,9 @@ export function bundleLabel(o: Pick<Order, "qtyBoxes" | "locale">) {
   return o.qtyBoxes === 1 ? c.oneBox : fmt(c.nBoxes, { n: o.qtyBoxes });
 }
 
+/** Languages whose approved Trilogia WhatsApp template names the old 30/11 cutoff: these reminders go by SMS. */
+export const DATED_TEMPLATE_LOCALES: readonly string[] = ["pt", "en", "ru"];
+
 /** The reminder SMS in the order's language. cutoff: "30/11" style (dayMonthFor). */
 /** An offer whose page is no longer a Black Friday one (no countdown): its texts must not say Black Friday. */
 function plainOffer(order: Order) {
@@ -193,6 +196,10 @@ export async function runStep(step: Pick<typeof schema.recoverySteps.$inferSelec
           (r) => (r && typeof r === "object" && "skipped" in r ? `skipped: ${r.skipped}` : ((whatsappSent = true), "sent")),
           (e) => `error: ${e}`,
         );
+      } else if (whatsappConfigured() && DATED_TEMPLATE_LOCALES.includes(locale)) {
+        // The approved Portugal-market templates (pt, en, ru) say "orders until 30/11 arrive before Christmas", and
+        // Meta's approved text cannot change from here. The SMS below names the real cutoff (David, 17/12/2026).
+        result.whatsapp = "skipped: the approved template names 30/11";
       } else if (whatsappConfigured() && !recoveryTemplateLanguage(locale)) {
         // No approved template in this language: never the Portuguese one, the SMS below goes out instead.
         result.whatsapp = `skipped: no approved ${locale} template`;
