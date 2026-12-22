@@ -315,6 +315,12 @@ test("ad links: boxes from ?q= or utm_content", async () => {
   assert.equal(qtyFromLink({}), null);
 });
 
+test("recovery: Portugal-market WhatsApp template (says 30/11) is skipped, the SMS goes instead", async () => {
+  const { DATED_TEMPLATE_LOCALES } = await import("../src/lib/recovery");
+  for (const l of ["pt", "en", "ru"]) assert.ok(DATED_TEMPLATE_LOCALES.includes(l));
+  assert.ok(!DATED_TEMPLATE_LOCALES.includes("de"));
+});
+
 test("ctt: request signature, item id and push hash", async () => {
   const { createHmac } = await import("node:crypto");
   const { cttSign, shopItemId, orderIdFromShopItem, validShopUpdateHash } = await import("../src/lib/ctt");
