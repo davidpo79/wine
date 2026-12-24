@@ -250,3 +250,19 @@ test("Galhofa gift box NL/BE (09/12/2026): pairs at 59 / 105 / 145 €, no disco
   assert.equal(up.priceCents, 10500 - 5900);
   assert.equal(up.percentOff, 0);
 });
+
+test("the Spanish Galhofa page and the German Cheda 55 € page no longer say Black Friday or an end date (24/12/2026)", () => {
+  for (const [offer, locale] of [["douro6", "es"], ["chedade", "de"]] as const) {
+    const c = bfCopyFor(offer, locale)!;
+    assert.equal(c.noCountdown, true, `${offer} ${locale}`);
+    const text = JSON.stringify(c);
+    assert.doesNotMatch(text, /black[ -]?friday/i, `${offer} ${locale}`);
+    assert.doesNotMatch(text, /\{date\}|\{cutoff\}|29[./]11|Countdown abläuft|cuenta atrás|termina el|endet am/i, `${offer} ${locale}`);
+  }
+  // Prices in the Spanish meta texts stay the ones of the live ads.
+  assert.match(bfCopyFor("douro6", "es")!.metaDescription, /45 €.*75 €.*99 €/);
+  assert.match(bfCopyFor("chedade", "de")!.metaTitle, /55 €/);
+  // Not in this change: the German and Russian Douro box pages keep their texts.
+  assert.match(bfCopyFor("douro6", "de")!.topBar, /BLACK FRIDAY/);
+  assert.match(bfCopyFor("douro6", "ru")!.metaTitle + bfCopyFor("douro6", "ru")!.topBar, /Black Friday|BLACK FRIDAY/i);
+});

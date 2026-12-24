@@ -945,19 +945,51 @@ BF_OFFER_COPY.sekt = {
   },
 };
 
-/** Germany price test (23/11/2026): the Cheda page at 55 € (/de/black-friday/cheda-55), Spain keeps 68,50 €. */
+/** Germany price test (23/11/2026): the Cheda page at 55 € (/de/black-friday/cheda-55), Spain keeps 68,50 €.
+ *  No longer a Black Friday page (David, 24/12/2026): no countdown, no end date, no exit popup, like the Belgian Cheda page.
+ *  Prices, packs and the address stay (live ads point to it). /de/black-friday and /de/black-friday/cheda keep BF_COPY.de. */
 BF_OFFER_COPY.chedade = {
   de: {
     ...DE,
-    metaTitle: "Black Friday · 6 Cheda Douro-Weine für 55 € mit Gratisversand",
-    metaDescription: "Cheda: 3 Rotweine, 2 Weißweine und 1 Rosé aus dem Douro DOC, direkt vom Erzeuger. 55 € für 6 Flaschen, inkl. MwSt. und Versand. Nur bis {date}.",
+    noCountdown: true,
+    metaTitle: "Cheda · 6 Douro-Weine für 55 € · Gratisversand",
+    metaDescription: "Cheda, Douro DOC: 3 Rotweine, 2 Weißweine und 1 Rosé, direkt vom Erzeuger. 55 € für 6 Flaschen, inkl. MwSt. und Versand.",
+    topBar: "🍷 CHEDA · WEINE AUS DEM DOURO · GRATISVERSAND · INKL. MWST. 🍷",
+    h1a: "CHEDA",
+    h1b: "· WEINE AUS PORTUGAL",
+    headline: "1 Box · 6 Flaschen – {price}",
+    headlineNote: "Inklusive MwSt. · Gratisversand",
+    countdownTitle: "",
+    countdownNote: "Voraussichtliche Lieferung in {days} Werktagen nach Versand.",
+    closedTitle: "Dieses Angebot ist nicht mehr verfügbar",
+    closedText: "Schreiben Sie uns per WhatsApp, wenn Sie wissen möchten, wann es wiederkommt.",
     bundles: {
       bfc1: { title: "1 Box", bottles: "6 Flaschen" },
       bfc2: { title: "2 Boxen", bottles: "12 Flaschen", badge: "Am beliebtesten" },
       bfc3: { title: "3 Boxen", bottles: "18 Flaschen", badge: "Bester Preis" },
     },
+    why: [DE.why[0], DE.why[1], { h: "Aus unserem Lager in Belgien", p: "Die Boxen stehen schon in unserem Lager in Belgien: Gratisversand mit Sendungsverfolgung, ohne weitere Kosten." }],
     // One box only on this page (23/11/2026); 2 and 3 boxes are switched off in Admin → Products.
     how: ["Sie bestellen Ihre Box mit 6 Flaschen und bezahlen sicher.", ...DE.how.slice(1)],
+    faq: DE.faq.map((f) =>
+      f.q === "Wann kommt meine Bestellung an?"
+        ? { ...f, a: "Voraussichtlich in {days} Werktagen nach dem Versand aus unserem Lager in Belgien. Die Sendungsnummer erhalten Sie per E-Mail." }
+        : f.q === "Wohin liefern Sie?"
+          ? { ...f, a: "Diese Box liefern wir innerhalb Deutschlands." }
+          : f,
+    ),
+    productName: "Cheda · 6 Douro-Weine",
+    trust: [DE.trust[0], "🚚 Gratisversand mit Sendungsverfolgung · ca. {days} Werktage nach Versand", ...DE.trust.slice(2)],
+    recovery: {
+      titleFirst: "Ihre 6 Cheda-Weine warten auf Sie",
+      subjectFirst: "Ihre Box mit Cheda-Weinen wartet auf Sie",
+      subjectFinal: "Letzte Erinnerung: Ihre Cheda-Bestellung ist noch nicht abgeschlossen",
+      textFirst: "Uns ist aufgefallen, dass Ihre Bestellung noch nicht abgeschlossen ist. Wir haben Ihre Auswahl gespeichert:",
+      textFinal: "Eine letzte Erinnerung: Ihre Bestellung ist noch nicht abgeschlossen.",
+      help: "Mit Gratisversand und inklusive MwSt. Fragen? Antworten Sie auf diese E-Mail oder schreiben Sie uns per WhatsApp: {whatsapp}.",
+      smsNamed: "Wine Portugal: Hallo {name}, Ihre Cheda-Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+      smsAnon: "Wine Portugal: Ihre Cheda-Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+    },
   },
 };
 
@@ -1521,6 +1553,41 @@ BF_OFFER_COPY.pocoeu = {
       smsNamed: "Wine Portugal : Bonjour {name}, votre commande ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
       smsAnon: "Wine Portugal : votre commande ({boxes}) n'est pas terminée. Continuez ici : {link} Ne plus recevoir de messages : {stop}",
     },
+  },
+};
+
+/** The Spanish Douro box (/es/black-friday and /es/black-friday/galhofa, the Galhofa wines at 45 / 75 / 99 €) is no
+ *  longer a Black Friday page (David, 24/12/2026): no countdown, no end date, no exit popup, like the Dutch and French
+ *  Galhofa pages. Prices, packs and the addresses stay (live ads point to them). Set here, after every offer above has
+ *  copied what it needs from the old Spanish texts (ES), so those other pages keep their own wording. */
+BF_COPY.es = {
+  ...ES,
+  noCountdown: true,
+  metaTitle: "Galhofa · 6 vinos del Douro por 45 € · envío gratis",
+  metaDescription: "Galhofa, Douro DOC: 3 tintos, 2 blancos y 1 rosado, directos del productor. 45 € la caja de 6, 75 € las 2, 99 € las 3, impuestos incluidos y envío gratis.",
+  topBar: "🍷 GALHOFA · VINOS DEL DOURO · ENVÍO GRATIS · IMPUESTOS INCLUIDOS 🍷",
+  h1a: "GALHOFA",
+  h1b: "· VINOS DEL DOURO",
+  headline: "1 caja · 6 botellas – {price}",
+  headlineNote: "Impuestos incluidos · envío gratis",
+  sub: "6 vinos Galhofa del Douro, del productor a tu puerta",
+  countdownTitle: "",
+  countdownNote: "Entrega en {days} días laborables.",
+  closedTitle: "Esta oferta ya no está disponible",
+  closedText: "Escríbenos por WhatsApp si quieres saber cuándo vuelve.",
+  why: [ES.why[0], ES.why[1], { h: "Desde nuestro almacén en Bélgica", p: "Las cajas ya están en nuestro almacén de Bélgica: envío gratis con seguimiento, sin costes añadidos." }],
+  faq: ES.faq.map((f) => (f.q === "¿Cuándo llega?" ? { ...f, a: "En {days} días laborables desde la confirmación del pago. Recibirás el número de seguimiento por e-mail." } : f)),
+  productName: "Galhofa · 6 vinos del Douro",
+  trust: ["🍷 Galhofa: 3 tintos, 2 blancos y 1 rosado · Douro DOC", "🚚 Envío gratis con seguimiento · {days} días laborables", ...ES.trust.slice(2)],
+  recovery: {
+    titleFirst: "Tus 6 vinos Galhofa te esperan",
+    subjectFirst: "Tu caja de vinos Galhofa te espera",
+    subjectFinal: "Último aviso: tu pedido de Galhofa no se ha completado",
+    textFirst: "Hemos visto que tu pedido no se ha completado. Hemos guardado tu selección:",
+    textFinal: "Un último aviso: tu pedido todavía no se ha completado.",
+    help: "Con envío gratis y todos los impuestos incluidos. ¿Alguna duda? Responde a este correo o escríbenos por WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Hola, {name}, tu pedido de Galhofa ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
+    smsAnon: "Wine Portugal: tu pedido de Galhofa ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
   },
 };
 
