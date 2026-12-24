@@ -1591,6 +1591,187 @@ BF_COPY.es = {
   },
 };
 
+/** The rest of the Black Friday pages (David, 24/12/2026, "כן"): the German Cheda box (/de/black-friday and
+ *  /de/black-friday/cheda, 68,50 €), the Russian page, the Spanish and German sparkling boxes and Poço do Canto in
+ *  Portugal. No countdown, no end date, no exit popup, no Black Friday in the page, checkout or reminders. Prices,
+ *  packs and addresses stay. Set here, after every page above copied what it needs from the old texts. */
+const OLD_DE = BF_COPY.de;
+BF_COPY.de = {
+  ...OLD_DE,
+  noCountdown: true,
+  metaTitle: "Cheda · 6 Douro-Weine für 68,50 € · Gratisversand",
+  metaDescription: "Cheda, Douro DOC: 3 Rotweine, 2 Weißweine und 1 Rosé, direkt vom Erzeuger. 68,50 € für 6 Flaschen, inkl. MwSt. und Versand.",
+  topBar: "🍷 CHEDA · WEINE AUS DEM DOURO · GRATISVERSAND · INKL. MWST. 🍷",
+  h1a: "CHEDA",
+  h1b: "· WEINE AUS PORTUGAL",
+  headline: "1 Box · 6 Flaschen – {price}",
+  headlineNote: "Inklusive MwSt. · Gratisversand",
+  countdownTitle: "",
+  countdownNote: "Voraussichtliche Lieferung in {days} Werktagen nach Versand.",
+  closedTitle: "Dieses Angebot ist nicht mehr verfügbar",
+  closedText: "Schreiben Sie uns per WhatsApp, wenn Sie wissen möchten, wann es wiederkommt.",
+  why: [OLD_DE.why[0], OLD_DE.why[1], { h: "Aus unserem Lager in Belgien", p: "Die Boxen stehen schon in unserem Lager in Belgien: Gratisversand mit Sendungsverfolgung, ohne weitere Kosten." }],
+  faq: OLD_DE.faq.map((f) =>
+    f.q === "Wann kommt meine Bestellung an?"
+      ? { ...f, a: "Voraussichtlich in {days} Werktagen nach dem Versand aus unserem Lager in Belgien. Die Sendungsnummer erhalten Sie per E-Mail." }
+      : f.q === "Wohin liefern Sie?"
+        ? { ...f, a: "Diese Box liefern wir innerhalb Deutschlands." }
+        : f,
+  ),
+  productName: "Cheda · 6 Douro-Weine",
+  trust: [OLD_DE.trust[0], "🚚 Gratisversand mit Sendungsverfolgung · ca. {days} Werktage nach Versand", ...OLD_DE.trust.slice(2)],
+  recovery: {
+    titleFirst: "Ihre 6 Cheda-Weine warten auf Sie",
+    subjectFirst: "Ihre Box mit Cheda-Weinen wartet auf Sie",
+    subjectFinal: "Letzte Erinnerung: Ihre Cheda-Bestellung ist noch nicht abgeschlossen",
+    textFirst: "Uns ist aufgefallen, dass Ihre Bestellung noch nicht abgeschlossen ist. Wir haben Ihre Auswahl gespeichert:",
+    textFinal: "Eine letzte Erinnerung: Ihre Bestellung ist noch nicht abgeschlossen.",
+    help: "Mit Gratisversand und inklusive MwSt. Fragen? Antworten Sie auf diese E-Mail oder schreiben Sie uns per WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Hallo {name}, Ihre Cheda-Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+    smsAnon: "Wine Portugal: Ihre Cheda-Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+  },
+};
+
+const OLD_RU = BF_COPY.ru;
+BF_COPY.ru = {
+  ...OLD_RU,
+  noCountdown: true,
+  metaTitle: "Cheda · 6 вин из Дору за 68,50 € · бесплатная доставка по Германии",
+  metaDescription: "Cheda, Douro DOC: 3 красных, 2 белых и 1 розовое вино, напрямую от производителя. 68,50 € за 6 бутылок, НДС и доставка по Германии включены.",
+  topBar: "🍷 CHEDA · ВИНА ИЗ ДОРУ · БЕСПЛАТНАЯ ДОСТАВКА ПО ГЕРМАНИИ · НДС ВКЛЮЧЁН 🍷",
+  h1a: "CHEDA",
+  h1b: "· ВИНА ИЗ ПОРТУГАЛИИ",
+  headline: "1 коробка · 6 бутылок · {price}",
+  headlineNote: "НДС включён · бесплатная доставка по Германии",
+  countdownTitle: "",
+  countdownNote: "Доставка за {days} рабочих дня.",
+  closedTitle: "Это предложение больше не действует",
+  closedText: "Напишите нам в WhatsApp, если хотите узнать, когда оно вернётся.",
+  why: [OLD_RU.why[0], OLD_RU.why[1], { h: "С нашего склада в Бельгии", p: "Коробки уже на нашем складе в Бельгии: бесплатная доставка с отслеживанием, без дополнительных расходов." }],
+  faq: OLD_RU.faq.map((f) =>
+    f.q === "Когда придёт мой заказ?"
+      ? { ...f, a: "За {days} рабочих дня после оплаты. Номер для отслеживания придёт по электронной почте." }
+      : f.q === "Куда вы доставляете?"
+        ? { ...f, a: "Эту коробку мы доставляем по всей Германии." }
+        : f,
+  ),
+  productName: "Cheda · 6 вин из Дору",
+  trust: [OLD_RU.trust[0], "🚚 Бесплатная доставка по Германии с отслеживанием · {days} рабочих дня", ...OLD_RU.trust.slice(2)],
+  recovery: {
+    titleFirst: "Ваши 6 вин Cheda ждут вас",
+    subjectFirst: "Ваша коробка вин Cheda ждёт вас",
+    subjectFinal: "Последнее напоминание: ваш заказ Cheda ещё не завершён",
+    textFirst: "Мы заметили, что ваш заказ ещё не завершён. Мы сохранили ваш выбор:",
+    textFinal: "Последнее напоминание: ваш заказ ещё не завершён.",
+    help: "Доставка бесплатная, НДС включён. Вопросы? Ответьте на это письмо или напишите нам в WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Здравствуйте, {name}, ваш заказ Cheda ({boxes}) ещё не завершён. Продолжить: {link} Отписаться: {stop}",
+    smsAnon: "Wine Portugal: ваш заказ Cheda ({boxes}) ещё не завершён. Продолжить: {link} Отписаться: {stop}",
+  },
+};
+
+const OLD_BURBUJAS = BF_OFFER_COPY.burbujas.es!;
+BF_OFFER_COPY.burbujas.es = {
+  ...BF_COPY.es,
+  images: OLD_BURBUJAS.images,
+  who: OLD_BURBUJAS.who,
+  metaTitle: "D. Graça · 3 espumosos del Douro por 90 € · envío gratis",
+  metaDescription: "3 botellas de espumoso D. Graça Bruto del Douro, directas del productor. 90 € la caja de 3, impuestos incluidos y envío gratis.",
+  topBar: "🥂 D. GRAÇA · ESPUMOSO DEL DOURO · ENVÍO GRATIS · IMPUESTOS INCLUIDOS 🥂",
+  h1a: "D. GRAÇA",
+  h1b: "· ESPUMOSO DEL DOURO",
+  headline: "1 caja · 3 botellas – {price}",
+  sub: OLD_BURBUJAS.sub,
+  mix: OLD_BURBUJAS.mix,
+  bundles: OLD_BURBUJAS.bundles,
+  winesTitle: OLD_BURBUJAS.winesTitle,
+  wines: OLD_BURBUJAS.wines,
+  producer: null,
+  story: OLD_BURBUJAS.story,
+  eveningTitle: OLD_BURBUJAS.eveningTitle,
+  evening: [{ when: "Al abrir la caja", wine: "La primera botella", icon: "🥂", p: "Para estrenar la caja con algo para picar." }, ...OLD_BURBUJAS.evening.slice(1)],
+  why: [OLD_BURBUJAS.why[0], OLD_BURBUJAS.why[1], { h: "Envío incluido", p: "La mitad del precio habitual, con envío gratis y seguimiento." }],
+  how: OLD_BURBUJAS.how,
+  productName: "D. Graça · 3 espumosos Bruto del Douro",
+  trust: ["🍾 3 botellas de espumoso brut · Douro", "🚚 Envío gratis con seguimiento · {days} días laborables", ...OLD_BURBUJAS.trust.slice(2)],
+  recovery: {
+    titleFirst: "Tus 3 espumosos del Douro te esperan",
+    subjectFirst: "Tu caja de espumosos te espera",
+    subjectFinal: "Último aviso: tu pedido de espumosos no se ha completado",
+    textFirst: "Hemos visto que tu pedido no se ha completado. Hemos guardado tu selección:",
+    textFinal: "Un último aviso: tu pedido todavía no se ha completado.",
+    help: "Con envío gratis y todos los impuestos incluidos. ¿Alguna duda? Responde a este correo o escríbenos por WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Hola, {name}, tu pedido de espumosos ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
+    smsAnon: "Wine Portugal: tu pedido de espumosos ({boxes}) no se ha completado. Continúa aquí: {link} No recibir más mensajes: {stop}",
+  },
+};
+
+const OLD_SEKT = BF_OFFER_COPY.sekt.de!;
+BF_OFFER_COPY.sekt.de = {
+  ...BF_COPY.de,
+  images: OLD_SEKT.images,
+  who: OLD_SEKT.who,
+  metaTitle: "D. Graça · 3 Flaschen Douro-Schaumwein für 90 € · Gratisversand",
+  metaDescription: "3 Flaschen D. Graça Espumante Bruto aus dem Douro, direkt vom Erzeuger. 90 € pro Box mit 3 Flaschen, inkl. MwSt. und Versand.",
+  topBar: "🥂 D. GRAÇA · SCHAUMWEIN AUS DEM DOURO · GRATISVERSAND · INKL. MWST. 🥂",
+  h1a: "D. GRAÇA",
+  h1b: "· SCHAUMWEIN AUS DEM DOURO",
+  headline: "1 Box · 3 Flaschen – {price}",
+  sub: OLD_SEKT.sub,
+  mix: OLD_SEKT.mix,
+  bundles: OLD_SEKT.bundles,
+  winesTitle: OLD_SEKT.winesTitle,
+  wines: OLD_SEKT.wines,
+  producer: null,
+  story: OLD_SEKT.story,
+  eveningTitle: OLD_SEKT.eveningTitle,
+  evening: [{ when: "Beim Auspacken", wine: "Die erste Flasche", icon: "🥂", p: "Zum Auspacken, mit einer Kleinigkeit zum Knabbern." }, ...OLD_SEKT.evening.slice(1)],
+  why: [OLD_SEKT.why[0], OLD_SEKT.why[1], { h: "Versand inklusive", p: "Die Hälfte des regulären Preises, mit Gratisversand und Sendungsverfolgung aus unserem Lager in Belgien." }],
+  how: OLD_SEKT.how,
+  productName: "D. Graça · 3 Flaschen Douro-Schaumwein",
+  trust: ["🍾 3 Flaschen Brut-Schaumwein · Douro", "🚚 Gratisversand mit Sendungsverfolgung · ca. {days} Werktage nach Versand", ...OLD_SEKT.trust.slice(2)],
+  recovery: {
+    ...BF_COPY.de.recovery,
+    titleFirst: "Ihre 3 Flaschen Douro-Schaumwein warten auf Sie",
+    subjectFirst: "Ihre Box mit Douro-Schaumwein wartet auf Sie",
+    subjectFinal: "Letzte Erinnerung: Ihre Schaumwein-Bestellung ist noch nicht abgeschlossen",
+    smsNamed: "Wine Portugal: Hallo {name}, Ihre Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+    smsAnon: "Wine Portugal: Ihre Bestellung ({boxes}) ist noch nicht abgeschlossen. Hier geht es weiter: {link} Keine Nachrichten mehr: {stop}",
+  },
+};
+
+const OLD_POCO_PT = BF_OFFER_COPY.poco.pt!;
+BF_OFFER_COPY.poco.pt = {
+  ...OLD_POCO_PT,
+  noCountdown: true,
+  metaTitle: "Poço do Canto Palhete 2019 · 6 garrafas por 55 € com envio grátis",
+  metaDescription: "Caixa de 6 garrafas de Poço do Canto Palhete 2019, vinho tinto do Douro, direto do produtor. 55 € a caixa, IVA incluído e envio grátis.",
+  topBar: "🍷 POÇO DO CANTO · VINHO DO DOURO · ENVIO GRÁTIS · IVA INCLUÍDO 🍷",
+  h1a: "POÇO DO CANTO",
+  h1b: "· VINHO DO DOURO",
+  headline: "1 caixa · 6 garrafas – {price}",
+  headlineNote: "IVA incluído e envio grátis",
+  sub: "6 garrafas de Poço do Canto Palhete 2019, do produtor até sua casa",
+  mix: ["6 garrafas", "Colheita 2019", "Tinto do Douro"],
+  countdownTitle: "",
+  countdownNote: "Entrega em {days} dias úteis.",
+  closedTitle: "Esta oferta já não está disponível",
+  closedText: "Escreva-nos por WhatsApp se quiser saber quando volta.",
+  why: [OLD_POCO_PT.why[0], OLD_POCO_PT.why[1], { h: "Do nosso armazém", p: "Sem intermediários: preparamos a sua encomenda nós mesmos e enviamo-la grátis, com seguimento." }],
+  faq: OLD_POCO_PT.faq.map((f) => (f.q === "Quando chega?" ? { ...f, a: "Em {days} dias úteis a partir da confirmação do pagamento. Recebe o número de seguimento por email." } : f)),
+  productName: "Poço do Canto Palhete 2019 · 6 garrafas",
+  trust: [OLD_POCO_PT.trust[0], "🚚 Envio grátis com seguimento · {days} dias úteis", ...OLD_POCO_PT.trust.slice(2)],
+  recovery: {
+    ...OLD_POCO_PT.recovery,
+    subjectFirst: "A sua caixa de Poço do Canto espera por si",
+    subjectFinal: "Último aviso: a sua encomenda de Poço do Canto não está concluída",
+    textFirst: "Vimos que a sua encomenda não ficou concluída. Guardámos a sua escolha:",
+    textFinal: "Um último aviso: a sua encomenda ainda não está concluída.",
+    help: "Envio grátis e IVA incluído. Alguma dúvida? Responda a este email ou escreva-nos por WhatsApp: {whatsapp}.",
+    smsNamed: "Wine Portugal: Olá, {name}, a sua encomenda de Poço do Canto ({boxes}) não ficou concluída. Continue aqui: {link} Não receber mais mensagens: {stop}",
+    smsAnon: "Wine Portugal: a sua encomenda de Poço do Canto ({boxes}) não ficou concluída. Continue aqui: {link} Não receber mais mensagens: {stop}",
+  },
+};
+
 /** The copy of an offer in a language (null: the offer is not sold in that language). */
 export function bfCopyFor(offer: BfOfferId, locale: BfLocale): BfCopy | null {
   return offer === "douro6" ? ((BF_COPY as Partial<Record<BfLocale, BfCopy>>)[locale] ?? null) : (BF_OFFER_COPY[offer][locale] ?? null);

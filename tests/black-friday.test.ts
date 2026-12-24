@@ -262,7 +262,24 @@ test("the Spanish Galhofa page and the German Cheda 55 € page no longer say Bl
   // Prices in the Spanish meta texts stay the ones of the live ads.
   assert.match(bfCopyFor("douro6", "es")!.metaDescription, /45 €.*75 €.*99 €/);
   assert.match(bfCopyFor("chedade", "de")!.metaTitle, /55 €/);
-  // Not in this change: the German and Russian Douro box pages keep their texts.
-  assert.match(bfCopyFor("douro6", "de")!.topBar, /BLACK FRIDAY/);
-  assert.match(bfCopyFor("douro6", "ru")!.metaTitle + bfCopyFor("douro6", "ru")!.topBar, /Black Friday|BLACK FRIDAY/i);
+});
+
+test("no offer page says Black Friday or shows a countdown any more (24/12/2026)", () => {
+  for (const o of Object.values(BF_OFFERS)) {
+    for (const l of o.locales) {
+      const c = bfCopyFor(o.id, l);
+      if (!c) continue;
+      assert.equal(c.noCountdown, true, `${o.id} ${l}`);
+      assert.doesNotMatch(JSON.stringify(c), /black[ -]?friday/i, `${o.id} ${l}`);
+    }
+  }
+  // Prices named in the meta texts stay those of the live ads.
+  assert.match(bfCopyFor("douro6", "de")!.metaTitle, /68,50 €/);
+  assert.match(bfCopyFor("douro6", "ru")!.metaTitle, /68,50 €/);
+  assert.match(bfCopyFor("burbujas", "es")!.metaTitle, /90 €/);
+  assert.match(bfCopyFor("sekt", "de")!.metaTitle, /90 €/);
+  assert.match(bfCopyFor("poco", "pt")!.metaTitle, /55 €/);
+  for (const [id, l] of [["douro6", "de"], ["douro6", "ru"], ["burbujas", "es"], ["sekt", "de"], ["poco", "pt"]] as const) {
+    assert.doesNotMatch(JSON.stringify(bfCopyFor(id, l)), /\{date\}|\{cutoff\}/, `${id} ${l}`);
+  }
 });
